@@ -112,13 +112,13 @@ Difficulté 2/5
 
 Difficulté 4/5
 
-- [ ] `benchmark_score` = moyenne des scores valides du modèle
-- [ ] `benchmark_rank` seulement si ≥ 3 benchmarks distincts ; départage par nombre de résultats, puis par nom
-- [ ] Sans résultat valide : ni score ni rang (jamais un `0`)
-- [ ] Écriture en une transaction dans `models`
-- [ ] Appelé après chaque `POST/PUT/DELETE` sur `/api/benchmarks`, et après chaque import réussi (4.4)
-- [ ] TDD : moyenne, seuil (2 vs 3 benchmarks), égalités, modèle sans score
-- [ ] `RankingPage.tsx` : « Not enough benchmarks » pour les modèles sous le seuil, « No ranked models yet » si aucun modèle classé
+- [x] `benchmark_score` = moyenne des scores valides du modèle
+- [x] `benchmark_rank` seulement si ≥ 3 benchmarks distincts ; départage par nombre de résultats, puis par nom
+- [x] Sans résultat valide : ni score ni rang (jamais un `0`)
+- [x] Écriture en une transaction dans `models`
+- [x] Appelé après chaque `POST/PUT/DELETE` sur `/api/benchmarks` (le recalcul après import fait partie de la 4.4)
+- [x] TDD : moyenne, seuil (2 vs 3 benchmarks), égalités, modèle sans score
+- [x] `RankingPage.tsx` : « Not enough benchmarks » pour les modèles sous le seuil, « No ranked models yet » si aucun modèle classé
 
 **Fini quand** : modifier un score change le classement visible sur `/ranking`.
 **Dépend de** : rien. Débloque le classement communautaire (étape 4).
