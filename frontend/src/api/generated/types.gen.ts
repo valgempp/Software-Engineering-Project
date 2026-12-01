@@ -66,6 +66,19 @@ export type BenchmarkUpdateInput = {
     source?: string;
 };
 
+export type RankingEntry = {
+    name: string;
+    slug: string;
+    lab: string;
+    rank: number | null;
+    score: number | null;
+    otherRank: number | null;
+};
+
+export type RankingResponse = {
+    models: Array<RankingEntry>;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -776,3 +789,33 @@ export type UpdateBenchmarkResponses = {
 };
 
 export type UpdateBenchmarkResponse = UpdateBenchmarkResponses[keyof UpdateBenchmarkResponses];
+
+export type GetRankingsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Ranking type to display (defaults to benchmark)
+         */
+        type?: 'benchmark' | 'community';
+    };
+    url: '/api/rankings';
+};
+
+export type GetRankingsErrors = {
+    /**
+     * Invalid ranking type
+     */
+    400: Error;
+};
+
+export type GetRankingsError = GetRankingsErrors[keyof GetRankingsErrors];
+
+export type GetRankingsResponses = {
+    /**
+     * Ordered ranking list
+     */
+    200: RankingResponse;
+};
+
+export type GetRankingsResponse = GetRankingsResponses[keyof GetRankingsResponses];
