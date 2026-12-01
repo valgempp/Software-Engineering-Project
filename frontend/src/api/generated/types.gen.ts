@@ -89,6 +89,21 @@ export type RankingResponse = {
     models: Array<RankingEntry>;
 };
 
+export type SourceInput = {
+    name: string;
+    url: string;
+    type: 'BENCHMARK' | 'NEWS';
+};
+
+export type Source = {
+    id: number;
+    name: string;
+    url: string;
+    type: 'BENCHMARK' | 'NEWS';
+    lastSuccessAt: string | null;
+    lastError: string | null;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -959,3 +974,156 @@ export type GetRankingsResponses = {
 };
 
 export type GetRankingsResponse = GetRankingsResponses[keyof GetRankingsResponses];
+
+export type ListSourcesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/sources';
+};
+
+export type ListSourcesErrors = {
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type ListSourcesResponses = {
+    /**
+     * Success
+     */
+    200: Array<Source>;
+};
+
+export type ListSourcesResponse = ListSourcesResponses[keyof ListSourcesResponses];
+
+export type CreateSourceData = {
+    body: SourceInput;
+    path?: never;
+    query?: never;
+    url: '/api/sources';
+};
+
+export type CreateSourceErrors = {
+    /**
+     * Invalid input
+     */
+    400: unknown;
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type CreateSourceResponses = {
+    /**
+     * Created
+     */
+    201: Source;
+};
+
+export type CreateSourceResponse = CreateSourceResponses[keyof CreateSourceResponses];
+
+export type DeleteSourceData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/sources/{id}';
+};
+
+export type DeleteSourceErrors = {
+    /**
+     * Invalid input
+     */
+    400: unknown;
+    /**
+     * Source not found
+     */
+    404: unknown;
+    /**
+     * Source still has dependent records
+     */
+    409: unknown;
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type DeleteSourceResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteSourceResponse = DeleteSourceResponses[keyof DeleteSourceResponses];
+
+export type GetSourceData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/sources/{id}';
+};
+
+export type GetSourceErrors = {
+    /**
+     * Invalid input
+     */
+    400: unknown;
+    /**
+     * Source not found
+     */
+    404: unknown;
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type GetSourceResponses = {
+    /**
+     * Success
+     */
+    200: Source;
+};
+
+export type GetSourceResponse = GetSourceResponses[keyof GetSourceResponses];
+
+export type UpdateSourceData = {
+    body: SourceInput;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/sources/{id}';
+};
+
+export type UpdateSourceErrors = {
+    /**
+     * Invalid input
+     */
+    400: unknown;
+    /**
+     * Source not found
+     */
+    404: unknown;
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type UpdateSourceResponses = {
+    /**
+     * Success
+     */
+    200: Source;
+};
+
+export type UpdateSourceResponse = UpdateSourceResponses[keyof UpdateSourceResponses];
