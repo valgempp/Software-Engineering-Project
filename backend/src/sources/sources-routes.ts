@@ -40,14 +40,14 @@ export function sourcesRouter(repository: Repository<Source>): Router {
       res.status(400).json({ error: 'Invalid source fields' });
       return;
     }
-    const source = await repository.save(
-      repository.create({
-        ...input.data,
-        lastSuccessAt: null,
-        lastError: null,
-      }),
-    );
-    res.location('/api/sources/' + source.id).status(201).json(source);
+    const entity = repository.create({
+      ...input.data,
+      lastSuccessAt: null,
+      lastError: null,
+    });
+    const source = await repository.save(entity);
+    res.location('/api/sources/' + source.id);
+    res.status(201).json(source);
   });
 
   router.put('/:id', async (req, res) => {
@@ -74,10 +74,10 @@ export function sourcesRouter(repository: Repository<Source>): Router {
       }
       res.status(204).end();
     } catch (error) {
-      if (
+      const isForeignKeyError =
         error instanceof QueryFailedError &&
-        (error.driverError as { code?: string }).code === '23503'
-      ) {
+        (error.driverError as { code?: string }).code === '23503';
+      if (isForeignKeyError) {
         res.status(409).json({ error: 'Source still has dependent records' });
         return;
       }
