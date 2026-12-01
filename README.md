@@ -101,14 +101,14 @@ The project retains PostgreSQL 17 and TypeORM for Lab 7, as confirmed by the pro
 Copy `.env.example` to `.env` at the repository root. Never commit the real
 `.env` file or share its password.
 
-| Variable | Purpose | Local example |
-| --- | --- | --- |
-| `POSTGRES_HOST` | PostgreSQL server address | localhost |
-| `POSTGRES_PORT` | Database TCP port | 5432 |
-| `POSTGRES_DB` | Database name | ai_models_comparator |
-| `POSTGRES_USER` | Database login | aimc |
-| `POSTGRES_PASSWORD` | Database password | Choose a strong password |
-| `API_PORT` | Express listening port | 3000 |
+| Variable            | Purpose                   | Local example            |
+| ------------------- | ------------------------- | ------------------------ |
+| `POSTGRES_HOST`     | PostgreSQL server address | localhost                |
+| `POSTGRES_PORT`     | Database TCP port         | 5432                     |
+| `POSTGRES_DB`       | Database name             | ai_models_comparator     |
+| `POSTGRES_USER`     | Database login            | aimc                     |
+| `POSTGRES_PASSWORD` | Database password         | Choose a strong password |
+| `API_PORT`          | Express listening port    | 3000                     |
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`
 if needed. Start the database with `npm run db:up`, apply migrations with
