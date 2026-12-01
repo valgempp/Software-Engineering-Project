@@ -48,7 +48,7 @@ Interactive documentation: Swagger UI at `/api-docs`, specification at `GET /api
 | `GET`, `PUT`, `DELETE` | `/api/models/:slug`          | Model detail with scores, update, delete (`409` if it still has scores)  |
 | `GET`, `POST`          | `/api/benchmarks`            | List or create benchmark scores                                          |
 | `GET`, `PUT`, `DELETE` | `/api/benchmarks/:id`        | One score; `id` is `<modelId>-<benchmarkId>`                             |
-| `GET`                  | `/api/rankings`              | `?kind=benchmarks` or `?kind=community`                                  |
+| `GET`                  | `/api/rankings`              | `?type=benchmark` or `?type=community`                                   |
 | `GET`                  | `/api/comparisons`           | `?models=slug1,slug2,...` (2 to 10 distinct models)                      |
 | `GET`, `POST`          | `/api/saved-comparisons`     | List or create saved comparisons                                         |
 | `GET`, `PUT`, `DELETE` | `/api/saved-comparisons/:id` | One saved comparison                                                     |
@@ -119,8 +119,6 @@ whole schema again: always run it on a database that is up to date.
   two decimals are rounded by the column.
 - Aggregated scores and ranks stay empty until the ranking computation exists: the pages show
   "Not ranked" and "No votes yet".
-- `GET /api/rankings` is not declared in `backend/openapi.json` yet, so it is missing from Swagger and the
-  frontend calls it without the generated client.
 - Write routes (`POST`, `PUT`, `DELETE`) have no authentication yet: anybody can call them.
 
 ## Lab 6 - Saved comparisons (SCRUM-8, Maxence)

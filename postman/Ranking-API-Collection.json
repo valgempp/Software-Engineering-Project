@@ -14,7 +14,7 @@
       "name": "benchmarks",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/rankings?kind=benchmarks"
+        "url": "{{baseUrl}}/api/rankings?type=benchmark"
       },
       "event": [
         {
@@ -33,7 +33,7 @@
       "name": "community",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/rankings?kind=community"
+        "url": "{{baseUrl}}/api/rankings?type=community"
       },
       "event": [
         {
@@ -52,7 +52,7 @@
       "name": "invalid",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/rankings?kind=invalid"
+        "url": "{{baseUrl}}/api/rankings?type=invalid"
       },
       "event": [
         {

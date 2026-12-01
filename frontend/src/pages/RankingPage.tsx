@@ -11,8 +11,8 @@ interface Row {
   otherRank: number | null;
 }
 
-function Ranking({ kind }: { kind: string }) {
-  const [state, retry] = useApi<{ models: Row[] }>(`/rankings?kind=${kind}`);
+function Ranking({ type }: { type: 'benchmark' | 'community' }) {
+  const [state, retry] = useApi<{ models: Row[] }>(`/rankings?type=${type}`);
   if (state.status === 'loading') return <Loading label="Loading ranking…" />;
   if (state.status === 'error')
     return (
@@ -26,7 +26,7 @@ function Ranking({ kind }: { kind: string }) {
       {ranked.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <caption className="sr-only">{kind} ranking</caption>
+            <caption className="sr-only">{type} ranking</caption>
             <thead>
               <tr>
                 {['Rank', 'Model', 'Lab', 'Score', 'Other ranking'].map(
@@ -85,24 +85,24 @@ function Ranking({ kind }: { kind: string }) {
 
 export default function RankingPage() {
   const [params, setParams] = useSearchParams();
-  const kind = params.get('kind') === 'community' ? 'community' : 'benchmarks';
+  const type = params.get('type') === 'community' ? 'community' : 'benchmark';
   return (
     <section>
       <h1 className="mb-6 text-2xl font-bold">Ranking</h1>
       <div className="mb-6 flex gap-2" role="group" aria-label="Ranking type">
-        {(['benchmarks', 'community'] as const).map((option) => (
+        {(['benchmark', 'community'] as const).map((option) => (
           <button
             key={option}
             type="button"
-            aria-pressed={kind === option}
-            className={`rounded px-4 py-2 ${kind === option ? 'bg-indigo-700 text-white' : 'bg-white text-slate-700'}`}
-            onClick={() => setParams({ kind: option })}
+            aria-pressed={type === option}
+            className={`rounded px-4 py-2 ${type === option ? 'bg-indigo-700 text-white' : 'bg-white text-slate-700'}`}
+            onClick={() => setParams({ type: option })}
           >
-            {option === 'benchmarks' ? 'Benchmarks' : 'Community'}
+            {option === 'benchmark' ? 'Benchmarks' : 'Community'}
           </button>
         ))}
       </div>
-      <Ranking key={kind} kind={kind} />
+      <Ranking key={type} type={type} />
     </section>
   );
 }

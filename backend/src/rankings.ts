@@ -5,9 +5,9 @@ import { LLMModel } from './entities/index.js';
 export function rankingsRouter(db: DataSource): Router {
   const router = Router();
   router.get('/', async (req, res) => {
-    const kind = req.query.kind ?? 'benchmarks';
-    if (kind !== 'benchmarks' && kind !== 'community') {
-      res.status(400).json({ error: 'kind must be benchmarks or community' });
+    const type = req.query.type ?? 'benchmark';
+    if (type !== 'benchmark' && type !== 'community') {
+      res.status(400).json({ error: 'type must be benchmark or community' });
       return;
     }
     const models = await db
@@ -17,11 +17,10 @@ export function rankingsRouter(db: DataSource): Router {
       name: model.name,
       slug: model.slug,
       lab: model.lab.name,
-      rank: kind === 'benchmarks' ? model.benchmarkRank : model.communityRank,
-      score:
-        kind === 'benchmarks' ? model.benchmarkScore : model.communityScore,
+      rank: type === 'benchmark' ? model.benchmarkRank : model.communityRank,
+      score: type === 'benchmark' ? model.benchmarkScore : model.communityScore,
       otherRank:
-        kind === 'benchmarks' ? model.communityRank : model.benchmarkRank,
+        type === 'benchmark' ? model.communityRank : model.benchmarkRank,
     }));
     rows.sort(
       (a, b) =>

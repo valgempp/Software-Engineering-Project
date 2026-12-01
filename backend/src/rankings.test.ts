@@ -30,15 +30,26 @@ describe('ranking comparison', () => {
   } as unknown as DataSource;
   const app = express().use('/api/rankings', rankingsRouter(db));
   it('switches rank, score, order and comparison position', async () => {
-    const benchmarks = await request(app).get('/api/rankings').expect(200);
-    expect((benchmarks.body as { models: unknown[] }).models[0]).toMatchObject({
+    const defaultRanking = await request(app).get('/api/rankings').expect(200);
+    expect(
+      (defaultRanking.body as { models: unknown[] }).models[0],
+    ).toMatchObject({
+      slug: 'b',
+      rank: 1,
+      score: 80,
+      otherRank: 2,
+    });
+    const benchmark = await request(app)
+      .get('/api/rankings?type=benchmark')
+      .expect(200);
+    expect((benchmark.body as { models: unknown[] }).models[0]).toMatchObject({
       slug: 'b',
       rank: 1,
       score: 80,
       otherRank: 2,
     });
     const community = await request(app)
-      .get('/api/rankings?kind=community')
+      .get('/api/rankings?type=community')
       .expect(200);
     expect((community.body as { models: unknown[] }).models[0]).toMatchObject({
       slug: 'a',
@@ -47,7 +58,10 @@ describe('ranking comparison', () => {
       otherRank: null,
     });
   });
-  it('rejects an unknown ranking', async () => {
-    await request(app).get('/api/rankings?kind=unknown').expect(400);
+  it('rejects an unknown ranking type', async () => {
+    const res = await request(app)
+      .get('/api/rankings?type=unknown')
+      .expect(400);
+    expect(res.body).toEqual({ error: 'type must be benchmark or community' });
   });
 });

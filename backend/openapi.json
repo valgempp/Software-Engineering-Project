@@ -22,6 +22,9 @@
     },
     {
       "name": "Benchmarks"
+    },
+    {
+      "name": "Rankings"
     }
   ],
   "paths": {
@@ -1136,6 +1139,48 @@
           }
         }
       }
+    },
+    "/api/rankings": {
+      "get": {
+        "tags": ["Rankings"],
+        "operationId": "getRankings",
+        "summary": "List AI models ordered by benchmark or community ranking",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Ranking type to display (defaults to benchmark)",
+            "schema": {
+              "type": "string",
+              "enum": ["benchmark", "community"],
+              "default": "benchmark"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ordered ranking list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ranking type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1352,6 +1397,45 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100
+          }
+        }
+      },
+      "RankingEntry": {
+        "type": "object",
+        "required": ["name", "slug", "lab", "rank", "score", "otherRank"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "lab": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "integer",
+            "nullable": true
+          },
+          "score": {
+            "type": "number",
+            "nullable": true
+          },
+          "otherRank": {
+            "type": "integer",
+            "nullable": true
+          }
+        }
+      },
+      "RankingResponse": {
+        "type": "object",
+        "required": ["models"],
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankingEntry"
+            }
           }
         }
       }
