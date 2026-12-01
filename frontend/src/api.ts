@@ -1,4 +1,7 @@
+import { client } from './api/generated/client.gen';
 import { getLabs, getModelBySlug } from './api/generated/sdk.gen';
+
+client.setConfig({ baseUrl: window.location.origin });
 
 export class ApiError extends Error {
   constructor(

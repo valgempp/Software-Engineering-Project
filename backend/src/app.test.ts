@@ -171,3 +171,15 @@ describe('error handling', () => {
     consoleError.mockRestore();
   });
 });
+
+describe('OpenAPI documentation', () => {
+  it('serves the OpenAPI specification as JSON', async () => {
+    const res = await request(createApp({ catalog: stubCatalog() })).get(
+      '/api/openapi.json',
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('openapi');
+    expect(res.body).toHaveProperty('paths');
+  });
+});

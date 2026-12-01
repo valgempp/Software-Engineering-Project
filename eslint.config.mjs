@@ -40,5 +40,10 @@ export default defineConfig(
     ],
     languageOptions: { globals: globals.browser },
   },
+  {
+    files: ['scripts/**/*.mjs'],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: { globals: globals.node },
+  },
   prettier,
 );
