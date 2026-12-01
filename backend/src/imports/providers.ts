@@ -59,7 +59,7 @@ const benchmarks: Importer = async () => {
       dataset: 'open-llm-leaderboard/contents',
       config: 'default', split: 'train', offset: String(offset), length: '100',
     });
-    const page = pageSchema.parse(await (await download(endpoint + '?' + params)).json());
+    const page = pageSchema.parse(await (await download(endpoint + '?' + params.toString())).json());
     results.push(...page.rows.flatMap(({ row }) => extractBenchmarkRows(row)));
     if (offset + page.rows.length >= page.num_rows_total) return results;
     if (!page.rows.length) throw new Error('Incomplete leaderboard response');
