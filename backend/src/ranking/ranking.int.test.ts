@@ -77,7 +77,7 @@ describe('RankingService with PostgreSQL', () => {
 
     // Increase Lumen's score: it must become first.
     const updated = await api()
-      .put(`/api/benchmarks/${first.body.id}`)
+      .put(`/api/benchmarks/${(first.body as { id: string }).id}`)
       .send({ score: 100 });
 
     expect(updated.status).toBe(200);
@@ -87,14 +87,26 @@ describe('RankingService with PostgreSQL', () => {
     // Verify that the ranking API reflects the saved positions.
     const ranking = await api().get('/api/rankings?type=benchmark');
     expect(ranking.status).toBe(200);
-    expect(ranking.body.models[0]).toMatchObject({
+    expect(
+      (
+        ranking.body as {
+          models: Array<{
+            slug: string;
+            rank: number | null;
+            score: number | null;
+          }>;
+        }
+      ).models[0],
+    ).toMatchObject({
       slug: lumen,
       rank: 1,
       score: 78.55,
     });
 
     // Remove the third benchmark: Lumen becomes unranked.
-    const deleted = await api().delete(`/api/benchmarks/${first.body.id}`);
+    const deleted = await api().delete(
+      `/api/benchmarks/${(first.body as { id: string }).id}`,
+    );
     expect(deleted.status).toBe(204);
 
     expect((await getModel(lumen)).benchmarkRank).toBeNull();
