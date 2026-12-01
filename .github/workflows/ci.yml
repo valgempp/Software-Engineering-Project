@@ -63,6 +63,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Playwright end-to-end tests
+        env:
+          DEBUG: pw:webserver
         run: npx playwright test
 
       - name: Upload Playwright report
