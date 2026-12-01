@@ -1,5 +1,5 @@
 import { client } from './api/generated/client.gen';
-import { getLabs, getModelBySlug } from './api/generated/sdk.gen';
+import { getLabs, getModelBySlug, getRankings } from './api/generated/sdk.gen';
 
 client.setConfig({ baseUrl: window.location.origin });
 
@@ -30,9 +30,25 @@ export async function fetchJson<T>(
   signal: AbortSignal,
 ): Promise<T> {
   if (path.startsWith('/rankings?')) {
-    const response = await fetch(`/api${path}`, { signal });
-    if (!response.ok) throw new ApiError(response.status, null);
-    return response.json() as Promise<T>;
+    const rawType = new URLSearchParams(path.slice('/rankings?'.length)).get(
+      'type',
+    );
+    const type =
+      rawType === 'community' || rawType === 'benchmark' ? rawType : undefined;
+
+    const result = await getRankings({
+      query: type ? { type } : undefined,
+      signal,
+    });
+
+    if (result.error !== undefined) {
+      throw new ApiError(
+        result.response?.status ?? 0,
+        extractErrorMessage(result.error),
+      );
+    }
+
+    return result.data as T;
   }
   if (path === '/labs') {
     const result = await getLabs({ signal });

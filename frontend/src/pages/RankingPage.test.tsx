@@ -41,9 +41,12 @@ describe('/ranking', () => {
     ).toBe('true');
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock.mock.calls[0]?.[0]).toContain(
-      '/api/rankings?kind=benchmarks',
-    );
+    expect(
+      String(
+        (fetchMock.mock.calls[0]?.[0] as Request)?.url ??
+          fetchMock.mock.calls[0]?.[0],
+      ),
+    ).toContain('/api/rankings?type=benchmark');
   });
 
   it('links ranked models to their details', async () => {
@@ -89,9 +92,12 @@ describe('/ranking', () => {
     ).toBe('true');
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock.mock.calls[1]?.[0]).toContain(
-      '/api/rankings?kind=community',
-    );
+    expect(
+      String(
+        (fetchMock.mock.calls[1]?.[0] as Request)?.url ??
+          fetchMock.mock.calls[1]?.[0],
+      ),
+    ).toContain('/api/rankings?type=community');
   });
 
   it('shows a message when no models are ranked', async () => {

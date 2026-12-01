@@ -58,13 +58,13 @@ Difficulté 3/5
 
 Difficulté 1/5
 
-- [ ] Réassigner les stories Jira selon ce plan (voir « Couverture Jira » en fin de fichier)
-- [ ] Créer les stories des travaux de TP absents de Jira : CI, CRUD Labs, CRUD Sources, refacto MVC, tests, middleware/helpers
-- [ ] Clarifier les incohérences : SCRUM-15 (story « import », mais le CRUD des scores a été mergé sous ce numéro), SCRUM-20 « Terminé » alors que les rangs sont vides, SCRUM-4 sans description, SCRUM-34 (retirer le critère sur les logos, hors plan)
-- [ ] Critères d'acceptation et story points sur chaque story
+- [x] Réassigner les stories Jira selon ce plan (voir « Couverture Jira » en fin de fichier)
+- [x] Créer les stories des travaux de TP absents de Jira : CI, CRUD Labs, CRUD Sources, refacto MVC, tests, middleware/helpers
+- [x] Clarifier les incohérences : SCRUM-15 (story « import », mais le CRUD des scores a été mergé sous ce numéro), SCRUM-20 « Terminé » alors que les rangs sont vides, SCRUM-4 sans description, SCRUM-34 (retirer le critère sur les logos, hors plan)
+- [x] Critères d'acceptation et story points sur chaque story
 - [ ] Sprint board à jour, burndown, velocity, sprint review, rétrospective (exports/captures)
-- [ ] `README.md` : section Status et liste complète des endpoints (`/ranking`, `PUT/DELETE /api/models/:slug`, `/api/benchmarks`, `/api/model-suggestions`, `/api/comparisons`, `/api/saved-comparisons`, `/api-docs`)
-- [ ] `RECAP_PROJET.md` : cocher les cases Sprint 1 déjà produites
+- [x] `README.md` : section Status et liste complète des endpoints (`/ranking`, `PUT/DELETE /api/models/:slug`, `/api/benchmarks`, `/api/model-suggestions`, `/api/comparisons`, `/api/saved-comparisons`, `/api-docs`)
+- [x] `RECAP_PROJET.md` : cocher les cases Sprint 1 déjà produites
 
 **Fini quand** : le board reflète le dépôt et ce plan, et le README décrit ce qui tourne réellement.
 
@@ -108,7 +108,7 @@ Difficulté 2/5
 
 **Fini quand** : les 5 routes passent leurs tests en CI. Base de la création de labs par l'admin (SCRUM-34).
 
-### 2.2 `RankingService` — classement benchmarks (SCRUM-16) — dev1 (Valentin)
+### 2.2 `RankingService` — classement benchmarks (SCRUM-16, 19) — dev1 (Valentin)
 
 Difficulté 4/5
 
@@ -118,6 +118,7 @@ Difficulté 4/5
 - [ ] Écriture en une transaction dans `models`
 - [ ] Appelé après chaque `POST/PUT/DELETE` sur `/api/benchmarks`, et après chaque import réussi (4.4)
 - [ ] TDD : moyenne, seuil (2 vs 3 benchmarks), égalités, modèle sans score
+- [ ] `RankingPage.tsx` : « Not enough benchmarks » pour les modèles sous le seuil, « No ranked models yet » si aucun modèle classé
 
 **Fini quand** : modifier un score change le classement visible sur `/ranking`.
 **Dépend de** : rien. Débloque le classement communautaire (étape 4).
@@ -236,7 +237,7 @@ Difficulté 5/5
 - [ ] Protéger toutes les routes d'écriture existantes
 - [ ] Front : `/login` (onglets, case confidentialité), `/account` (pseudo, e-mail, suppression), navigation « Log in » ↔ « Account » + « Log out »
 
-### 4.2 Votes + classement communautaire (SCRUM-17, 18, 19) — dev1 (Valentin)
+### 4.2 Votes + classement communautaire (SCRUM-17, 18) — dev1 (Valentin)
 
 Difficulté 4/5
 
@@ -245,7 +246,7 @@ Difficulté 4/5
 - [ ] `RankingService` : `community_score` = up ÷ total × 100, rang seulement si ≥ 10 votes, départage par nombre de votes ; recalcul après chaque vote, y compris quand un retrait fait repasser sous le seuil
 - [ ] `GET /api/models/:slug` enrichi (`voteCount`, `myVote`)
 - [ ] `ModelPage.tsx` : flèches, compteur, mise à jour sans rechargement, « Log in to vote », « No votes yet », « Not ranked »
-- [ ] `RankingPage.tsx` : « Not enough votes » / « Not enough benchmarks », « No ranked models yet » si aucun modèle classé
+- [ ] `RankingPage.tsx` : « Not enough votes » pour les modèles sous le seuil de 10 votes
 
 **Dépend de** : 2.2 et 4.1.
 
@@ -289,7 +290,7 @@ Les 19 stories ouvertes sont toutes couvertes. Assignation Jira actuelle → ass
 | SCRUM-16 | Scores et rangs benchmarks       | Vivien      | 2.2 Valentin                                  |
 | SCRUM-17 | Voter                            | Noé         | 4.2 Valentin                                  |
 | SCRUM-18 | Classement communautaire         | Noé         | 4.2 Valentin                                  |
-| SCRUM-19 | Affichage du classement          | Maxence     | 4.2 Valentin                                  |
+| SCRUM-19 | Affichage du classement          | Maxence     | 2.2 Valentin                                  |
 | SCRUM-21 | Lire les commentaires            | Valentin    | 4.3 Vivien                                    |
 | SCRUM-22 | Publier un commentaire           | Vivien      | 4.3 Vivien                                    |
 | SCRUM-23 | Supprimer ses commentaires       | Vivien      | 4.3 Vivien                                    |
