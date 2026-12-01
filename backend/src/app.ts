@@ -1,3 +1,5 @@
+import { newsRouter } from './imports/news-routes.js';
+import { News } from './entities/News.js';
 import { benchmarksRouter } from './benchmarks/benchmarks-routes.js';
 import type { BenchmarkStore } from './benchmarks/benchmark-store.js';
 import { savedComparisonsRouter } from './saved-comparisons.js';
@@ -48,7 +50,10 @@ export function createApp({
     res.json(body);
   });
 
-  if (rankingDb) app.use('/api/rankings', rankingsRouter(rankingDb));
+  if (rankingDb) {
+    app.use('/api/news', newsRouter(rankingDb.getRepository(News)));
+    app.use('/api/rankings', rankingsRouter(rankingDb));
+  }
   app.use('/api', catalogRouter(catalog));
   if (benchmarks) {
     app.use('/api/benchmarks', benchmarksRouter(benchmarks));
