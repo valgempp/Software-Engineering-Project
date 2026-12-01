@@ -27,6 +27,11 @@ function stubCatalog(overrides: Partial<Catalog> = {}): Catalog {
     createModel: () => Promise.resolve(null),
     updateModel: () => Promise.resolve(null),
     deleteModel: () => Promise.resolve(false),
+    findLab: () => Promise.resolve(null),
+    labNameTaken: () => Promise.resolve(false),
+    createLab: (input) => Promise.resolve({ id: 1, ...input, logoUrl: null }),
+    updateLab: (id, input) => Promise.resolve({ id, ...input, logoUrl: null }),
+    deleteLab: () => Promise.resolve(false),
     ...overrides,
   };
 }
@@ -44,7 +49,7 @@ describe('GET /api/health', () => {
 
 describe('catalogue routes', () => {
   it('wraps the labs in a labs field', async () => {
-    const labs = [{ name: 'Test Lab', logoUrl: null, models: [] }];
+    const labs = [{ id: 1, name: 'Test Lab', logoUrl: null, models: [] }];
     const app = createApp({
       catalog: stubCatalog({ listLabs: () => Promise.resolve(labs) }),
     });
@@ -169,5 +174,17 @@ describe('error handling', () => {
     expect(res.body).toEqual({ error: 'Internal server error' });
     expect(consoleError).toHaveBeenCalledOnce();
     consoleError.mockRestore();
+  });
+});
+
+describe('OpenAPI documentation', () => {
+  it('serves the OpenAPI specification as JSON', async () => {
+    const res = await request(createApp({ catalog: stubCatalog() })).get(
+      '/api/openapi.json',
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('openapi');
+    expect(res.body).toHaveProperty('paths');
   });
 });

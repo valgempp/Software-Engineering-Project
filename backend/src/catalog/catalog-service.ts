@@ -1,5 +1,7 @@
 import type {
   CatalogModel,
+  LabDetail,
+  LabInput,
   LabSummary,
   ModelDetail,
   NewModelInput,
@@ -21,6 +23,13 @@ export interface Catalog {
   ): Promise<CatalogModel | null>;
   /** Resolves to false when the model still has benchmark scores. */
   deleteModel(slug: string): Promise<boolean>;
+  findLab(id: number): Promise<LabDetail | null>;
+  /** True when a lab other than `exceptId` already uses this name. */
+  labNameTaken(name: string, exceptId?: number): Promise<boolean>;
+  createLab(input: LabInput): Promise<LabDetail>;
+  updateLab(id: number, input: LabInput): Promise<LabDetail>;
+  /** Resolves to false when the lab still has models. */
+  deleteLab(id: number): Promise<boolean>;
 }
 
 // Sorted in code rather than by PostgreSQL: the result does not depend on the database collation.
@@ -40,10 +49,46 @@ export class CatalogService implements Catalog {
       .find({ relations: { models: true } });
 
     return labs.sort(byName).map((lab) => ({
-      name: lab.name,
-      logoUrl: lab.logoUrl,
+      ...toLabDetail(lab),
       models: lab.models.sort(byName).map(({ name, slug }) => ({ name, slug })),
     }));
+  }
+
+  async findLab(id: number): Promise<LabDetail | null> {
+    const lab = await this.dataSource.getRepository(Lab).findOneBy({ id });
+    return lab && toLabDetail(lab);
+  }
+
+  async labNameTaken(name: string, exceptId?: number): Promise<boolean> {
+    const lab = await this.dataSource.getRepository(Lab).findOneBy({ name });
+    return lab !== null && lab.id !== exceptId;
+  }
+
+  async createLab(input: LabInput): Promise<LabDetail> {
+    const repo = this.dataSource.getRepository(Lab);
+    const lab = await repo.save(
+      repo.create({ name: input.name, logoUrl: null }),
+    );
+    return toLabDetail(lab);
+  }
+
+  async updateLab(id: number, input: LabInput): Promise<LabDetail> {
+    const repo = this.dataSource.getRepository(Lab);
+    const lab = await repo.findOneByOrFail({ id });
+    lab.name = input.name;
+    return toLabDetail(await repo.save(lab));
+  }
+
+  async deleteLab(id: number): Promise<boolean> {
+    const hasModels = await this.dataSource
+      .getRepository(LLMModel)
+      .existsBy({ lab: { id } });
+    if (hasModels) {
+      return false;
+    }
+
+    await this.dataSource.getRepository(Lab).delete({ id });
+    return true;
   }
 
   async listModels(lab?: string): Promise<CatalogModel[]> {
@@ -149,4 +194,8 @@ function toCatalogModel(model: LLMModel): CatalogModel {
     lab: model.lab.name,
     releaseDate: model.releaseDate,
   };
+}
+
+function toLabDetail(lab: Lab): LabDetail {
+  return { id: lab.id, name: lab.name, logoUrl: lab.logoUrl };
 }

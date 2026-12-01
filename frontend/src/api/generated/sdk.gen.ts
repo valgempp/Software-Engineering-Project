@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { CompareModelsData, CompareModelsErrors, CompareModelsResponses, CreateBenchmarkData, CreateBenchmarkErrors, CreateBenchmarkResponses, CreateModelData, CreateModelErrors, CreateModelResponses, CreateModelSuggestionData, CreateModelSuggestionErrors, CreateModelSuggestionResponses, DeleteBenchmarkData, DeleteBenchmarkErrors, DeleteBenchmarkResponses, DeleteModelData, DeleteModelErrors, DeleteModelResponses, DeleteModelSuggestionData, DeleteModelSuggestionErrors, DeleteModelSuggestionResponses, DeleteSavedComparisonByIdData, DeleteSavedComparisonByIdErrors, DeleteSavedComparisonByIdResponses, GetBenchmarkByIdData, GetBenchmarkByIdErrors, GetBenchmarkByIdResponses, GetHealthData, GetHealthResponses, GetLabsData, GetLabsResponses, GetModelBySlugData, GetModelBySlugErrors, GetModelBySlugResponses, GetModelSuggestionData, GetModelSuggestionErrors, GetModelSuggestionResponses, GetRankingsData, GetRankingsErrors, GetRankingsResponses, GetSavedComparisonByIdData, GetSavedComparisonByIdErrors, GetSavedComparisonByIdResponses, GetSavedComparisonData, GetSavedComparisonErrors, GetSavedComparisonResponses, ListBenchmarksData, ListBenchmarksResponses, ListModelsData, ListModelsErrors, ListModelsResponses, ListModelSuggestionsData, ListModelSuggestionsResponses, PostSavedComparisonData, PostSavedComparisonErrors, PostSavedComparisonResponses, PutSavedComparisonByIdData, PutSavedComparisonByIdErrors, PutSavedComparisonByIdResponses, UpdateBenchmarkData, UpdateBenchmarkErrors, UpdateBenchmarkResponses, UpdateModelData, UpdateModelErrors, UpdateModelResponses, UpdateModelSuggestionData, UpdateModelSuggestionErrors, UpdateModelSuggestionResponses } from './types.gen.js';
+import type { CompareModelsData, CompareModelsErrors, CompareModelsResponses, CreateBenchmarkData, CreateBenchmarkErrors, CreateBenchmarkResponses, CreateLabData, CreateLabErrors, CreateLabResponses, CreateModelData, CreateModelErrors, CreateModelResponses, CreateModelSuggestionData, CreateModelSuggestionErrors, CreateModelSuggestionResponses, CreateSourceData, CreateSourceErrors, CreateSourceResponses, DeleteBenchmarkData, DeleteBenchmarkErrors, DeleteBenchmarkResponses, DeleteLabData, DeleteLabErrors, DeleteLabResponses, DeleteModelData, DeleteModelErrors, DeleteModelResponses, DeleteModelSuggestionData, DeleteModelSuggestionErrors, DeleteModelSuggestionResponses, DeleteSavedComparisonByIdData, DeleteSavedComparisonByIdErrors, DeleteSavedComparisonByIdResponses, DeleteSourceData, DeleteSourceErrors, DeleteSourceResponses, GetBenchmarkByIdData, GetBenchmarkByIdErrors, GetBenchmarkByIdResponses, GetHealthData, GetHealthResponses, GetLabData, GetLabErrors, GetLabResponses, GetLabsData, GetLabsResponses, GetModelBySlugData, GetModelBySlugErrors, GetModelBySlugResponses, GetModelSuggestionData, GetModelSuggestionErrors, GetModelSuggestionResponses, GetRankingsData, GetRankingsErrors, GetRankingsResponses, GetSavedComparisonByIdData, GetSavedComparisonByIdErrors, GetSavedComparisonByIdResponses, GetSavedComparisonData, GetSavedComparisonErrors, GetSavedComparisonResponses, GetSourceData, GetSourceErrors, GetSourceResponses, ListBenchmarksData, ListBenchmarksResponses, ListModelsData, ListModelsErrors, ListModelsResponses, ListModelSuggestionsData, ListModelSuggestionsResponses, ListSourcesData, ListSourcesErrors, ListSourcesResponses, PostSavedComparisonData, PostSavedComparisonErrors, PostSavedComparisonResponses, PutSavedComparisonByIdData, PutSavedComparisonByIdErrors, PutSavedComparisonByIdResponses, UpdateBenchmarkData, UpdateBenchmarkErrors, UpdateBenchmarkResponses, UpdateLabData, UpdateLabErrors, UpdateLabResponses, UpdateModelData, UpdateModelErrors, UpdateModelResponses, UpdateModelSuggestionData, UpdateModelSuggestionErrors, UpdateModelSuggestionResponses, UpdateSourceData, UpdateSourceErrors, UpdateSourceResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -27,6 +27,40 @@ export const getHealth = <ThrowOnError extends boolean = false>(options?: Option
  * List available benchmark labs
  */
 export const getLabs = <ThrowOnError extends boolean = false>(options?: Options<GetLabsData, ThrowOnError>): RequestResult<GetLabsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetLabsResponses, unknown, ThrowOnError>({ url: '/api/labs', ...options });
+
+/**
+ * Create a lab without logo
+ */
+export const createLab = <ThrowOnError extends boolean = false>(options: Options<CreateLabData, ThrowOnError>): RequestResult<CreateLabResponses, CreateLabErrors, ThrowOnError> => (options.client ?? client).post<CreateLabResponses, CreateLabErrors, ThrowOnError>({
+    url: '/api/labs',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a lab that has no models
+ */
+export const deleteLab = <ThrowOnError extends boolean = false>(options: Options<DeleteLabData, ThrowOnError>): RequestResult<DeleteLabResponses, DeleteLabErrors, ThrowOnError> => (options.client ?? client).delete<DeleteLabResponses, DeleteLabErrors, ThrowOnError>({ url: '/api/labs/{id}', ...options });
+
+/**
+ * Get a lab
+ */
+export const getLab = <ThrowOnError extends boolean = false>(options: Options<GetLabData, ThrowOnError>): RequestResult<GetLabResponses, GetLabErrors, ThrowOnError> => (options.client ?? client).get<GetLabResponses, GetLabErrors, ThrowOnError>({ url: '/api/labs/{id}', ...options });
+
+/**
+ * Rename a lab; its logo is kept
+ */
+export const updateLab = <ThrowOnError extends boolean = false>(options: Options<UpdateLabData, ThrowOnError>): RequestResult<UpdateLabResponses, UpdateLabErrors, ThrowOnError> => (options.client ?? client).put<UpdateLabResponses, UpdateLabErrors, ThrowOnError>({
+    url: '/api/labs/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * List the AI models of the catalogue, optionally for one lab
@@ -193,3 +227,33 @@ export const updateBenchmark = <ThrowOnError extends boolean = false>(options: O
  * List AI models ordered by benchmark or community ranking
  */
 export const getRankings = <ThrowOnError extends boolean = false>(options?: Options<GetRankingsData, ThrowOnError>): RequestResult<GetRankingsResponses, GetRankingsErrors, ThrowOnError> => (options?.client ?? client).get<GetRankingsResponses, GetRankingsErrors, ThrowOnError>({ url: '/api/rankings', ...options });
+
+/**
+ * List import sources
+ */
+export const listSources = <ThrowOnError extends boolean = false>(options?: Options<ListSourcesData, ThrowOnError>): RequestResult<ListSourcesResponses, ListSourcesErrors, ThrowOnError> => (options?.client ?? client).get<ListSourcesResponses, ListSourcesErrors, ThrowOnError>({ url: '/api/sources', ...options });
+
+/**
+ * Create import source
+ */
+export const createSource = <ThrowOnError extends boolean = false>(options: Options<CreateSourceData, ThrowOnError>): RequestResult<CreateSourceResponses, CreateSourceErrors, ThrowOnError> => (options.client ?? client).post<CreateSourceResponses, CreateSourceErrors, ThrowOnError>({
+    url: '/api/sources',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const deleteSource = <ThrowOnError extends boolean = false>(options: Options<DeleteSourceData, ThrowOnError>): RequestResult<DeleteSourceResponses, DeleteSourceErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSourceResponses, DeleteSourceErrors, ThrowOnError>({ url: '/api/sources/{id}', ...options });
+
+export const getSource = <ThrowOnError extends boolean = false>(options: Options<GetSourceData, ThrowOnError>): RequestResult<GetSourceResponses, GetSourceErrors, ThrowOnError> => (options.client ?? client).get<GetSourceResponses, GetSourceErrors, ThrowOnError>({ url: '/api/sources/{id}', ...options });
+
+export const updateSource = <ThrowOnError extends boolean = false>(options: Options<UpdateSourceData, ThrowOnError>): RequestResult<UpdateSourceResponses, UpdateSourceErrors, ThrowOnError> => (options.client ?? client).put<UpdateSourceResponses, UpdateSourceErrors, ThrowOnError>({
+    url: '/api/sources/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});

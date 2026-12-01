@@ -6,6 +6,7 @@ import { renderAt, stubFetch } from '../test-utils';
 const labs: LabsResponse = {
   labs: [
     {
+      id: 1,
       name: 'Aurora Demo Lab',
       logoUrl: '/demo-logos/aurora-demo-lab.png',
       models: [
@@ -13,7 +14,7 @@ const labs: LabsResponse = {
         { name: 'Aurora Lumen 2 (demo)', slug: 'aurora-lumen-2-demo' },
       ],
     },
-    { name: 'Borealis Demo Lab', logoUrl: null, models: [] },
+    { id: 2, name: 'Borealis Demo Lab', logoUrl: null, models: [] },
   ],
 };
 

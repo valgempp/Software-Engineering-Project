@@ -94,6 +94,33 @@ npm run build
 npm run check          # all of the above except the integration tests
 ```
 
+## Database configuration (Lab 7)
+
+The project retains PostgreSQL 17 and TypeORM for Lab 7, as confirmed by the project team. No migration to MongoDB Atlas is planned.
+
+Copy `.env.example` to `.env` at the repository root. Never commit the real
+`.env` file or share its password.
+
+| Variable            | Purpose                   | Local example            |
+| ------------------- | ------------------------- | ------------------------ |
+| `POSTGRES_HOST`     | PostgreSQL server address | localhost                |
+| `POSTGRES_PORT`     | Database TCP port         | 5432                     |
+| `POSTGRES_DB`       | Database name             | ai_models_comparator     |
+| `POSTGRES_USER`     | Database login            | aimc                     |
+| `POSTGRES_PASSWORD` | Database password         | Choose a strong password |
+| `API_PORT`          | Express listening port    | 3000                     |
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`
+if needed. Start the database with `npm run db:up`, apply migrations with
+`npm run db:migrate` and optionally load demo data with `npm run db:seed`.
+
+The backend loads these values through `readDbConfig` and initializes a
+TypeORM DataSource on startup. If connecting to an existing PostgreSQL server,
+replace the host, port and credentials and skip the Docker startup command.
+Use a database dedicated to development; never seed a production database.
+Changing credentials in an already initialized Docker volume does not
+automatically change the stored PostgreSQL credentials.
+
 ## Database changes
 
 The schema only changes through TypeORM migrations (`synchronize` is disabled).

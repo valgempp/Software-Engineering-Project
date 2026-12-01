@@ -13,10 +13,18 @@ export interface ModelSummary {
   slug: string;
 }
 
-export interface LabSummary {
+export interface LabDetail {
+  id: number;
   name: string;
   logoUrl: string | null;
+}
+
+export interface LabSummary extends LabDetail {
   models: ModelSummary[];
+}
+
+export interface LabInput {
+  name: string;
 }
 
 export interface LabsResponse {

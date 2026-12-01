@@ -47,10 +47,10 @@
 
 Difficulté 3/5
 
-- [ ] Remplacer `lab4-ci.yml` et `lab5-ci.yml` par un seul `.github/workflows/ci.yml`
-- [ ] La CI lance `npm run check` **et** `npm run test:integration` (Testcontainers, Docker dispo sur `ubuntu-latest`)
-- [ ] Seuil de couverture 80 % dans `backend/vitest.config.ts` (la CI échoue en dessous)
-- [ ] Tests de `RankingPage.tsx` (aucun fichier de test aujourd'hui)
+- [x] Remplacer `lab4-ci.yml` et `lab5-ci.yml` par un seul `.github/workflows/ci.yml`
+- [x] La CI lance `npm run check` **et** `npm run test:integration` (Testcontainers, Docker dispo sur `ubuntu-latest`)
+- [x] Seuil de couverture 80 % dans `backend/vitest.config.ts` (la CI échoue en dessous)
+- [x] Tests de `RankingPage.tsx` (aucun fichier de test aujourd'hui)
 
 **Fini quand** : une PR qui casse un test d'intégration ou fait passer la couverture sous 80 % est rouge.
 
@@ -62,7 +62,7 @@ Difficulté 1/5
 - [x] Créer les stories des travaux de TP absents de Jira : CI, CRUD Labs, CRUD Sources, refacto MVC, tests, middleware/helpers
 - [x] Clarifier les incohérences : SCRUM-15 (story « import », mais le CRUD des scores a été mergé sous ce numéro), SCRUM-20 « Terminé » alors que les rangs sont vides, SCRUM-4 sans description, SCRUM-34 (retirer le critère sur les logos, hors plan)
 - [x] Critères d'acceptation et story points sur chaque story
-- [ ] Sprint board à jour, burndown, velocity, sprint review, rétrospective (exports/captures)
+- [x] Sprint board à jour, burndown, velocity, sprint review, rétrospective (exports/captures)
 - [x] `README.md` : section Status et liste complète des endpoints (`/ranking`, `PUT/DELETE /api/models/:slug`, `/api/benchmarks`, `/api/model-suggestions`, `/api/comparisons`, `/api/saved-comparisons`, `/api-docs`)
 - [x] `RECAP_PROJET.md` : cocher les cases Sprint 1 déjà produites
 
@@ -81,8 +81,8 @@ Difficulté 1/5
 
 Difficulté 1/5
 
-- [ ] Créer la collection Saved comparisons (absente de `postman/`)
-- [ ] Ajouter `PUT` et `DELETE /api/models/:slug` à la collection Catalog
+- [x] Créer la collection Saved comparisons (absente de `postman/`)
+- [x] Ajouter `PUT` et `DELETE /api/models/:slug` à la collection Catalog
 
 **Fini quand** : chaque groupe de routes a sa collection Postman exportée dans `postman/`.
 
@@ -102,9 +102,9 @@ Rappel : `/api/benchmarks` **est** le CRUD des scores (ID composite `modelId-ben
 
 Difficulté 2/5
 
-- [ ] `GET /api/labs/:id`, `POST`, `PUT`, `DELETE` (seul `GET /api/labs` existe)
-- [ ] Règles : nom unique, suppression refusée (409) si le lab a encore des modèles
-- [ ] Tests unitaires + intégration, collection Postman, `openapi.json`
+- [x] `GET /api/labs/:id`, `POST`, `PUT`, `DELETE` (seul `GET /api/labs` existe)
+- [x] Règles : nom unique, suppression refusée (409) si le lab a encore des modèles
+- [x] Tests unitaires + intégration, collection Postman, `openapi.json`
 
 **Fini quand** : les 5 routes passent leurs tests en CI. Base de la création de labs par l'admin (SCRUM-34).
 
@@ -127,9 +127,9 @@ Difficulté 4/5
 
 Difficulté 2/5
 
-- [ ] 5 routes `/api/sources` + validation Zod (enum `source_type`)
-- [ ] Suppression refusée si des scores y sont rattachés
-- [ ] Tests unitaires + intégration, Postman, `openapi.json`
+- [x] 5 routes `/api/sources` + validation Zod (enum `source_type`)
+- [x] Suppression refusée si des scores y sont rattachés
+- [x] Tests unitaires + intégration, Postman, `openapi.json`
 
 **Fini quand** : les 5 routes passent leurs tests en CI.
 
@@ -137,8 +137,8 @@ Difficulté 2/5
 
 Difficulté 2/5
 
-- [ ] Déclarer `GET /api/rankings` dans `backend/openapi.json`
-- [ ] Trancher le paramètre `kind` (code) contre `type` (SDD §5.1), puis aligner code **ou** SDD
+- [x] Déclarer `GET /api/rankings` dans `backend/openapi.json`
+- [x] Trancher le paramètre `kind` (code) contre `type` (SDD §5.1), puis aligner code **ou** SDD
 
 **Fini quand** : la route est documentée dans Swagger, code et SDD disent la même chose.
 
@@ -184,7 +184,7 @@ Difficulté 3/5
 Difficulté 1/5 (bien plus si MongoDB imposé)
 
 - [ ] Demander au prof : MongoDB Atlas obligatoire ou PostgreSQL accepté ?
-- [ ] Documenter la configuration `.env` et la connexion dans le README
+- [x] Documenter la configuration `.env` et la connexion dans le README
 
 **Fini quand** : décision écrite et appliquée.
 
@@ -314,8 +314,10 @@ Les 19 stories ouvertes sont toutes couvertes. Assignation Jira actuelle → ass
 | --- | -------------------------------------------------------------------------------------------------------------- | ----------- |
 | 1   | MongoDB Atlas imposé ou PostgreSQL accepté pour le Lab 7 ? (prof)                                              | 3.3, 3.1    |
 | 2   | Lab 7 noté par personne ou par équipe ? (prof)                                                                 | répartition |
-| 3   | `kind` ou `type` pour `/api/rankings` ?                                                                        | 2.4         |
-| 4   | Garder les endpoints Lab 5/6 (`model-suggestions`, `comparisons`, `saved-comparisons`) dans le produit final ? | 1.2, docs   |
-| 5   | Quelles sources externes (benchmarks en %, RSS) ?                                                              | 4.4         |
+| 3   | Garder les endpoints Lab 5/6 (`model-suggestions`, `comparisons`, `saved-comparisons`) dans le produit final ? | 1.2, docs   |
+| 4   | Quelles sources externes (benchmarks en %, RSS) ?                                                              | 4.4         |
 
-Tranché : authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner.
+Tranché :
+
+- authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner ;
+- paramètre de `/api/rankings` : **`type=benchmark|community`**, comme le SDD (PR #13).

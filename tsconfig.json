@@ -6,5 +6,10 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["eslint.config.ts", "backend/vitest.config.ts"]
+  "include": [
+    "eslint.config.ts",
+    "backend/vitest.config.ts",
+    "playwright.config.ts",
+    "e2e/**/*.ts"
+  ]
 }
