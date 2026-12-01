@@ -47,10 +47,10 @@
 
 Difficulté 3/5
 
-- [ ] Remplacer `lab4-ci.yml` et `lab5-ci.yml` par un seul `.github/workflows/ci.yml`
-- [ ] La CI lance `npm run check` **et** `npm run test:integration` (Testcontainers, Docker dispo sur `ubuntu-latest`)
-- [ ] Seuil de couverture 80 % dans `backend/vitest.config.ts` (la CI échoue en dessous)
-- [ ] Tests de `RankingPage.tsx` (aucun fichier de test aujourd'hui)
+- [x] Remplacer `lab4-ci.yml` et `lab5-ci.yml` par un seul `.github/workflows/ci.yml`
+- [x] La CI lance `npm run check` **et** `npm run test:integration` (Testcontainers, Docker dispo sur `ubuntu-latest`)
+- [x] Seuil de couverture 80 % dans `backend/vitest.config.ts` (la CI échoue en dessous)
+- [x] Tests de `RankingPage.tsx` (aucun fichier de test aujourd'hui)
 
 **Fini quand** : une PR qui casse un test d'intégration ou fait passer la couverture sous 80 % est rouge.
 
@@ -137,8 +137,8 @@ Difficulté 2/5
 
 Difficulté 2/5
 
-- [ ] Déclarer `GET /api/rankings` dans `backend/openapi.json`
-- [ ] Trancher le paramètre `kind` (code) contre `type` (SDD §5.1), puis aligner code **ou** SDD
+- [x] Déclarer `GET /api/rankings` dans `backend/openapi.json`
+- [x] Trancher le paramètre `kind` (code) contre `type` (SDD §5.1), puis aligner code **ou** SDD
 
 **Fini quand** : la route est documentée dans Swagger, code et SDD disent la même chose.
 
