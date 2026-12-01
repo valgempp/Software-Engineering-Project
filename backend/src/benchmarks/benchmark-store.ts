@@ -1,4 +1,5 @@
-import type { DataSource } from 'typeorm';
+import type { DataSource, EntityManager } from 'typeorm';
+import { recalculateBenchmarkRankings } from '../ranking/recalculate-rankings.js';
 import {
   Benchmark,
   LLMModel,
@@ -68,8 +69,11 @@ function toBenchmarkEntry(score: Score, unit = '%'): BenchmarkEntry {
 export class TypeOrmBenchmarkStore implements BenchmarkStore {
   constructor(private readonly dataSource: DataSource) {}
 
-  private async findOrCreateSource(sourceName: string): Promise<Source> {
-    const sourceRepo = this.dataSource.getRepository(Source);
+  private async findOrCreateSource(
+    sourceName: string,
+    manager: EntityManager,
+  ): Promise<Source> {
+    const sourceRepo = manager.getRepository(Source);
     const existing = await sourceRepo.findOneBy({
       name: sourceName,
       type: SourceType.BENCHMARK,
@@ -112,75 +116,97 @@ export class TypeOrmBenchmarkStore implements BenchmarkStore {
   }
 
   async create(input: BenchmarkInput): Promise<BenchmarkEntry> {
-    const modelRepo = this.dataSource.getRepository(LLMModel);
-    const benchmarkRepo = this.dataSource.getRepository(Benchmark);
-    const scoreRepo = this.dataSource.getRepository(Score);
+    return this.dataSource.transaction(async (manager) => {
+      const modelRepo = manager.getRepository(LLMModel);
+      const benchmarkRepo = manager.getRepository(Benchmark);
+      const scoreRepo = manager.getRepository(Score);
 
-    const model = await modelRepo.findOneByOrFail({ slug: input.modelSlug });
+      const model = await modelRepo.findOneByOrFail({
+        slug: input.modelSlug,
+      });
 
-    const benchmark =
-      (await benchmarkRepo.findOneBy({ name: input.benchmarkName })) ??
-      (await benchmarkRepo.save(
-        benchmarkRepo.create({
+      const benchmark =
+        (await benchmarkRepo.findOneBy({
           name: input.benchmarkName,
-          description: null,
+        })) ??
+        (await benchmarkRepo.save(
+          benchmarkRepo.create({
+            name: input.benchmarkName,
+            description: null,
+          }),
+        ));
+
+      const source = await this.findOrCreateSource(
+        input.source ?? DEFAULT_SOURCE_NAME,
+        manager,
+      );
+
+      await scoreRepo.save(
+        scoreRepo.create({
+          modelId: model.id,
+          benchmarkId: benchmark.id,
+          source,
+          value: input.score,
+          fetchedAt: new Date(),
         }),
-      ));
+      );
 
-    const source = await this.findOrCreateSource(
-      input.source ?? DEFAULT_SOURCE_NAME,
-    );
+      await recalculateBenchmarkRankings(this.dataSource, manager);
 
-    await scoreRepo.save(
-      scoreRepo.create({
-        modelId: model.id,
-        benchmarkId: benchmark.id,
-        source,
-        value: input.score,
-        fetchedAt: new Date(),
-      }),
-    );
-
-    return {
-      id: formatBenchmarkId(model.id, benchmark.id),
-      modelSlug: model.slug,
-      benchmarkName: benchmark.name,
-      score: input.score,
-      unit: input.unit ?? '%',
-      source: source.name,
-    };
+      return {
+        id: formatBenchmarkId(model.id, benchmark.id),
+        modelSlug: model.slug,
+        benchmarkName: benchmark.name,
+        score: input.score,
+        unit: input.unit ?? '%',
+        source: source.name,
+      };
+    });
   }
 
   async update(
     id: BenchmarkId,
     input: BenchmarkUpdateInput,
   ): Promise<BenchmarkEntry | null> {
-    const scoreRepo = this.dataSource.getRepository(Score);
-    const existing = await scoreRepo.findOne({
-      where: { modelId: id.modelId, benchmarkId: id.benchmarkId },
-      relations: { model: true, benchmark: true, source: true },
+    return this.dataSource.transaction(async (manager) => {
+      const scoreRepo = manager.getRepository(Score);
+      const existing = await scoreRepo.findOne({
+        where: { modelId: id.modelId, benchmarkId: id.benchmarkId },
+        relations: { model: true, benchmark: true, source: true },
+      });
+
+      if (!existing) {
+        return null;
+      }
+
+      existing.value = input.score;
+      existing.fetchedAt = new Date();
+
+      if (input.source !== undefined) {
+        existing.source = await this.findOrCreateSource(input.source, manager);
+      }
+
+      await scoreRepo.save(existing);
+      await recalculateBenchmarkRankings(this.dataSource, manager);
+
+      return toBenchmarkEntry(existing, input.unit ?? '%');
     });
-
-    if (!existing) {
-      return null;
-    }
-
-    existing.value = input.score;
-    existing.fetchedAt = new Date();
-    if (input.source !== undefined) {
-      existing.source = await this.findOrCreateSource(input.source);
-    }
-
-    await scoreRepo.save(existing);
-
-    return toBenchmarkEntry(existing, input.unit ?? '%');
   }
 
   async delete(id: BenchmarkId): Promise<boolean> {
-    const result = await this.dataSource.getRepository(Score).delete({
-      modelId: id.modelId,
-      benchmarkId: id.benchmarkId,
+    return this.dataSource.transaction(async (manager) => {
+      const result = await manager.getRepository(Score).delete({
+        modelId: id.modelId,
+        benchmarkId: id.benchmarkId,
+      });
+
+      const deleted = (result.affected ?? 0) > 0;
+
+      if (deleted) {
+        await recalculateBenchmarkRankings(this.dataSource, manager);
+      }
+
+      return deleted;
     });
-    return (result.affected ?? 0) > 0;
   }
 }
