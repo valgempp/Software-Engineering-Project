@@ -29,7 +29,7 @@ export function parseNewsFeed(xml: string): unknown[] {
   return Array.from(xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/g), (match) => {
     const field = (name: string) => {
       const pattern = new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + name + '>');
-      return decodeXml(pattern.exec(match[1])?.[1]?.trim() ?? '');
+      return decodeXml(pattern.exec(match[1] ?? '')?.[1]?.trim() ?? '');
     };
     return { title: field('title'), url: field('link'), publishedAt: field('pubDate') };
   });
