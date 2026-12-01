@@ -127,9 +127,9 @@ Difficulté 4/5
 
 Difficulté 2/5
 
-- [ ] 5 routes `/api/sources` + validation Zod (enum `source_type`)
-- [ ] Suppression refusée si des scores y sont rattachés
-- [ ] Tests unitaires + intégration, Postman, `openapi.json`
+- [x] 5 routes `/api/sources` + validation Zod (enum `source_type`)
+- [x] Suppression refusée si des scores y sont rattachés
+- [x] Tests unitaires + intégration, Postman, `openapi.json`
 
 **Fini quand** : les 5 routes passent leurs tests en CI.
 
@@ -184,7 +184,7 @@ Difficulté 3/5
 Difficulté 1/5 (bien plus si MongoDB imposé)
 
 - [ ] Demander au prof : MongoDB Atlas obligatoire ou PostgreSQL accepté ?
-- [ ] Documenter la configuration `.env` et la connexion dans le README
+- [x] Documenter la configuration `.env` et la connexion dans le README
 
 **Fini quand** : décision écrite et appliquée.
 
@@ -314,8 +314,10 @@ Les 19 stories ouvertes sont toutes couvertes. Assignation Jira actuelle → ass
 | --- | -------------------------------------------------------------------------------------------------------------- | ----------- |
 | 1   | MongoDB Atlas imposé ou PostgreSQL accepté pour le Lab 7 ? (prof)                                              | 3.3, 3.1    |
 | 2   | Lab 7 noté par personne ou par équipe ? (prof)                                                                 | répartition |
-| 3   | `kind` ou `type` pour `/api/rankings` ?                                                                        | 2.4         |
-| 4   | Garder les endpoints Lab 5/6 (`model-suggestions`, `comparisons`, `saved-comparisons`) dans le produit final ? | 1.2, docs   |
-| 5   | Quelles sources externes (benchmarks en %, RSS) ?                                                              | 4.4         |
+| 3   | Garder les endpoints Lab 5/6 (`model-suggestions`, `comparisons`, `saved-comparisons`) dans le produit final ? | 1.2, docs   |
+| 4   | Quelles sources externes (benchmarks en %, RSS) ?                                                              | 4.4         |
 
-Tranché : authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner.
+Tranché :
+
+- authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner ;
+- paramètre de `/api/rankings` : **`type=benchmark|community`**, comme le SDD (PR #13).
