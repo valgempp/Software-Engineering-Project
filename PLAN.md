@@ -81,8 +81,8 @@ Difficulté 1/5
 
 Difficulté 1/5
 
-- [ ] Créer la collection Saved comparisons (absente de `postman/`)
-- [ ] Ajouter `PUT` et `DELETE /api/models/:slug` à la collection Catalog
+- [x] Créer la collection Saved comparisons (absente de `postman/`)
+- [x] Ajouter `PUT` et `DELETE /api/models/:slug` à la collection Catalog
 
 **Fini quand** : chaque groupe de routes a sa collection Postman exportée dans `postman/`.
 
