@@ -30,7 +30,9 @@
   "paths": {
     "/api/health": {
       "get": {
-        "tags": ["Health"],
+        "tags": [
+          "Health"
+        ],
         "operationId": "getHealth",
         "summary": "Check API health",
         "responses": {
@@ -49,7 +51,9 @@
     },
     "/api/labs": {
       "get": {
-        "tags": ["Catalog"],
+        "tags": [
+          "Catalog"
+        ],
         "operationId": "getLabs",
         "summary": "List available benchmark labs",
         "responses": {
@@ -59,7 +63,9 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["labs"],
+                  "required": [
+                    "labs"
+                  ],
                   "properties": {
                     "labs": {
                       "type": "array",
@@ -78,7 +84,9 @@
     },
     "/api/models": {
       "get": {
-        "tags": ["Catalog"],
+        "tags": [
+          "Catalog"
+        ],
         "operationId": "listModels",
         "summary": "List the AI models of the catalogue, optionally for one lab",
         "parameters": [
@@ -121,7 +129,9 @@
         }
       },
       "post": {
-        "tags": ["Catalog"],
+        "tags": [
+          "Catalog"
+        ],
         "operationId": "createModel",
         "summary": "Add an AI model to an existing lab",
         "requestBody": {
@@ -180,7 +190,9 @@
     },
     "/api/models/{slug}": {
       "get": {
-        "tags": ["Catalog"],
+        "tags": [
+          "Catalog"
+        ],
         "operationId": "getModelBySlug",
         "summary": "Get an AI model by its slug",
         "parameters": [
@@ -228,7 +240,9 @@
         }
       },
       "put": {
-        "tags": ["Catalog"],
+        "tags": [
+          "Catalog"
+        ],
         "operationId": "updateModel",
         "summary": "Update the name, lab and release date of an AI model",
         "parameters": [
@@ -285,7 +299,9 @@
         }
       },
       "delete": {
-        "tags": ["Catalog"],
+        "tags": [
+          "Catalog"
+        ],
         "operationId": "deleteModel",
         "summary": "Delete an AI model that has no benchmark scores",
         "parameters": [
@@ -337,7 +353,9 @@
     },
     "/api/model-suggestions": {
       "get": {
-        "tags": ["Suggestions"],
+        "tags": [
+          "Suggestions"
+        ],
         "operationId": "listModelSuggestions",
         "summary": "List model suggestions",
         "responses": {
@@ -357,7 +375,9 @@
         }
       },
       "post": {
-        "tags": ["Suggestions"],
+        "tags": [
+          "Suggestions"
+        ],
         "operationId": "createModelSuggestion",
         "summary": "Create a model suggestion",
         "requestBody": {
@@ -416,7 +436,9 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["models"],
+                  "required": [
+                    "models"
+                  ],
                   "properties": {
                     "models": {
                       "type": "array",
@@ -448,7 +470,10 @@
                             "type": "array",
                             "items": {
                               "type": "object",
-                              "required": ["benchmark", "value"],
+                              "required": [
+                                "benchmark",
+                                "value"
+                              ],
                               "properties": {
                                 "benchmark": {
                                   "type": "string"
@@ -473,7 +498,9 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["error"],
+                  "required": [
+                    "error"
+                  ],
                   "properties": {
                     "error": {
                       "type": "string"
@@ -489,7 +516,9 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["error"],
+                  "required": [
+                    "error"
+                  ],
                   "properties": {
                     "error": {
                       "type": "string"
@@ -515,7 +544,9 @@
         }
       ],
       "get": {
-        "tags": ["Suggestions"],
+        "tags": [
+          "Suggestions"
+        ],
         "operationId": "getModelSuggestion",
         "summary": "Get a suggestion by ID",
         "responses": {
@@ -552,7 +583,9 @@
         }
       },
       "put": {
-        "tags": ["Suggestions"],
+        "tags": [
+          "Suggestions"
+        ],
         "operationId": "updateModelSuggestion",
         "summary": "Update a suggestion",
         "requestBody": {
@@ -599,7 +632,9 @@
         }
       },
       "delete": {
-        "tags": ["Suggestions"],
+        "tags": [
+          "Suggestions"
+        ],
         "operationId": "deleteModelSuggestion",
         "summary": "Delete a suggestion",
         "responses": {
@@ -642,7 +677,11 @@
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": ["id", "name", "models"],
+                    "required": [
+                      "id",
+                      "name",
+                      "models"
+                    ],
                     "additionalProperties": false,
                     "properties": {
                       "id": {
@@ -691,7 +730,10 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["name", "models"],
+                "required": [
+                  "name",
+                  "models"
+                ],
                 "additionalProperties": false,
                 "properties": {
                   "name": {
@@ -722,7 +764,11 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["id", "name", "models"],
+                  "required": [
+                    "id",
+                    "name",
+                    "models"
+                  ],
                   "additionalProperties": false,
                   "properties": {
                     "id": {
@@ -784,7 +830,11 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["id", "name", "models"],
+                  "required": [
+                    "id",
+                    "name",
+                    "models"
+                  ],
                   "additionalProperties": false,
                   "properties": {
                     "id": {
@@ -843,7 +893,10 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["name", "models"],
+                "required": [
+                  "name",
+                  "models"
+                ],
                 "additionalProperties": false,
                 "properties": {
                   "name": {
@@ -874,7 +927,11 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["id", "name", "models"],
+                  "required": [
+                    "id",
+                    "name",
+                    "models"
+                  ],
                   "additionalProperties": false,
                   "properties": {
                     "id": {
@@ -945,7 +1002,9 @@
     },
     "/api/benchmarks": {
       "get": {
-        "tags": ["Benchmarks"],
+        "tags": [
+          "Benchmarks"
+        ],
         "operationId": "listBenchmarks",
         "summary": "List benchmark scores for AI models",
         "responses": {
@@ -965,7 +1024,9 @@
         }
       },
       "post": {
-        "tags": ["Benchmarks"],
+        "tags": [
+          "Benchmarks"
+        ],
         "operationId": "createBenchmark",
         "summary": "Create a benchmark score for an existing AI model",
         "requestBody": {
@@ -1026,7 +1087,9 @@
         }
       ],
       "get": {
-        "tags": ["Benchmarks"],
+        "tags": [
+          "Benchmarks"
+        ],
         "operationId": "getBenchmarkById",
         "summary": "Retrieve a benchmark score by ID",
         "responses": {
@@ -1063,7 +1126,9 @@
         }
       },
       "put": {
-        "tags": ["Benchmarks"],
+        "tags": [
+          "Benchmarks"
+        ],
         "operationId": "updateBenchmark",
         "summary": "Update a benchmark score by ID",
         "requestBody": {
@@ -1110,7 +1175,9 @@
         }
       },
       "delete": {
-        "tags": ["Benchmarks"],
+        "tags": [
+          "Benchmarks"
+        ],
         "operationId": "deleteBenchmark",
         "summary": "Delete a benchmark score by ID",
         "responses": {
@@ -1142,7 +1209,9 @@
     },
     "/api/rankings": {
       "get": {
-        "tags": ["Rankings"],
+        "tags": [
+          "Rankings"
+        ],
         "operationId": "getRankings",
         "summary": "List AI models ordered by benchmark or community ranking",
         "parameters": [
@@ -1153,7 +1222,10 @@
             "description": "Ranking type to display (defaults to benchmark)",
             "schema": {
               "type": "string",
-              "enum": ["benchmark", "community"],
+              "enum": [
+                "benchmark",
+                "community"
+              ],
               "default": "benchmark"
             }
           }
@@ -1181,23 +1253,179 @@
           }
         }
       }
+    },
+    "/api/sources": {
+      "get": {
+        "operationId": "listSources",
+        "summary": "List import sources",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Source"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createSource",
+        "summary": "Create import source",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    },
+    "/api/sources/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getSource",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Source not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateSource",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Source not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteSource",
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Source not found"
+          },
+          "409": {
+            "description": "Source still has dependent records"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
       "Health": {
         "type": "object",
-        "required": ["status"],
+        "required": [
+          "status"
+        ],
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["ok"]
+            "enum": [
+              "ok"
+            ]
           }
         }
       },
       "Suggestion": {
         "type": "object",
-        "required": ["id", "name", "provider"],
+        "required": [
+          "id",
+          "name",
+          "provider"
+        ],
         "properties": {
           "id": {
             "type": "integer",
@@ -1215,7 +1443,10 @@
       },
       "SuggestionInput": {
         "type": "object",
-        "required": ["name", "provider"],
+        "required": [
+          "name",
+          "provider"
+        ],
         "additionalProperties": false,
         "properties": {
           "name": {
@@ -1232,7 +1463,12 @@
       },
       "CatalogModel": {
         "type": "object",
-        "required": ["name", "slug", "lab", "releaseDate"],
+        "required": [
+          "name",
+          "slug",
+          "lab",
+          "releaseDate"
+        ],
         "properties": {
           "name": {
             "type": "string"
@@ -1252,7 +1488,11 @@
       },
       "NewModelInput": {
         "type": "object",
-        "required": ["name", "slug", "lab"],
+        "required": [
+          "name",
+          "slug",
+          "lab"
+        ],
         "properties": {
           "name": {
             "type": "string",
@@ -1278,7 +1518,10 @@
       },
       "ModelUpdateInput": {
         "type": "object",
-        "required": ["name", "lab"],
+        "required": [
+          "name",
+          "lab"
+        ],
         "properties": {
           "name": {
             "type": "string",
@@ -1299,7 +1542,9 @@
       },
       "Error": {
         "type": "object",
-        "required": ["error"],
+        "required": [
+          "error"
+        ],
         "properties": {
           "error": {
             "type": "string"
@@ -1348,7 +1593,11 @@
       },
       "BenchmarkInput": {
         "type": "object",
-        "required": ["modelSlug", "benchmarkName", "score"],
+        "required": [
+          "modelSlug",
+          "benchmarkName",
+          "score"
+        ],
         "additionalProperties": false,
         "properties": {
           "modelSlug": {
@@ -1380,7 +1629,9 @@
       },
       "BenchmarkUpdateInput": {
         "type": "object",
-        "required": ["score"],
+        "required": [
+          "score"
+        ],
         "additionalProperties": false,
         "properties": {
           "score": {
@@ -1402,7 +1653,14 @@
       },
       "RankingEntry": {
         "type": "object",
-        "required": ["name", "slug", "lab", "rank", "score", "otherRank"],
+        "required": [
+          "name",
+          "slug",
+          "lab",
+          "rank",
+          "score",
+          "otherRank"
+        ],
         "properties": {
           "name": {
             "type": "string"
@@ -1429,13 +1687,86 @@
       },
       "RankingResponse": {
         "type": "object",
-        "required": ["models"],
+        "required": [
+          "models"
+        ],
         "properties": {
           "models": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RankingEntry"
             }
+          }
+        }
+      },
+      "SourceInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "BENCHMARK",
+              "NEWS"
+            ]
+          }
+        }
+      },
+      "Source": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "url",
+          "type",
+          "lastSuccessAt",
+          "lastError"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "BENCHMARK",
+              "NEWS"
+            ]
+          },
+          "lastSuccessAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
           }
         }
       }
