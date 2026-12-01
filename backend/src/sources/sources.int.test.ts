@@ -49,7 +49,10 @@ it('persists source CRUD in PostgreSQL', async () => {
   const path = '/api/sources/' + source.id;
   await api.get('/api/sources').expect(200);
   await api.get(path).expect(200);
-  await api.put(path).send({ ...input, name: 'Updated source' }).expect(200);
+  await api
+    .put(path)
+    .send({ ...input, name: 'Updated source' })
+    .expect(200);
   expect((await repository.findOneByOrFail({ id: source.id })).name).toBe(
     'Updated source',
   );
