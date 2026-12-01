@@ -96,9 +96,7 @@ npm run check          # all of the above except the integration tests
 
 ## Database configuration (Lab 7)
 
-The current implementation uses PostgreSQL 17 and TypeORM. Confirmation from
-the instructor that PostgreSQL is accepted instead of MongoDB Atlas is pending.
-Do not migrate the database until that decision has been recorded.
+The project retains PostgreSQL 17 and TypeORM for Lab 7, as confirmed by the project team. No migration to MongoDB Atlas is planned.
 
 Copy `.env.example` to `.env` at the repository root. Never commit the real
 `.env` file or share its password.
