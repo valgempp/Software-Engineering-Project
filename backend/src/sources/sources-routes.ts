@@ -3,11 +3,13 @@ import { z } from 'zod';
 import { QueryFailedError, type Repository } from 'typeorm';
 import { Source, SourceType } from '../entities/Source.js';
 
-const inputSchema = z.object({
-  name: z.string().trim().min(1).max(100),
-  url: z.url({ protocol: /^https?$/ }),
-  type: z.enum(SourceType),
-}).strict();
+const inputSchema = z
+  .object({
+    name: z.string().trim().min(1).max(100),
+    url: z.url({ protocol: /^https?$/ }),
+    type: z.enum(SourceType),
+  })
+  .strict();
 
 export function sourcesRouter(repository: Repository<Source>): Router {
   const router = Router();
@@ -38,11 +40,13 @@ export function sourcesRouter(repository: Repository<Source>): Router {
       res.status(400).json({ error: 'Invalid source fields' });
       return;
     }
-    const source = await repository.save(repository.create({
-      ...input.data,
-      lastSuccessAt: null,
-      lastError: null,
-    }));
+    const source = await repository.save(
+      repository.create({
+        ...input.data,
+        lastSuccessAt: null,
+        lastError: null,
+      }),
+    );
     res.location('/api/sources/' + source.id).status(201).json(source);
   });
 
@@ -70,8 +74,10 @@ export function sourcesRouter(repository: Repository<Source>): Router {
       }
       res.status(204).end();
     } catch (error) {
-      if (error instanceof QueryFailedError &&
-          (error.driverError as { code?: string }).code === '23503') {
+      if (
+        error instanceof QueryFailedError &&
+        (error.driverError as { code?: string }).code === '23503'
+      ) {
         res.status(409).json({ error: 'Source still has dependent records' });
         return;
       }
