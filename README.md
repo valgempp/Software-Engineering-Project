@@ -8,17 +8,52 @@ Specifications: `docs/BRD`, `docs/SRS`, `docs/SDD`.
 
 ## Status
 
-Implemented: model catalogue (`/models`) and model pages (`/models/:slug`), with fictional demo data.
+Implemented, with fictional demo data:
+
+- model catalogue (`/models`), model pages (`/models/:slug`) and the full models CRUD;
+- benchmark scores CRUD (`/api/benchmarks`);
+- ranking page (`/ranking`) with the benchmarks / community toggle (ranks stay empty, see [Limits](#limits));
+- live and saved comparisons of 2 to 10 models (API only);
+- model suggestions (API only, Lab 5/6 exercise).
+
 Not implemented yet: rankings computation, accounts, votes, comments, news, administration, imports.
+The work plan is in [`PLAN.md`](PLAN.md).
 
 ## Stack
 
 npm workspaces, all in TypeScript:
 
 - `backend/` — Node.js + Express 5, TypeORM + PostgreSQL
-  (`GET /api/health`, `GET /api/labs`, `GET/POST /api/models`, `GET /api/models/:slug`)
 - `frontend/` — React + Vite + React Router + Tailwind CSS
 - `shared/` — types shared by the backend and the frontend (no runtime code)
+
+## Pages
+
+| Route           | Content                                                |
+| --------------- | ------------------------------------------------------ |
+| `/`             | Home page                                              |
+| `/models`       | Labs in alphabetical order, with their models          |
+| `/models/:slug` | Model header, ranks, benchmark scores, community block |
+| `/ranking`      | Benchmarks or community ranking, unranked models below |
+
+## API
+
+Interactive documentation: Swagger UI at `/api-docs`, specification at `GET /api/openapi.json`.
+
+| Method                 | Route                        | Description                                                              |
+| ---------------------- | ---------------------------- | ------------------------------------------------------------------------ |
+| `GET`                  | `/api/health`                | The API process answers                                                  |
+| `GET`                  | `/api/labs`                  | Labs and their models, alphabetical order                                |
+| `GET`, `POST`          | `/api/models`                | List models (optional `?lab=` filter), create a model in an existing lab |
+| `GET`, `PUT`, `DELETE` | `/api/models/:slug`          | Model detail with scores, update, delete (`409` if it still has scores)  |
+| `GET`, `POST`          | `/api/benchmarks`            | List or create benchmark scores                                          |
+| `GET`, `PUT`, `DELETE` | `/api/benchmarks/:id`        | One score; `id` is `<modelId>-<benchmarkId>`                             |
+| `GET`                  | `/api/rankings`              | `?kind=benchmarks` or `?kind=community`                                  |
+| `GET`                  | `/api/comparisons`           | `?models=slug1,slug2,...` (2 to 10 distinct models)                      |
+| `GET`, `POST`          | `/api/saved-comparisons`     | List or create saved comparisons                                         |
+| `GET`, `PUT`, `DELETE` | `/api/saved-comparisons/:id` | One saved comparison                                                     |
+| `GET`, `POST`          | `/api/model-suggestions`     | List or create model suggestions                                         |
+| `GET`, `PUT`, `DELETE` | `/api/model-suggestions/:id` | One model suggestion                                                     |
 
 ## Requirements
 
@@ -84,6 +119,9 @@ whole schema again: always run it on a database that is up to date.
   two decimals are rounded by the column.
 - Aggregated scores and ranks stay empty until the ranking computation exists: the pages show
   "Not ranked" and "No votes yet".
+- `GET /api/rankings` is not declared in `backend/openapi.json` yet, so it is missing from Swagger and the
+  frontend calls it without the generated client.
+- Write routes (`POST`, `PUT`, `DELETE`) have no authentication yet: anybody can call them.
 
 ## Lab 6 - Saved comparisons (SCRUM-8, Maxence)
 

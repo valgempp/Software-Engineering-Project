@@ -99,42 +99,42 @@ Justifications du diagramme de classes :
 
 ### BRD — Pourquoi le logiciel est nécessaire
 
-- [ ] 1. Project Overview : purpose, objectives, business goals, scope
-- [ ] 2. Stakeholder Analysis : parties prenantes et leurs besoins
-- [ ] 3. Business Requirements : fonctionnels, non fonctionnels, conformité (RGPD : comptes, commentaires)
-- [ ] 4. Correspondance exigences métier → sections du SRS
-- [ ] 5. Business Process Flow : entrées, sorties, un diagramme par processus
-- [ ] 6. Risques et hypothèses
-- [ ] 7. Stratégie de mise en œuvre par phases
-- [ ] 8. Critères de succès chiffrés
-- [ ] 9. Approbation
+- [x] 1. Project Overview : purpose, objectives, business goals, scope
+- [x] 2. Stakeholder Analysis : parties prenantes et leurs besoins
+- [x] 3. Business Requirements : fonctionnels, non fonctionnels, conformité (RGPD : comptes, commentaires)
+- [x] 4. Correspondance exigences métier → sections du SRS
+- [x] 5. Business Process Flow : entrées, sorties, un diagramme par processus
+- [x] 6. Risques et hypothèses
+- [x] 7. Stratégie de mise en œuvre par phases
+- [x] 8. Critères de succès chiffrés
+- [x] 9. Approbation
 
 ### SRS — Ce que le système doit faire
 
-- [ ] 1. Introduction : but, périmètre, définitions, références, plan du document
-- [ ] 2. Description générale : perspective, fonctionnalités, profils utilisateurs, contraintes, hypothèses
-- [ ] 3. Exigences spécifiques : fonctionnelles (numérotées) et non fonctionnelles (performance, sécurité, maintenabilité)
-- [ ] 4. Scénarios de cas d'utilisation : acteurs, description, étapes, diagramme associé
-- [ ] 5. Diagrammes : classes, séquence, cas d'utilisation
-- [ ] 6. Interfaces externes : UI (wireframes), logicielles (API des sources), communication (HTTPS)
-- [ ] 7. Autres exigences : sécurité, confidentialité, compatibilité navigateurs
-- [ ] 8. Annexes et glossaire
+- [x] 1. Introduction : but, périmètre, définitions, références, plan du document
+- [x] 2. Description générale : perspective, fonctionnalités, profils utilisateurs, contraintes, hypothèses
+- [x] 3. Exigences spécifiques : fonctionnelles (numérotées) et non fonctionnelles (performance, sécurité, maintenabilité)
+- [x] 4. Scénarios de cas d'utilisation : acteurs, description, étapes, diagramme associé
+- [x] 5. Diagrammes : classes, séquence, cas d'utilisation
+- [x] 6. Interfaces externes : UI (wireframes), logicielles (API des sources), communication (HTTPS)
+- [x] 7. Autres exigences : sécurité, confidentialité, compatibilité navigateurs
+- [x] 8. Annexes et glossaire
 
 ### SDD — Comment le système sera conçu
 
-- [ ] 1. Introduction : but, périmètre, public, références (IEEE 1016)
-- [ ] 2. Vue d'ensemble du système
-- [ ] 3. Vues d'architecture : contexte, composants, déploiement
-- [ ] 4. Conception des données : entités, relations, règles d'intégrité
-- [ ] 5. Conception des interfaces : endpoints REST, écrans
-- [ ] 6. Conception détaillée : responsabilités des composants, séquence d'un cas clé, gestion des erreurs
-- [ ] 7. Sécurité et conformité : authentification, hachage des mots de passe, rôles, RGPD
-- [ ] 8. Performance, montée en charge, disponibilité
-- [ ] 9. Observabilité
-- [ ] 10. Internationalisation et accessibilité
-- [ ] 11. Justification des choix de conception
-- [ ] 12. Hypothèses et contraintes
-- [ ] 13. Points ouverts et évolutions
+- [x] 1. Introduction : but, périmètre, public, références (IEEE 1016)
+- [x] 2. Vue d'ensemble du système
+- [x] 3. Vues d'architecture : contexte, composants, déploiement
+- [x] 4. Conception des données : entités, relations, règles d'intégrité
+- [x] 5. Conception des interfaces : endpoints REST, écrans
+- [x] 6. Conception détaillée : responsabilités des composants, séquence d'un cas clé, gestion des erreurs
+- [x] 7. Sécurité et conformité : authentification, hachage des mots de passe, rôles, RGPD
+- [x] 8. Performance, montée en charge, disponibilité
+- [x] 9. Observabilité
+- [x] 10. Internationalisation et accessibilité
+- [x] 11. Justification des choix de conception
+- [x] 12. Hypothèses et contraintes
+- [x] 13. Points ouverts et évolutions
 
 ### Bonus
 
@@ -145,12 +145,12 @@ Justifications du diagramme de classes :
 
 | Diagramme | Document | À faire |
 | --- | --- | --- |
-| Classes et packages | SRS §5, SDD §4 | - [ ] Multiplicités, rôles, navigabilité, classe d'association, au moins une énumération |
-| Cas d'utilisation | SRS §5 | - [ ] Acteurs, `include`/`extend`, généralisations |
-| Activité (avec couloirs) | BRD §5 ou SRS §4 | - [ ] Au moins un nœud de décision |
-| Séquence | SRS §5, SDD §6 | - [ ] Fragments `alt` et `loop` |
-| États | SDD §6 | - [ ] Trouver l'objet du domaine qui a un vrai cycle de vie |
-| Déploiement | SDD §3 | - [ ] Clients, API, base de données, sources externes |
+| Classes et packages | SRS §5, SDD §4 | - [x] Multiplicités, rôles, navigabilité, classe d'association, au moins une énumération |
+| Cas d'utilisation | SRS §5 | - [x] Acteurs, `include`/`extend`, généralisations |
+| Activité (avec couloirs) | BRD §5 ou SRS §4 | - [x] Au moins un nœud de décision |
+| Séquence | SRS §5, SDD §6 | - [x] Fragments `alt` et `loop` |
+| États | SDD §6 | - [x] Trouver l'objet du domaine qui a un vrai cycle de vie |
+| Déploiement | SDD §3 | - [x] Clients, API, base de données, sources externes |
 
 Outils proposés : draw.io, Visual Paradigm Online, StarUML.
 
@@ -158,22 +158,22 @@ Outils proposés : draw.io, Visual Paradigm Online, StarUML.
 
 ### Phase 1 — Mise en place
 
-- [ ] Espace Jira Cloud (plan Free) ; un membre crée le projet et invite les autres
-- [ ] Projet avec le modèle Software Development → Scrum
+- [x] Espace Jira Cloud (plan Free) ; un membre crée le projet et invite les autres
+- [x] Projet avec le modèle Software Development → Scrum
 - [ ] Attribuer les rôles : Product Owner, Scrum Master, Developers
 
 ### Phase 2 — Backlog
 
 - [ ] Story map avec l'extension Easy Agile TeamRhythm
-- [ ] Epics par grand domaine fonctionnel
-- [ ] User stories au format « As a [user], I want to [goal], so that [benefit] »
-- [ ] Critères d'acceptation sur chaque story
-- [ ] Estimation en story points
+- [x] Epics par grand domaine fonctionnel
+- [x] User stories au format « As a [user], I want to [goal], so that [benefit] »
+- [x] Critères d'acceptation sur chaque story
+- [x] Estimation en story points
 
 ### Phase 3 — Sprint
 
 - [ ] Sprint de 2 semaines avec un Sprint Goal
-- [ ] Stories assignées, sous-tâches si besoin
+- [x] Stories assignées, sous-tâches si besoin
 - [ ] Tableau To Do → In Progress → Done mis à jour à chaque daily
 
 ### Phase 4 — Suivi, revue, rétrospective
@@ -188,4 +188,4 @@ Outils proposés : draw.io, Visual Paradigm Online, StarUML.
 
 ## 5. Suite du cours
 
-Développement Node.js (backend) et React (frontend), avec implémentation et tests suivis dans Jira.
+Développement Node.js (backend) et React (frontend), avec implémentation et tests suivis dans Jira. Plan de travail et répartition : [`PLAN.md`](PLAN.md).
