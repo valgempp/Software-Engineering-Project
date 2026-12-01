@@ -1,6 +1,8 @@
 import { client } from './api/generated/client.gen';
 import { getLabs, getModelBySlug, getRankings } from './api/generated/sdk.gen';
 
+// Same origin as the page, so requests go through the Vite proxy instead of a cross-origin call
+// to the API port. Absolute because `Request` rejects relative URLs outside the browser (tests).
 client.setConfig({ baseUrl: window.location.origin });
 
 export class ApiError extends Error {
