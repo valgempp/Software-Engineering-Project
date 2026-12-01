@@ -31,6 +31,13 @@ export async function fetchJson<T>(
   path: string,
   signal: AbortSignal,
 ): Promise<T> {
+  if (path === '/news') {
+    const response = await fetch('/api/news', { signal });
+    if (!response.ok) {
+      throw new ApiError(response.status, null);
+    }
+    return (await response.json()) as T;
+  }
   if (path.startsWith('/rankings?')) {
     const rawType = new URLSearchParams(path.slice('/rankings?'.length)).get(
       'type',
