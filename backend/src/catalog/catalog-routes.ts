@@ -1,6 +1,7 @@
 import type {
   CatalogModel,
   ErrorResponse,
+  LabDetail,
   LabsResponse,
   ModelDetail,
 } from '@aimc/shared';
@@ -22,12 +23,114 @@ const modelUpdateSchema = newModelSchema.omit({ slug: true });
 
 const labFilterSchema = z.string().trim().min(1).max(100).optional();
 
+// Upper bound of a PostgreSQL `integer` primary key.
+const labIdSchema = z.coerce.number().int().positive().max(2147483647);
+
+const labInputSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+});
+
 export function catalogRouter(catalog: Catalog): Router {
   const router = Router();
 
   router.get('/labs', async (_req, res) => {
     const body: LabsResponse = { labs: await catalog.listLabs() };
     res.json(body);
+  });
+
+  router.post('/labs', async (req, res) => {
+    const input = labInputSchema.safeParse(req.body);
+    if (!input.success) {
+      const body: ErrorResponse = {
+        error: 'Invalid or missing required fields',
+      };
+      res.status(400).json(body);
+      return;
+    }
+
+    if (await catalog.labNameTaken(input.data.name)) {
+      const body: ErrorResponse = { error: 'Lab name already exists' };
+      res.status(409).json(body);
+      return;
+    }
+
+    const body: LabDetail = await catalog.createLab(input.data);
+    res.status(201).json(body);
+  });
+
+  router.get('/labs/:id', async (req, res) => {
+    const id = labIdSchema.safeParse(req.params.id);
+    if (!id.success) {
+      const body: ErrorResponse = { error: 'Invalid lab id' };
+      res.status(400).json(body);
+      return;
+    }
+
+    const lab = await catalog.findLab(id.data);
+    if (!lab) {
+      const body: ErrorResponse = { error: 'Lab not found' };
+      res.status(404).json(body);
+      return;
+    }
+
+    const body: LabDetail = lab;
+    res.json(body);
+  });
+
+  router.put('/labs/:id', async (req, res) => {
+    const id = labIdSchema.safeParse(req.params.id);
+    if (!id.success) {
+      const body: ErrorResponse = { error: 'Invalid lab id' };
+      res.status(400).json(body);
+      return;
+    }
+
+    const input = labInputSchema.safeParse(req.body);
+    if (!input.success) {
+      const body: ErrorResponse = {
+        error: 'Invalid or missing required fields',
+      };
+      res.status(400).json(body);
+      return;
+    }
+
+    if (!(await catalog.findLab(id.data))) {
+      const body: ErrorResponse = { error: 'Lab not found' };
+      res.status(404).json(body);
+      return;
+    }
+
+    if (await catalog.labNameTaken(input.data.name, id.data)) {
+      const body: ErrorResponse = { error: 'Lab name already exists' };
+      res.status(409).json(body);
+      return;
+    }
+
+    const body: LabDetail = await catalog.updateLab(id.data, input.data);
+    res.json(body);
+  });
+
+  router.delete('/labs/:id', async (req, res) => {
+    const id = labIdSchema.safeParse(req.params.id);
+    if (!id.success) {
+      const body: ErrorResponse = { error: 'Invalid lab id' };
+      res.status(400).json(body);
+      return;
+    }
+
+    if (!(await catalog.findLab(id.data))) {
+      const body: ErrorResponse = { error: 'Lab not found' };
+      res.status(404).json(body);
+      return;
+    }
+
+    if (!(await catalog.deleteLab(id.data))) {
+      const body: ErrorResponse = { error: 'Lab still has models' };
+      res.status(409).json(body);
+      return;
+    }
+
+    res.status(204).end();
   });
 
   router.get('/models', async (req, res) => {

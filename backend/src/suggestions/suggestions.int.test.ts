@@ -43,6 +43,13 @@ function api() {
         createModel: () => Promise.resolve(null),
         updateModel: () => Promise.resolve(null),
         deleteModel: () => Promise.resolve(false),
+        findLab: () => Promise.resolve(null),
+        labNameTaken: () => Promise.resolve(false),
+        createLab: (input) =>
+          Promise.resolve({ id: 1, ...input, logoUrl: null }),
+        updateLab: (id, input) =>
+          Promise.resolve({ id, ...input, logoUrl: null }),
+        deleteLab: () => Promise.resolve(false),
       },
       suggestions: new TypeOrmSuggestionStore(
         dataSource.getRepository(ModelSuggestion),

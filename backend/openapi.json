@@ -74,6 +74,201 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": ["Catalog"],
+        "operationId": "createLab",
+        "summary": "Create a lab without logo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Lab created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing required fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Lab name already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/labs/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      ],
+      "get": {
+        "tags": ["Catalog"],
+        "operationId": "getLab",
+        "summary": "Get a lab",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid lab id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Lab not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Catalog"],
+        "operationId": "updateLab",
+        "summary": "Rename a lab; its logo is kept",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lab updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid lab id or invalid fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Lab not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Lab name already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Catalog"],
+        "operationId": "deleteLab",
+        "summary": "Delete a lab that has no models",
+        "responses": {
+          "204": {
+            "description": "Lab deleted"
+          },
+          "400": {
+            "description": "Invalid lab id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Lab not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Lab still has models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/models": {
@@ -1192,6 +1387,36 @@
           "status": {
             "type": "string",
             "enum": ["ok"]
+          }
+        }
+      },
+      "LabDetail": {
+        "type": "object",
+        "required": ["id", "name", "logoUrl"],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Aurora Demo Lab"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "/demo-logos/aurora-demo-lab.png"
+          }
+        }
+      },
+      "LabInput": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           }
         }
       },

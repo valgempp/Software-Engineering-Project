@@ -1,4 +1,4 @@
-import type { CatalogModel, LabsResponse } from '@aimc/shared';
+import type { CatalogModel, LabDetail, LabsResponse } from '@aimc/shared';
 import {
   PostgreSqlContainer,
   type StartedPostgreSqlContainer,
@@ -109,6 +109,7 @@ describe('catalogue on PostgreSQL', () => {
     expect(res.body).toEqual({
       labs: [
         {
+          id: expect.any(Number) as number,
           name: 'Aurora Demo Lab',
           logoUrl: '/demo-logos/aurora-demo-lab.png',
           models: [
@@ -117,6 +118,7 @@ describe('catalogue on PostgreSQL', () => {
           ],
         },
         {
+          id: expect.any(Number) as number,
           name: 'Borealis Demo Lab',
           logoUrl: null,
           models: [
@@ -124,7 +126,12 @@ describe('catalogue on PostgreSQL', () => {
             { name: 'Borealis Ember (demo)', slug: 'borealis-ember-demo' },
           ],
         },
-        { name: 'Cirrus Demo Lab', logoUrl: null, models: [] },
+        {
+          id: expect.any(Number) as number,
+          name: 'Cirrus Demo Lab',
+          logoUrl: null,
+          models: [],
+        },
       ],
     });
   });
@@ -255,6 +262,52 @@ describe('catalogue on PostgreSQL', () => {
     await expect(
       dataSource.getRepository(Lab).delete({ name: 'Aurora Demo Lab' }),
     ).rejects.toThrow();
+  });
+
+  it('POST, GET, PUT then DELETE /api/labs/:id manage a lab', async () => {
+    const created = await api().post('/api/labs').send({ name: 'Zephyr Lab' });
+    const { id } = created.body as LabDetail;
+    const detail = await api().get(`/api/labs/${id}`);
+    const updated = await api()
+      .put(`/api/labs/${id}`)
+      .send({ name: 'Zephyr Labs' });
+    const listed = await api().get('/api/labs');
+    const deleted = await api().delete(`/api/labs/${id}`);
+    const afterDelete = await api().get(`/api/labs/${id}`);
+
+    expect(created.status).toBe(201);
+    expect(detail.body).toEqual({ id, name: 'Zephyr Lab', logoUrl: null });
+    expect(updated.body).toEqual({ id, name: 'Zephyr Labs', logoUrl: null });
+    expect((listed.body as LabsResponse).labs).toContainEqual({
+      id,
+      name: 'Zephyr Labs',
+      logoUrl: null,
+      models: [],
+    });
+    expect(deleted.status).toBe(204);
+    expect(afterDelete.status).toBe(404);
+  });
+
+  it('POST /api/labs refuses a name that already exists', async () => {
+    const res = await api().post('/api/labs').send({ name: 'Aurora Demo Lab' });
+
+    expect(res.status).toBe(409);
+    expect(
+      await dataSource.getRepository(Lab).countBy({ name: 'Aurora Demo Lab' }),
+    ).toBe(1);
+  });
+
+  it('DELETE /api/labs/:id keeps a lab that still has models', async () => {
+    const aurora = await dataSource
+      .getRepository(Lab)
+      .findOneByOrFail({ name: 'Aurora Demo Lab' });
+
+    const res = await api().delete(`/api/labs/${aurora.id}`);
+
+    expect(res.status).toBe(409);
+    expect(
+      await dataSource.getRepository(Lab).existsBy({ id: aurora.id }),
+    ).toBe(true);
   });
 
   it('sorts without depending on the case of the names', async () => {

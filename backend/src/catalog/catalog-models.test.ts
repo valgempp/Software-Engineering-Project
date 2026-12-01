@@ -46,6 +46,11 @@ function createTestApp() {
       models = models.filter((model) => model.slug !== slug);
       return Promise.resolve(true);
     },
+    findLab: () => Promise.resolve(null),
+    labNameTaken: () => Promise.resolve(false),
+    createLab: (input) => Promise.resolve({ id: 1, ...input, logoUrl: null }),
+    updateLab: (id, input) => Promise.resolve({ id, ...input, logoUrl: null }),
+    deleteLab: () => Promise.resolve(false),
   };
 
   const app = express();

@@ -8,6 +8,16 @@ export type Health = {
     status: 'ok';
 };
 
+export type LabDetail = {
+    id: number;
+    name: string;
+    logoUrl: string | null;
+};
+
+export type LabInput = {
+    name: string;
+};
+
 export type Suggestion = {
     id: number;
     name: string;
@@ -114,6 +124,136 @@ export type GetLabsResponses = {
 };
 
 export type GetLabsResponse = GetLabsResponses[keyof GetLabsResponses];
+
+export type CreateLabData = {
+    body: LabInput;
+    path?: never;
+    query?: never;
+    url: '/api/labs';
+};
+
+export type CreateLabErrors = {
+    /**
+     * Invalid or missing required fields
+     */
+    400: Error;
+    /**
+     * Lab name already exists
+     */
+    409: Error;
+};
+
+export type CreateLabError = CreateLabErrors[keyof CreateLabErrors];
+
+export type CreateLabResponses = {
+    /**
+     * Lab created
+     */
+    201: LabDetail;
+};
+
+export type CreateLabResponse = CreateLabResponses[keyof CreateLabResponses];
+
+export type DeleteLabData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/labs/{id}';
+};
+
+export type DeleteLabErrors = {
+    /**
+     * Invalid lab id
+     */
+    400: Error;
+    /**
+     * Lab not found
+     */
+    404: Error;
+    /**
+     * Lab still has models
+     */
+    409: Error;
+};
+
+export type DeleteLabError = DeleteLabErrors[keyof DeleteLabErrors];
+
+export type DeleteLabResponses = {
+    /**
+     * Lab deleted
+     */
+    204: void;
+};
+
+export type DeleteLabResponse = DeleteLabResponses[keyof DeleteLabResponses];
+
+export type GetLabData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/labs/{id}';
+};
+
+export type GetLabErrors = {
+    /**
+     * Invalid lab id
+     */
+    400: Error;
+    /**
+     * Lab not found
+     */
+    404: Error;
+};
+
+export type GetLabError = GetLabErrors[keyof GetLabErrors];
+
+export type GetLabResponses = {
+    /**
+     * Successful response
+     */
+    200: LabDetail;
+};
+
+export type GetLabResponse = GetLabResponses[keyof GetLabResponses];
+
+export type UpdateLabData = {
+    body: LabInput;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/labs/{id}';
+};
+
+export type UpdateLabErrors = {
+    /**
+     * Invalid lab id or invalid fields
+     */
+    400: Error;
+    /**
+     * Lab not found
+     */
+    404: Error;
+    /**
+     * Lab name already exists
+     */
+    409: Error;
+};
+
+export type UpdateLabError = UpdateLabErrors[keyof UpdateLabErrors];
+
+export type UpdateLabResponses = {
+    /**
+     * Lab updated
+     */
+    200: LabDetail;
+};
+
+export type UpdateLabResponse = UpdateLabResponses[keyof UpdateLabResponses];
 
 export type ListModelsData = {
     body?: never;
