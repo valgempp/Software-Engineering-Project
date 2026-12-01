@@ -102,9 +102,9 @@ Rappel : `/api/benchmarks` **est** le CRUD des scores (ID composite `modelId-ben
 
 Difficulté 2/5
 
-- [ ] `GET /api/labs/:id`, `POST`, `PUT`, `DELETE` (seul `GET /api/labs` existe)
-- [ ] Règles : nom unique, suppression refusée (409) si le lab a encore des modèles
-- [ ] Tests unitaires + intégration, collection Postman, `openapi.json`
+- [x] `GET /api/labs/:id`, `POST`, `PUT`, `DELETE` (seul `GET /api/labs` existe)
+- [x] Règles : nom unique, suppression refusée (409) si le lab a encore des modèles
+- [x] Tests unitaires + intégration, collection Postman, `openapi.json`
 
 **Fini quand** : les 5 routes passent leurs tests en CI. Base de la création de labs par l'admin (SCRUM-34).
 
