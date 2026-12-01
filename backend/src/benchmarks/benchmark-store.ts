@@ -1,4 +1,5 @@
 import type { DataSource } from 'typeorm';
+import { recalculateBenchmarkRankings } from '../ranking/recalculate-rankings.js';
 import {
   Benchmark,
   LLMModel,
@@ -141,6 +142,8 @@ export class TypeOrmBenchmarkStore implements BenchmarkStore {
       }),
     );
 
+    await recalculateBenchmarkRankings(this.dataSource);
+
     return {
       id: formatBenchmarkId(model.id, benchmark.id),
       modelSlug: model.slug,
@@ -172,6 +175,7 @@ export class TypeOrmBenchmarkStore implements BenchmarkStore {
     }
 
     await scoreRepo.save(existing);
+    await recalculateBenchmarkRankings(this.dataSource);
 
     return toBenchmarkEntry(existing, input.unit ?? '%');
   }
@@ -181,6 +185,10 @@ export class TypeOrmBenchmarkStore implements BenchmarkStore {
       modelId: id.modelId,
       benchmarkId: id.benchmarkId,
     });
-    return (result.affected ?? 0) > 0;
+    const deleted = (result.affected ?? 0) > 0;
+    if (deleted) {
+      await recalculateBenchmarkRankings(this.dataSource);
+    }
+    return deleted;
   }
 }
