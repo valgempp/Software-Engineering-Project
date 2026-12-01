@@ -1,11 +1,12 @@
-import type { DataSource } from 'typeorm';
+import type { DataSource, EntityManager } from 'typeorm';
 import { LLMModel, Score } from '../entities/index.js';
 import { calculateBenchmarkRanking } from './ranking-service.js';
 
 export async function recalculateBenchmarkRankings(
   db: DataSource,
+  existingManager?: EntityManager,
 ): Promise<void> {
-  await db.transaction(async (manager) => {
+  const recalculate = async (manager: EntityManager): Promise<void> => {
     const models = await manager.getRepository(LLMModel).find();
     const scores = await manager.getRepository(Score).find();
 
@@ -26,5 +27,11 @@ export async function recalculateBenchmarkRankings(
         benchmarkRank: result.rank,
       });
     }
-  });
+  };
+
+  if (existingManager) {
+    await recalculate(existingManager);
+  } else {
+    await db.transaction(recalculate);
+  }
 }

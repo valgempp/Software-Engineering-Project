@@ -100,4 +100,39 @@ describe('RankingService with PostgreSQL', () => {
     expect((await getModel(lumen)).benchmarkRank).toBeNull();
     expect((await getModel(drift)).benchmarkRank).toBe(1);
   });
+
+  it('rolls back benchmark creation when ranking update fails', async () => {
+    const slug = 'aurora-lumen-2-demo';
+
+    const before = await api().get('/api/benchmarks');
+    const modelBefore = await getModel(slug);
+
+    // Reject any non-null rank for this model.
+    await db.query(`
+      ALTER TABLE models
+      ADD CONSTRAINT test_ranking_rollback
+      CHECK (slug <> 'aurora-lumen-2-demo' OR benchmark_rank IS NULL)
+    `);
+
+    try {
+      const response = await api().post('/api/benchmarks').send({
+        modelSlug: slug,
+        benchmarkName: 'Demo Rollback Benchmark',
+        score: 100,
+      });
+
+      expect(response.status).toBe(500);
+
+      const after = await api().get('/api/benchmarks');
+      const modelAfter = await getModel(slug);
+
+      expect(after.body).toEqual(before.body);
+      expect(modelAfter.benchmarkScore).toBe(modelBefore.benchmarkScore);
+      expect(modelAfter.benchmarkRank).toBe(modelBefore.benchmarkRank);
+    } finally {
+      await db.query(
+        'ALTER TABLE models DROP CONSTRAINT test_ranking_rollback',
+      );
+    }
+  });
 });

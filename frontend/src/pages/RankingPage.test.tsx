@@ -76,6 +76,28 @@ describe('/ranking', () => {
     ).toBeTruthy();
   });
 
+  it('explains why a model with a score is not ranked', async () => {
+    stubFetch({
+      body: {
+        models: [
+          {
+            name: 'Test Model',
+            slug: 'test-model',
+            lab: 'Test Lab',
+            rank: null,
+            score: 85,
+            otherRank: null,
+          },
+        ],
+      },
+    });
+
+    renderAt('/ranking');
+
+    expect(await screen.findByText(/Not enough benchmarks/)).toBeTruthy();
+    expect(await screen.findByText('No ranked models yet')).toBeTruthy();
+  });
+
   it('switches between benchmark and community rankings', async () => {
     const fetchMock = stubFetch({ body: ranking }, { body: { models: [] } });
 

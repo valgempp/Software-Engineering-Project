@@ -74,6 +74,9 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
                   {row.name}
                 </Link>{' '}
                 — {row.lab}
+                {type === 'benchmark' && row.score !== null && (
+                  <span> — Not enough benchmarks</span>
+                )}
               </li>
             ))}
           </ul>
