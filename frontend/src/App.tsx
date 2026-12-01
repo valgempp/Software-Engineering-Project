@@ -1,3 +1,4 @@
+import NewsPage from './pages/NewsPage';
 import RankingPage from './pages/RankingPage';
 import { Route, Routes } from 'react-router';
 import Layout from './components/Layout';
@@ -11,6 +12,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="news" element={<NewsPage />} />
         <Route path="ranking" element={<RankingPage />} />
         <Route path="models" element={<ModelsPage />} />
         <Route path="models/:slug" element={<ModelPage />} />
