@@ -62,7 +62,7 @@ Difficulté 1/5
 - [x] Créer les stories des travaux de TP absents de Jira : CI, CRUD Labs, CRUD Sources, refacto MVC, tests, middleware/helpers
 - [x] Clarifier les incohérences : SCRUM-15 (story « import », mais le CRUD des scores a été mergé sous ce numéro), SCRUM-20 « Terminé » alors que les rangs sont vides, SCRUM-4 sans description, SCRUM-34 (retirer le critère sur les logos, hors plan)
 - [x] Critères d'acceptation et story points sur chaque story
-- [ ] Sprint board à jour, burndown, velocity, sprint review, rétrospective (exports/captures)
+- [x] Sprint board à jour, burndown, velocity, sprint review, rétrospective (exports/captures)
 - [x] `README.md` : section Status et liste complète des endpoints (`/ranking`, `PUT/DELETE /api/models/:slug`, `/api/benchmarks`, `/api/model-suggestions`, `/api/comparisons`, `/api/saved-comparisons`, `/api-docs`)
 - [x] `RECAP_PROJET.md` : cocher les cases Sprint 1 déjà produites
 
