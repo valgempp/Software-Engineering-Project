@@ -1,3 +1,5 @@
+import { ModelAlias } from './ModelAlias.js';
+import { News } from './News.js';
 import { SavedComparison } from './SavedComparison.js';
 import { ModelSuggestion } from './ModelSuggestion.js';
 import { Benchmark } from './Benchmark.js';
@@ -10,6 +12,8 @@ export { Benchmark, Lab, LLMModel, ModelSuggestion, Score, Source };
 export { SourceType } from './Source.js';
 
 export const entities = [
+  ModelAlias,
+  News,
   SavedComparison,
   Lab,
   LLMModel,
