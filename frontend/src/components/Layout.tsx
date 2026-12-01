@@ -23,6 +23,9 @@ export default function Layout() {
             >
               Models
             </NavLink>
+            <NavLink to="/news" className="px-3 py-2">
+              News
+            </NavLink>
           </nav>
         </div>
       </header>
