@@ -72,8 +72,8 @@ Difficulté 1/5
 
 Difficulté 1/5
 
-- [ ] Commiter le client généré `frontend/src/api/generated/index.ts` (exports `benchmarks`, `updateModel`, `deleteModel` manquants)
-- [ ] Supprimer les branches distantes déjà mergées et `feature/SCRUM-15-benchmarks` (remplacée)
+- [x] Commiter le client généré `frontend/src/api/generated/index.ts` (exports `benchmarks`, `updateModel`, `deleteModel` manquants)
+- [x] Supprimer les branches distantes déjà mergées et `feature/SCRUM-15-benchmarks` (remplacée)
 
 **Fini quand** : `git status` propre sur `main`, seules les branches actives restent.
 
@@ -226,7 +226,7 @@ flowchart LR
 
 Difficulté 5/5
 
-- [ ] Reprendre `feature/SCRUM-26-create-account` (écrite par Valentin) et l'aligner sur le SDD : colonnes `role` (`USER`/`ADMIN`) et `status` (`ACTIVE`/`BLOCKED`)
+- [ ] Reprendre la PR #10 (`feature/SCRUM-26-create-account`, écrite par Valentin) et l'aligner sur le SDD : colonnes `role` (`USER`/`ADMIN`) et `status` (`ACTIVE`/`BLOCKED`)
 - [ ] Remplacer les sessions en base de SCRUM-26 par un **JWT de 7 jours en cookie `HttpOnly`, `Secure`, `SameSite`** (SDD + SCRUM-27)
 - [ ] Inscription : e-mail valide et unique, pseudo unique, mot de passe ≥ 8 caractères haché bcrypt, consentement obligatoire, connexion automatique
 - [ ] `POST /api/auth/login` (refus si `BLOCKED` : « Your account is blocked »), `POST /api/auth/logout` (efface le cookie)
