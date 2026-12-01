@@ -32,7 +32,10 @@ describe('Sources API', () => {
     return request(
       express()
         .use(express.json())
-        .use('/api/sources', sourcesRouter(repository as unknown as Repository<Source>)),
+        .use(
+          '/api/sources',
+          sourcesRouter(repository as unknown as Repository<Source>),
+        ),
     );
   }
 
@@ -52,7 +55,10 @@ describe('Sources API', () => {
       lastError: null,
     });
     await client.get('/api/sources/1').expect(200);
-    await client.put('/api/sources/1').send({ ...input, name: 'Updated' }).expect(200);
+    await client
+      .put('/api/sources/1')
+      .send({ ...input, name: 'Updated' })
+      .expect(200);
     await client.get('/api/sources/1').expect(200);
     await client.delete('/api/sources/1').expect(204);
     await client.get('/api/sources/1').expect(404);
