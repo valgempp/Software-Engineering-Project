@@ -1,4 +1,5 @@
 import RankingPage from './pages/RankingPage';
+import ComparePage from './pages/ComparePage';
 import { Route, Routes } from 'react-router';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
@@ -12,6 +13,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="ranking" element={<RankingPage />} />
+        <Route path="compare" element={<ComparePage />} />
         <Route path="models" element={<ModelsPage />} />
         <Route path="models/:slug" element={<ModelPage />} />
         <Route path="*" element={<NotFoundPage />} />
