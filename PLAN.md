@@ -174,7 +174,7 @@ Difficulté 3/5
 Difficulté 3/5
 
 - [x] Intégration (PostgreSQL réel) pour `benchmarks`, `rankings`, `comparisons`, `saved-comparisons` (seuls `catalog` et `suggestions` en ont)
-- [ ] Unitaires sur les controllers et la validation, sans Express ni base
+- [x] Unitaires sur les controllers et la validation, sans Express ni base
 - [x] Couverture ≥ 80 % maintenue
 
 **Fini quand** : chaque entité a au moins un test unitaire et un test d'intégration en CI.
