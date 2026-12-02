@@ -146,7 +146,7 @@ Difficulté 2/5
 
 ## Étape 3 — Lab 7 (MVC + tests)
 
-Hypothèse : on reste sur PostgreSQL/TypeORM. Si le prof impose MongoDB, 3.3 devient une migration complète de la base et passe avant tout le reste.
+Base de données : **PostgreSQL + TypeORM**, pas de migration vers MongoDB Atlas (3.3).
 
 ### Ordre de travail
 
@@ -181,9 +181,9 @@ Difficulté 3/5
 
 ### 3.3 Base de données — dev4 (Maxence)
 
-Difficulté 1/5 (bien plus si MongoDB imposé)
+Difficulté 1/5
 
-- [ ] Demander au prof : MongoDB Atlas obligatoire ou PostgreSQL accepté ?
+- [x] Choisir la base du Lab 7 : **PostgreSQL + TypeORM**, pas de MongoDB Atlas
 - [x] Documenter la configuration `.env` et la connexion dans le README
 
 **Fini quand** : décision écrite et appliquée.
@@ -371,14 +371,14 @@ Les 19 stories ouvertes sont toutes couvertes. Assignation Jira actuelle → ass
 
 ## Décisions à trancher
 
-| #   | Question                                                          | Bloque      |
-| --- | ----------------------------------------------------------------- | ----------- |
-| 1   | MongoDB Atlas imposé ou PostgreSQL accepté pour le Lab 7 ? (prof) | 3.3, 3.1    |
-| 2   | Lab 7 noté par personne ou par équipe ? (prof)                    | répartition |
-| 3   | Quelles sources externes (benchmarks en %, RSS) ?                 | 4.4         |
+| #   | Question                                          | Bloque      |
+| --- | ------------------------------------------------- | ----------- |
+| 1   | Lab 7 noté par personne ou par équipe ? (prof)    | répartition |
+| 2   | Quelles sources externes (benchmarks en %, RSS) ? | 4.4         |
 
 Tranché :
 
+- base de données du Lab 7 : **PostgreSQL + TypeORM**, pas de MongoDB Atlas (3.3) ;
 - authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner ;
 - paramètre de `/api/rankings` : **`type=benchmark|community`**, comme le SDD (PR #13) ;
 - endpoints `model-suggestions`, `comparisons` et `saved-comparisons` **gardés** : ils ont leur interface au Lab 8.
