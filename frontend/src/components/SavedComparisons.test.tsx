@@ -54,7 +54,7 @@ describe('SavedComparisons', () => {
 
     expect(await screen.findByText('My pick')).toBeTruthy();
     expect(
-      (screen.getByLabelText('Comparison name') as HTMLInputElement).value,
+      screen.getByLabelText<HTMLInputElement>('Comparison name').value,
     ).toBe('');
     const post = requestAt(fetchMock, 1);
     expect(post.method).toBe('POST');
@@ -68,20 +68,22 @@ describe('SavedComparisons', () => {
       <SavedComparisons selection={['aurora-atlas-demo']} onOpen={vi.fn()} />,
     );
     await screen.findByText('No saved comparisons yet');
-    const save = screen.getByRole('button', { name: 'Save selection' });
+    const save = screen.getByRole<HTMLButtonElement>('button', {
+      name: 'Save selection',
+    });
 
     fireEvent.change(screen.getByLabelText('Comparison name'), {
       target: { value: 'Too small' },
     });
-    expect((save as HTMLButtonElement).disabled).toBe(true);
+    expect(save.disabled).toBe(true);
 
     rerender(<SavedComparisons selection={selection} onOpen={vi.fn()} />);
-    expect((save as HTMLButtonElement).disabled).toBe(false);
+    expect(save.disabled).toBe(false);
 
     fireEvent.change(screen.getByLabelText('Comparison name'), {
       target: { value: '   ' },
     });
-    expect((save as HTMLButtonElement).disabled).toBe(true);
+    expect(save.disabled).toBe(true);
   });
 
   it('shows the message of the API when saving fails', async () => {
@@ -128,7 +130,10 @@ describe('SavedComparisons', () => {
   });
 
   it('deletes a comparison without reloading', async () => {
-    const fetchMock = stubFetch({ body: [demo] }, { status: 204 });
+    const fetchMock = stubFetch(
+      { body: [demo] },
+      { status: 204, body: undefined },
+    );
     render(<SavedComparisons selection={selection} onOpen={vi.fn()} />);
     await screen.findByText('Demo');
 

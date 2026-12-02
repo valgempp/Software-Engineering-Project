@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SavedComparisons from '../components/SavedComparisons';
 
 export default function ComparePage() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -26,12 +27,7 @@ export default function ComparePage() {
         Clear selection
       </button>
 
-      {/* Future integration:
-          <SavedComparisons
-            selection={selected}
-            onOpen={setSelected}
-          />
-      */}
+      <SavedComparisons selection={selected} onOpen={setSelected} />
     </section>
   );
 }
