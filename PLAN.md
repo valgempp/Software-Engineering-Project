@@ -1,7 +1,7 @@
 # Plan — AI Models Comparator
 
-> Établi le 1er décembre 2026 à partir de l'état de `main`, de `RECAP_PROJET.md`, des stories Jira ouvertes et des sujets TP6/TP7.
-> 4 étapes × 4 parties. Difficulté sur 5 : estimation à recaler en équipe.
+> Établi le 1er décembre 2026 à partir de l'état de `main`, de `RECAP_PROJET.md`, des stories Jira ouvertes et des sujets TP6/TP7 ; étape Lab 8 ajoutée le 2 décembre (TP8).
+> 5 étapes × 4 parties. Difficulté sur 5 : estimation à recaler en équipe.
 
 ## Méthode
 
@@ -23,12 +23,12 @@
 
 ### Répartition
 
-|                   | Étape 1                 | Étape 2                 | Étape 3                  | Étape 4                  |
-| ----------------- | ----------------------- | ----------------------- | ------------------------ | ------------------------ |
-| **dev1** Valentin | 1.1 CI + tests front    | 2.2 `RankingService`    | 3.1 Refacto MVC          | 4.2 Votes + communauté   |
-| **dev2** Noé      | 1.2 Jira + docs         | 2.1 CRUD Labs           | 3.2 Tests                | 4.1 Comptes, RBAC, RGPD  |
-| **dev3** Vivien   | 1.3 Assainissement      | 2.4 Conformité Rankings | 3.4 Middleware + helpers | 4.3 Commentaires + admin |
-| **dev4** Maxence  | 1.4 Collections Postman | 2.3 CRUD Sources        | 3.3 Décision BDD         | 4.4 Sources + news       |
+|                   | Étape 1                 | Étape 2                 | Étape 3                  | Lab 8                         | Étape 4                  |
+| ----------------- | ----------------------- | ----------------------- | ------------------------ | ----------------------------- | ------------------------ |
+| **dev1** Valentin | 1.1 CI + tests front    | 2.2 `RankingService`    | 3.1 Refacto MVC          | 8.1 Page `/compare`           | 4.2 Votes + communauté   |
+| **dev2** Noé      | 1.2 Jira + docs         | 2.1 CRUD Labs           | 3.2 Tests                | 8.2 Comparaisons sauvegardées | 4.1 Comptes, RBAC, RGPD  |
+| **dev3** Vivien   | 1.3 Assainissement      | 2.4 Conformité Rankings | 3.4 Middleware + helpers | 8.3 Page suggestions          | 4.3 Commentaires + admin |
+| **dev4** Maxence  | 1.4 Collections Postman | 2.3 CRUD Sources        | 3.3 Décision BDD         | 8.4 Navigation + E2E          | 4.4 Sources + news       |
 
 ⚠️ Les assignations du plan diffèrent de celles de Jira : mettre Jira à jour (1.2).
 
@@ -200,6 +200,67 @@ Difficulté 3/5
 
 ---
 
+## Lab 8 — Front React (CRUD depuis l'interface)
+
+Le TP8 demande des composants, des appels à l'API, un formulaire contrôlé, React Router, une suppression sans rechargement et des hooks. Déjà en place : Vite, proxy `/api`, composants, hook `useApi`, React Router, pages en lecture seule. **Manque : créer, modifier et supprimer depuis l'interface.** Les props sont typées par TypeScript : pas de `prop-types`, redondant (justifié dans le README en 8.4).
+
+### Ordre de travail
+
+1. **dev1** merge d'abord un squelette de `/compare` (route, page, état de sélection) : 8.2 s'y branche.
+2. **En parallèle** : dev1 (sélection + tableau), dev2 (comparaisons sauvegardées, dans son propre composant), dev3 (page suggestions).
+3. **dev4** en dernier : navigation, scénarios E2E, README.
+
+**Contrat 8.1 ↔ 8.2** : `ComparePage` possède `selected: string[]` et rend `<SavedComparisons selection={selected} onOpen={setSelected} />`.
+
+### 8.1 Page `/compare` — dev1 (Valentin)
+
+Difficulté 3/5
+
+- [ ] Route `/compare` et `ComparePage.tsx`, qui possède l'état de sélection (`selected: string[]`)
+- [ ] Sélection de 2 à 10 modèles du catalogue (`GET /api/models`), dans l'ordre de sélection
+- [ ] Tableau comparatif via `compareModels` (`GET /api/comparisons?models=…`) : une colonne par modèle, une ligne par benchmark, cellule vide sans score
+- [ ] États chargement, erreur et « sélectionnez au moins 2 modèles » ; cartes sur mobile
+- [ ] Tests de composant : sélection, ordre, erreur de l'API
+
+**Fini quand** : choisir 3 modèles affiche leurs scores côte à côte sans recharger la page.
+
+### 8.2 Comparaisons sauvegardées — dev2 (Noé)
+
+Difficulté 3/5
+
+- [ ] Hook `useSavedComparisons` (client généré) : liste, création, renommage, suppression, états chargement et erreur
+- [ ] Composant `SavedComparisons`, branché dans `ComparePage` selon le contrat ci-dessus
+- [ ] Formulaire contrôlé « Enregistrer la sélection » : nom de 1 à 100 caractères, bouton désactivé sous 2 modèles, message d'erreur de l'API (400, 404)
+- [ ] Liste : ouvrir (recharge la sélection), renommer (`PUT`), supprimer (`DELETE`) sans rechargement
+- [ ] Tests de composant : création, renommage, suppression, erreur de l'API
+
+**Fini quand** : créer, renommer et supprimer une comparaison met la liste à jour sans recharger la page.
+**Dépend de** : squelette de 8.1.
+
+### 8.3 Page suggestions — dev3 (Vivien)
+
+Difficulté 2/5
+
+- [ ] Route `/suggestions` : liste des suggestions (`GET /api/model-suggestions`)
+- [ ] Formulaire contrôlé : nom et fournisseur de 1 à 100 caractères, erreurs de validation affichées
+- [ ] Suppression sans rechargement (`DELETE`)
+- [ ] Tests de composant : ajout, suppression, erreur de l'API
+
+**Fini quand** : une suggestion ajoutée ou supprimée apparaît ou disparaît sans recharger la page.
+
+### 8.4 Navigation, E2E, documentation — dev4 (Maxence)
+
+Difficulté 2/5
+
+- [ ] Liens « Compare » et « Suggestions » dans `Layout.tsx`, même style actif pour tous les liens (dont « Ranking »), boutons dans `HomePage.tsx`
+- [ ] Scénarios Playwright : comparer 2 modèles ; enregistrer puis supprimer une comparaison ; ajouter puis supprimer une suggestion (sans laisser de données)
+- [ ] README : pages `/compare` et `/suggestions`, et « props typées par TypeScript, d'où pas de `prop-types` »
+
+**Fini quand** : les scénarios E2E passent en CI.
+**Dépend de** : 8.1, 8.2 et 8.3.
+
+---
+
 ## Étape 4 — Futur (fonctionnalités de la spec)
 
 TDD obligatoire pour toutes les règles métier.
@@ -310,14 +371,14 @@ Les 19 stories ouvertes sont toutes couvertes. Assignation Jira actuelle → ass
 
 ## Décisions à trancher
 
-| #   | Question                                                                                                       | Bloque      |
-| --- | -------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1   | MongoDB Atlas imposé ou PostgreSQL accepté pour le Lab 7 ? (prof)                                              | 3.3, 3.1    |
-| 2   | Lab 7 noté par personne ou par équipe ? (prof)                                                                 | répartition |
-| 3   | Garder les endpoints Lab 5/6 (`model-suggestions`, `comparisons`, `saved-comparisons`) dans le produit final ? | 1.2, docs   |
-| 4   | Quelles sources externes (benchmarks en %, RSS) ?                                                              | 4.4         |
+| #   | Question                                                          | Bloque      |
+| --- | ----------------------------------------------------------------- | ----------- |
+| 1   | MongoDB Atlas imposé ou PostgreSQL accepté pour le Lab 7 ? (prof) | 3.3, 3.1    |
+| 2   | Lab 7 noté par personne ou par équipe ? (prof)                    | répartition |
+| 3   | Quelles sources externes (benchmarks en %, RSS) ?                 | 4.4         |
 
 Tranché :
 
 - authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner ;
-- paramètre de `/api/rankings` : **`type=benchmark|community`**, comme le SDD (PR #13).
+- paramètre de `/api/rankings` : **`type=benchmark|community`**, comme le SDD (PR #13) ;
+- endpoints `model-suggestions`, `comparisons` et `saved-comparisons` **gardés** : ils ont leur interface au Lab 8.
