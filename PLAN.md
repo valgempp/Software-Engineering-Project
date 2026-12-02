@@ -161,10 +161,10 @@ Hypothèse : on reste sur PostgreSQL/TypeORM. Si le prof impose MongoDB, 3.3 dev
 
 Difficulté 3/5
 
-- [ ] Créer `backend/src/controllers/` : la logique (validation, règles, choix du code HTTP) quitte les routes
-- [ ] Routes réduites au mapping `méthode + chemin → controller`
-- [ ] Erreurs transmises par `next(err)` au `errorHandler` existant
-- [ ] Une entité de référence d'abord (catalog), revue en équipe, puis benchmarks, suggestions, saved-comparisons, rankings, comparisons, labs, sources
+- [x] Créer `backend/src/controllers/` : la logique (validation, règles, choix du code HTTP) quitte les routes
+- [x] Routes réduites au mapping `méthode + chemin → controller`
+- [x] Erreurs transmises par `next(err)` au `errorHandler` existant
+- [x] Une entité de référence d'abord (catalog), revue en équipe, puis benchmarks, suggestions, saved-comparisons, rankings, comparisons, labs, sources
 
 **Fini quand** : aucun fichier de routes ne contient de logique, et tous les tests existants passent sans modification de comportement.
 **Dépend de** : 3.2 pour les entités sans tests d'intégration (filet de sécurité avant refacto).
@@ -173,9 +173,9 @@ Difficulté 3/5
 
 Difficulté 3/5
 
-- [ ] Intégration (PostgreSQL réel) pour `benchmarks`, `rankings`, `comparisons`, `saved-comparisons` (seuls `catalog` et `suggestions` en ont)
+- [x] Intégration (PostgreSQL réel) pour `benchmarks`, `rankings`, `comparisons`, `saved-comparisons` (seuls `catalog` et `suggestions` en ont)
 - [ ] Unitaires sur les controllers et la validation, sans Express ni base
-- [ ] Couverture ≥ 80 % maintenue
+- [x] Couverture ≥ 80 % maintenue
 
 **Fini quand** : chaque entité a au moins un test unitaire et un test d'intégration en CI.
 
