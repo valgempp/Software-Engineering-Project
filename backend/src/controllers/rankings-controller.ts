@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
 import type { DataSource } from 'typeorm';
-import { LLMModel } from '../entities/index.js';
+import { findModelsWithLab } from '../db/query-helpers.js';
 
 export function listRankingsController(db: DataSource): RequestHandler {
   return async (req, res, next) => {
@@ -14,9 +14,7 @@ export function listRankingsController(db: DataSource): RequestHandler {
         return;
       }
 
-      const models = await db
-        .getRepository(LLMModel)
-        .find({ relations: { lab: true } });
+      const models = await findModelsWithLab(db);
 
       const rows = models.map((model) => ({
         name: model.name,

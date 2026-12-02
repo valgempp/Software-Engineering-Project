@@ -1,4 +1,10 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  BeforeInsert,
+  BeforeUpdate,
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 export const SourceType = {
   BENCHMARK: 'BENCHMARK',
@@ -29,4 +35,11 @@ export class Source {
 
   @Column({ name: 'last_error', type: 'text', nullable: true })
   lastError!: string | null;
+
+  @BeforeInsert()
+  @BeforeUpdate()
+  normalize(): void {
+    this.name = this.name.trim();
+    this.url = this.url.trim();
+  }
 }

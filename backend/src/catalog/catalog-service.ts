@@ -7,6 +7,13 @@ import type {
   NewModelInput,
 } from '@aimc/shared';
 import type { DataSource } from 'typeorm';
+import {
+  findLabByName,
+  findModelBySlugOrFail,
+  findModelBySlugWithDetails,
+  findModelsWithLab,
+  modelExistsBySlug,
+} from '../db/query-helpers.js';
 import { Lab, LLMModel, Score } from '../entities/index.js';
 
 export interface Catalog {
@@ -60,7 +67,7 @@ export class CatalogService implements Catalog {
   }
 
   async labNameTaken(name: string, exceptId?: number): Promise<boolean> {
-    const lab = await this.dataSource.getRepository(Lab).findOneBy({ name });
+    const lab = await findLabByName(this.dataSource, name);
     return lab !== null && lab.id !== exceptId;
   }
 
@@ -92,22 +99,17 @@ export class CatalogService implements Catalog {
   }
 
   async listModels(lab?: string): Promise<CatalogModel[]> {
-    const models = await this.dataSource.getRepository(LLMModel).find({
-      where: lab ? { lab: { name: lab } } : {},
-      relations: { lab: true },
-    });
+    const models = await findModelsWithLab(this.dataSource, lab);
 
     return models.sort(byName).map(toCatalogModel);
   }
 
   modelExists(slug: string): Promise<boolean> {
-    return this.dataSource.getRepository(LLMModel).existsBy({ slug });
+    return modelExistsBySlug(this.dataSource, slug);
   }
 
   async createModel(input: NewModelInput): Promise<CatalogModel | null> {
-    const lab = await this.dataSource
-      .getRepository(Lab)
-      .findOneBy({ name: input.lab });
+    const lab = await findLabByName(this.dataSource, input.lab);
     if (!lab) {
       return null;
     }
@@ -128,15 +130,13 @@ export class CatalogService implements Catalog {
     slug: string,
     input: Omit<NewModelInput, 'slug'>,
   ): Promise<CatalogModel | null> {
-    const lab = await this.dataSource
-      .getRepository(Lab)
-      .findOneBy({ name: input.lab });
+    const lab = await findLabByName(this.dataSource, input.lab);
     if (!lab) {
       return null;
     }
 
     const repo = this.dataSource.getRepository(LLMModel);
-    const model = await repo.findOneByOrFail({ slug });
+    const model = await findModelBySlugOrFail(this.dataSource, slug);
     model.name = input.name;
     model.releaseDate = input.releaseDate ?? null;
     model.lab = lab;
@@ -145,7 +145,7 @@ export class CatalogService implements Catalog {
 
   async deleteModel(slug: string): Promise<boolean> {
     const repo = this.dataSource.getRepository(LLMModel);
-    const model = await repo.findOneByOrFail({ slug });
+    const model = await findModelBySlugOrFail(this.dataSource, slug);
     const hasScores = await this.dataSource
       .getRepository(Score)
       .existsBy({ modelId: model.id });
@@ -158,10 +158,7 @@ export class CatalogService implements Catalog {
   }
 
   async findModel(slug: string): Promise<ModelDetail | null> {
-    const model = await this.dataSource.getRepository(LLMModel).findOne({
-      where: { slug },
-      relations: { lab: true, scores: { benchmark: true, source: true } },
-    });
+    const model = await findModelBySlugWithDetails(this.dataSource, slug);
     if (!model) {
       return null;
     }
