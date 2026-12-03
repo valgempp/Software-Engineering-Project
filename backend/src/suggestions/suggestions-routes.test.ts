@@ -1,13 +1,16 @@
 import express from 'express';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import type { ModelSuggestion } from '../entities/ModelSuggestion.js';
-import type { SuggestionInput, SuggestionStore } from './suggestion-store.js';
+import type {
+  SuggestionInput,
+  SuggestionRecord,
+  SuggestionStore,
+} from './suggestion-store.js';
 import { suggestionsRouter } from './suggestions-routes.js';
 
 function createTestApp() {
   const app = express();
-  const suggestions: ModelSuggestion[] = [];
+  const suggestions: SuggestionRecord[] = [];
 
   const store: SuggestionStore = {
     list() {
@@ -29,7 +32,7 @@ function createTestApp() {
       return Promise.resolve(true);
     },
     create(input: SuggestionInput) {
-      const suggestion: ModelSuggestion = {
+      const suggestion: SuggestionRecord = {
         id: suggestions.length + 1,
         ...input,
       };

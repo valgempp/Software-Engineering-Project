@@ -1,12 +1,11 @@
 import type { DataSource, EntityManager } from 'typeorm';
-import { recalculateBenchmarkRankings } from '../ranking/recalculate-rankings.js';
 import {
-  Benchmark,
-  LLMModel,
-  Score,
-  Source,
-  SourceType,
-} from '../entities/index.js';
+  findModelBySlugOrFail,
+  findScoreWithRelations,
+  modelExistsBySlug,
+} from '../db/query-helpers.js';
+import { recalculateBenchmarkRankings } from '../ranking/recalculate-rankings.js';
+import { Benchmark, Score, Source, SourceType } from '../entities/index.js';
 
 export interface BenchmarkId {
   modelId: number;
@@ -103,27 +102,25 @@ export class TypeOrmBenchmarkStore implements BenchmarkStore {
   }
 
   async findById(id: BenchmarkId): Promise<BenchmarkEntry | null> {
-    const score = await this.dataSource.getRepository(Score).findOne({
-      where: { modelId: id.modelId, benchmarkId: id.benchmarkId },
-      relations: { model: true, benchmark: true, source: true },
-    });
+    const score = await findScoreWithRelations(
+      this.dataSource,
+      id.modelId,
+      id.benchmarkId,
+    );
 
     return score ? toBenchmarkEntry(score) : null;
   }
 
   modelExists(slug: string): Promise<boolean> {
-    return this.dataSource.getRepository(LLMModel).existsBy({ slug });
+    return modelExistsBySlug(this.dataSource, slug);
   }
 
   async create(input: BenchmarkInput): Promise<BenchmarkEntry> {
     return this.dataSource.transaction(async (manager) => {
-      const modelRepo = manager.getRepository(LLMModel);
       const benchmarkRepo = manager.getRepository(Benchmark);
       const scoreRepo = manager.getRepository(Score);
 
-      const model = await modelRepo.findOneByOrFail({
-        slug: input.modelSlug,
-      });
+      const model = await findModelBySlugOrFail(manager, input.modelSlug);
 
       const benchmark =
         (await benchmarkRepo.findOneBy({
@@ -170,10 +167,11 @@ export class TypeOrmBenchmarkStore implements BenchmarkStore {
   ): Promise<BenchmarkEntry | null> {
     return this.dataSource.transaction(async (manager) => {
       const scoreRepo = manager.getRepository(Score);
-      const existing = await scoreRepo.findOne({
-        where: { modelId: id.modelId, benchmarkId: id.benchmarkId },
-        relations: { model: true, benchmark: true, source: true },
-      });
+      const existing = await findScoreWithRelations(
+        manager,
+        id.modelId,
+        id.benchmarkId,
+      );
 
       if (!existing) {
         return null;

@@ -1,4 +1,6 @@
 import {
+  BeforeInsert,
+  BeforeUpdate,
   Column,
   Entity,
   OneToMany,
@@ -20,4 +22,14 @@ export class Lab {
 
   @OneToMany(() => LLMModel, (model) => model.lab)
   models!: Relation<LLMModel[]>;
+
+  @BeforeInsert()
+  @BeforeUpdate()
+  normalize(): void {
+    this.name = this.name.trim();
+    if (typeof this.logoUrl === 'string') {
+      const trimmed = this.logoUrl.trim();
+      this.logoUrl = trimmed.length > 0 ? trimmed : null;
+    }
+  }
 }

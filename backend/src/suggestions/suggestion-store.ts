@@ -6,11 +6,16 @@ export interface SuggestionInput {
   provider: string;
 }
 
+export type SuggestionRecord = Pick<
+  ModelSuggestion,
+  'id' | 'name' | 'provider'
+>;
+
 export interface SuggestionStore {
-  list(): Promise<ModelSuggestion[]>;
-  findById(id: number): Promise<ModelSuggestion | null>;
-  create(input: SuggestionInput): Promise<ModelSuggestion>;
-  update(id: number, input: SuggestionInput): Promise<ModelSuggestion | null>;
+  list(): Promise<SuggestionRecord[]>;
+  findById(id: number): Promise<SuggestionRecord | null>;
+  create(input: SuggestionInput): Promise<SuggestionRecord>;
+  update(id: number, input: SuggestionInput): Promise<SuggestionRecord | null>;
   delete(id: number): Promise<boolean>;
 }
 
