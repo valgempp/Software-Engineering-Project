@@ -1252,3 +1252,44 @@ export type GetCurrentUserResponses = {
 };
 
 export type GetCurrentUserResponse = GetCurrentUserResponses[keyof GetCurrentUserResponses];
+
+export type VoteForModelData = {
+    body: {
+        direction: 'UP' | 'DOWN';
+    };
+    path: {
+        slug: string;
+    };
+    query?: never;
+    url: '/api/models/{slug}/vote';
+};
+
+export type VoteForModelErrors = {
+    /**
+     * Invalid vote
+     */
+    400: unknown;
+    /**
+     * Not authenticated
+     */
+    401: unknown;
+    /**
+     * Account inactive
+     */
+    403: unknown;
+    /**
+     * Model not found
+     */
+    404: unknown;
+};
+
+export type VoteForModelResponses = {
+    /**
+     * Vote updated
+     */
+    200: {
+        myVote: 'UP' | 'DOWN';
+    };
+};
+
+export type VoteForModelResponse = VoteForModelResponses[keyof VoteForModelResponses];

@@ -1692,6 +1692,72 @@
           }
         }
       }
+    },
+    "/api/models/{slug}/vote": {
+      "post": {
+        "tags": ["Community"],
+        "operationId": "voteForModel",
+        "summary": "Add, change or remove a community vote",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["direction"],
+                "properties": {
+                  "direction": {
+                    "type": "string",
+                    "enum": ["UP", "DOWN"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Vote updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["myVote"],
+                  "properties": {
+                    "myVote": {
+                      "type": "string",
+                      "enum": ["UP", "DOWN"],
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid vote"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Account inactive"
+          },
+          "404": {
+            "description": "Model not found"
+          }
+        }
+      }
     }
   },
   "components": {
