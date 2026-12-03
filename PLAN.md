@@ -288,14 +288,14 @@ flowchart LR
 
 Difficulté 5/5
 
-- [ ] Reprendre la PR #10 (`feature/SCRUM-26-create-account`, écrite par Valentin) et l'aligner sur le SDD : colonnes `role` (`USER`/`ADMIN`) et `status` (`ACTIVE`/`BLOCKED`)
-- [ ] Remplacer les sessions en base de SCRUM-26 par un **JWT de 7 jours en cookie `HttpOnly`, `Secure`, `SameSite`** (SDD + SCRUM-27)
-- [ ] Inscription : e-mail valide et unique, pseudo unique, mot de passe ≥ 8 caractères haché bcrypt, consentement obligatoire, connexion automatique
-- [ ] `POST /api/auth/login` (refus si `BLOCKED` : « Your account is blocked »), `POST /api/auth/logout` (efface le cookie)
+- [x] Reprendre la PR #10 (`feature/SCRUM-26-create-account`, écrite par Valentin) et l'aligner sur le SDD : colonnes `role` (`USER`/`ADMIN`) et `status` (`ACTIVE`/`BLOCKED`) (PR #32)
+- [x] Remplacer les sessions en base de SCRUM-26 par un **JWT de 7 jours en cookie `HttpOnly`, `Secure`, `SameSite`** (SDD + SCRUM-27)
+- [x] Inscription : e-mail valide et unique, pseudo unique, mot de passe ≥ 8 caractères haché bcrypt, consentement obligatoire, connexion automatique
+- [x] `POST /api/auth/login` (refus si `BLOCKED` : « Your account is blocked »), `POST /api/auth/logout` (efface le cookie)
 - [ ] JWT expiré ou invalide : actions protégées refusées, retour en mode visiteur
 - [ ] `DELETE /api/users/me` avec confirmation : cascade votes + commentaires, recalcul du classement communautaire, cookie effacé
 - [ ] Middleware auth + RBAC : session, existence, statut et rôle relus en base à chaque requête (blocage immédiat)
-- [ ] Protéger toutes les routes d'écriture existantes
+- [ ] Protéger toutes les routes d'écriture existantes : catalogue (modèles, labs, scores, sources) réservé aux admins, comparaisons sauvegardées et suggestions aux utilisateurs connectés
 - [ ] Front : `/login` (onglets, case confidentialité), `/account` (pseudo, e-mail, suppression), navigation « Log in » ↔ « Account » + « Log out »
 
 ### 4.2 Votes + classement communautaire (SCRUM-17, 18) — dev1 (Valentin)
@@ -381,4 +381,5 @@ Tranché :
 - base de données du Lab 7 : **PostgreSQL + TypeORM**, pas de MongoDB Atlas (3.3) ;
 - authentification par **JWT en cookie `HttpOnly`** (SDD + SCRUM-27), la branche SCRUM-26 doit s'aligner ;
 - paramètre de `/api/rankings` : **`type=benchmark|community`**, comme le SDD (PR #13) ;
-- endpoints `model-suggestions`, `comparisons` et `saved-comparisons` **gardés** : ils ont leur interface au Lab 8.
+- endpoints `model-suggestions`, `comparisons` et `saved-comparisons` **gardés** : ils ont leur interface au Lab 8 ;
+- écriture des comparaisons sauvegardées et des suggestions **réservée aux utilisateurs connectés** (4.1).

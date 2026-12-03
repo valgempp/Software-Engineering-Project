@@ -10,6 +10,7 @@ import {
   type BenchmarkEntry,
   TypeOrmBenchmarkStore,
 } from './benchmarks/benchmark-store.js';
+import { adminAuth, adminCookie } from './auth/test-admin-session.js';
 import { CatalogService } from './catalog/catalog-service.js';
 import { createDataSource } from './db/data-source.js';
 import { seedDemoData } from './db/seed/seed-demo-data.js';
@@ -40,13 +41,16 @@ afterAll(async () => {
 });
 
 const api = () =>
-  request(
-    createApp({
-      catalog: new CatalogService(db),
-      benchmarks: new TypeOrmBenchmarkStore(db),
-      rankingDb: db,
-    }),
-  );
+  request
+    .agent(
+      createApp({
+        auth: adminAuth,
+        catalog: new CatalogService(db),
+        benchmarks: new TypeOrmBenchmarkStore(db),
+        rankingDb: db,
+      }),
+    )
+    .set('Cookie', adminCookie);
 
 describe('saved comparisons on PostgreSQL', () => {
   it('stores, replaces and deletes a comparison, keeping the model order', async () => {
