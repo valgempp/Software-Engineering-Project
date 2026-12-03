@@ -40,9 +40,7 @@ describe('community ranking', () => {
       { id: 1, name: 'Alpha', up: 9, down: 0 },
     ]);
 
-    expect(result).toEqual([
-      { id: 1, score: 100, rank: null },
-    ]);
+    expect(result).toEqual([{ id: 1, score: 100, rank: null }]);
   });
 
   it('uses the vote count to break ties', () => {
@@ -74,8 +72,6 @@ describe('community ranking', () => {
       { id: 1, name: 'Alpha', up: 0, down: 0 },
     ]);
 
-    expect(result).toEqual([
-      { id: 1, score: null, rank: null },
-    ]);
+    expect(result).toEqual([{ id: 1, score: null, rank: null }]);
   });
 });
