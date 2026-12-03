@@ -1,3 +1,7 @@
+import { adminRouter } from './admin/admin-routes.js';
+import type { AdminStore } from './admin/admin-store.js';
+import { commentsRouter } from './comments/comments-routes.js';
+import type { CommentStore } from './comments/comment-store.js';
 import { newsRouter } from './imports/news-routes.js';
 import { News } from './entities/News.js';
 import { authRouter } from './auth/auth-routes.js';
@@ -35,6 +39,8 @@ export interface AppDependencies {
   benchmarks?: BenchmarkStore;
   rankingDb?: DataSource;
   suggestions?: SuggestionStore;
+  comments?: CommentStore;
+  admin?: AdminStore;
   auth: { store: AuthStore; secret: string };
 }
 
@@ -51,6 +57,8 @@ export function createApp({
   catalog,
   benchmarks,
   suggestions,
+  comments,
+  admin,
   rankingDb,
   auth,
 }: AppDependencies): express.Express {
@@ -109,6 +117,19 @@ export function createApp({
         : undefined,
     ),
   );
+  if (comments) {
+    app.use('/api', commentsRouter(comments, authenticated));
+  }
+
+  if (admin) {
+    app.use(
+      '/api/admin',
+      authenticated,
+      requireAdmin,
+      adminRouter(admin, catalog),
+    );
+  }
+
   if (benchmarks) {
     app.use('/api/benchmarks', benchmarksRouter(benchmarks));
   }

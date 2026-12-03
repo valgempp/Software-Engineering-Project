@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   Benchmark,
+  Comment,
   Lab,
   LLMModel,
   ModelSuggestion,
@@ -89,5 +90,14 @@ describe('TypeORM entity lifecycle hooks', () => {
 
     expect(saved.name).toBe('Top Models');
     expect(saved.models).toEqual(['aurora-lumen', 'borealis-drift']);
+  });
+
+  it('normalizes Comment content', () => {
+    const comment = new Comment();
+    comment.content = '  Helpful benchmark analysis  ';
+
+    comment.normalize();
+
+    expect(comment.content).toBe('Helpful benchmark analysis');
   });
 });

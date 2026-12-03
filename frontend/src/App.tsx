@@ -1,3 +1,4 @@
+import AdminPage from './pages/AdminPage';
 import NewsPage from './pages/NewsPage';
 import RankingPage from './pages/RankingPage';
 import ComparePage from './pages/ComparePage';
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="suggestions" element={<SuggestionsPage />} />
         <Route path="models" element={<ModelsPage />} />
         <Route path="models/:slug" element={<ModelPage />} />
+        <Route path="admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

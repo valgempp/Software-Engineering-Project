@@ -1,3 +1,5 @@
+import { TypeOrmAdminStore } from './admin/admin-store.js';
+import { TypeOrmCommentStore } from './comments/comment-store.js';
 import { ImportService } from './imports/import-service.js';
 import {
   approvedImporters,
@@ -29,6 +31,8 @@ createApp({
   suggestions: new TypeOrmSuggestionStore(
     dataSource.getRepository(ModelSuggestion),
   ),
+  comments: new TypeOrmCommentStore(dataSource),
+  admin: new TypeOrmAdminStore(dataSource),
   auth: { store: new TypeOrmAuthStore(dataSource), secret: jwtSecret },
 }).listen(port, () => {
   console.log(`API listening on http://localhost:${port}`);
