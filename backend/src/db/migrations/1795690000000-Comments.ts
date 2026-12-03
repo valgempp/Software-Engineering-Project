@@ -12,12 +12,12 @@ export class Comments1795690000000 implements MigrationInterface {
         "content" character varying(1000) NOT NULL,
         "created_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
         CONSTRAINT "PK_comments" PRIMARY KEY ("id"),
-        CONSTRAINT "FK_comments_user"
+        CONSTRAINT "FK_4c675567d2a58f0b07cef09c13d"
           FOREIGN KEY ("user_id") REFERENCES "users"("id")
-          ON DELETE CASCADE,
-        CONSTRAINT "FK_comments_model"
+          ON DELETE CASCADE ON UPDATE NO ACTION,
+        CONSTRAINT "FK_0da0a249f71e90b4948e21d4bc4"
           FOREIGN KEY ("model_id") REFERENCES "models"("id")
-          ON DELETE RESTRICT
+          ON DELETE RESTRICT ON UPDATE NO ACTION
       )
     `);
 
