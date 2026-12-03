@@ -192,9 +192,9 @@ Difficulté 1/5
 
 Difficulté 3/5
 
-- [ ] Hooks de cycle de vie TypeORM là où ils ont du sens (ex. normalisation avant insertion)
-- [ ] Méthodes de repository réutilisables pour les requêtes répétées (ex. recherche par slug, par lab)
-- [ ] Tests associés
+- [x] Hooks de cycle de vie TypeORM là où ils ont du sens (ex. normalisation avant insertion)
+- [x] Méthodes de repository réutilisables pour les requêtes répétées (ex. recherche par slug, par lab)
+- [x] Tests associés
 
 **Fini quand** : plus de requête dupliquée entre controllers.
 
@@ -228,11 +228,11 @@ Difficulté 3/5
 
 Difficulté 3/5
 
-- [ ] Hook `useSavedComparisons` (client généré) : liste, création, renommage, suppression, états chargement et erreur
-- [ ] Composant `SavedComparisons`, branché dans `ComparePage` selon le contrat ci-dessus
-- [ ] Formulaire contrôlé « Enregistrer la sélection » : nom de 1 à 100 caractères, bouton désactivé sous 2 modèles, message d'erreur de l'API (400, 404)
-- [ ] Liste : ouvrir (recharge la sélection), renommer (`PUT`), supprimer (`DELETE`) sans rechargement
-- [ ] Tests de composant : création, renommage, suppression, erreur de l'API
+- [x] Hook `useSavedComparisons` (client généré) : liste, création, renommage, suppression, états chargement et erreur
+- [x] Composant `SavedComparisons`, branché dans `ComparePage` selon le contrat ci-dessus
+- [x] Formulaire contrôlé « Enregistrer la sélection » : nom de 1 à 100 caractères, bouton désactivé sous 2 modèles, message d'erreur de l'API (400, 404)
+- [x] Liste : ouvrir (recharge la sélection), renommer (`PUT`), supprimer (`DELETE`) sans rechargement
+- [x] Tests de composant : création, renommage, suppression, erreur de l'API
 
 **Fini quand** : créer, renommer et supprimer une comparaison met la liste à jour sans recharger la page.
 **Dépend de** : squelette de 8.1.
