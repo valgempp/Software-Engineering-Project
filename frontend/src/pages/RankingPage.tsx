@@ -77,6 +77,9 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
                 {type === 'benchmark' && row.score !== null && (
                   <span> — Not enough benchmarks</span>
                 )}
+                {type === 'community' && row.score !== null && (
+                  <span> — Not enough votes</span>
+                )}
               </li>
             ))}
           </ul>

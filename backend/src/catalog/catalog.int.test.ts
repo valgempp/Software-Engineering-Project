@@ -59,6 +59,7 @@ describe('catalogue on PostgreSQL', () => {
       'ModelSuggestions1791940953316',
       'SavedComparisons1795520000000',
       'Users1795687314709',
+      'Votes1795688000000',
     ]);
     expect(await dataSource.showMigrations()).toBe(false);
     const pending = await dataSource.driver.createSchemaBuilder().log();

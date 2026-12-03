@@ -1,4 +1,8 @@
 import { authRouter } from './auth/auth-routes.js';
+import { createVoteSessionResolver } from './votes/vote-session.js';
+import { createVoteDependencies } from './votes/vote-dependencies.js';
+import { createModelVoteLookup } from './votes/model-vote-lookup.js';
+import { voteRouter } from './votes/vote-routes.js';
 import type { AuthStore } from './auth/auth-store.js';
 import { requireAdmin, requireAuth } from './auth/require-auth.js';
 import { sourcesRouter } from './sources/sources-routes.js';
@@ -81,7 +85,27 @@ export function createApp({
     app.use('/api/sources', sourcesRouter(rankingDb.getRepository(Source)));
     app.use('/api/rankings', rankingsRouter(rankingDb));
   }
-  app.use('/api', catalogRouter(catalog));
+  const resolveVoteUser =
+    rankingDb && auth
+      ? createVoteSessionResolver(auth.store, auth.secret)
+      : undefined;
+
+  if (rankingDb && resolveVoteUser) {
+    app.use(
+      '/api/models',
+      voteRouter(createVoteDependencies(rankingDb, resolveVoteUser)),
+    );
+  }
+
+  app.use(
+    '/api',
+    catalogRouter(
+      catalog,
+      rankingDb && resolveVoteUser
+        ? createModelVoteLookup(rankingDb, resolveVoteUser)
+        : undefined,
+    ),
+  );
   if (benchmarks) {
     app.use('/api/benchmarks', benchmarksRouter(benchmarks));
   }

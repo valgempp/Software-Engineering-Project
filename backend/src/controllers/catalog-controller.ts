@@ -213,7 +213,15 @@ export function createModelController(catalog: Catalog): RequestHandler {
   };
 }
 
-export function getModelController(catalog: Catalog): RequestHandler {
+export type ModelVoteLookup = (
+  slug: string,
+  cookieHeader: string | undefined,
+) => Promise<{ voteCount: number; myVote: 'UP' | 'DOWN' | null }>;
+
+export function getModelController(
+  catalog: Catalog,
+  voteLookup?: ModelVoteLookup,
+): RequestHandler {
   return async (req, res, next) => {
     try {
       const slug = slugSchema.safeParse(req.params.slug);
@@ -227,6 +235,12 @@ export function getModelController(catalog: Catalog): RequestHandler {
       if (!model) {
         const body: ErrorResponse = { error: 'Model not found' };
         res.status(404).json(body);
+        return;
+      }
+
+      if (voteLookup) {
+        const votes = await voteLookup(slug.data, req.headers.cookie);
+        res.json({ ...model, ...votes });
         return;
       }
 

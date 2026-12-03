@@ -110,7 +110,9 @@ describe('/models/:slug', () => {
     renderAt('/models/aurora-lumen-2-demo');
     await screen.findByRole('heading', { level: 1 });
 
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.getByText('Log in to vote')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Upvote' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Downvote' })).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
   });
 
