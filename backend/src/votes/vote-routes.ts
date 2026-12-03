@@ -7,7 +7,7 @@ interface SessionUser {
   active: boolean;
 }
 
-interface VoteDependencies {
+export interface VoteDependencies {
   resolveUser: (
     cookieHeader: string | undefined,
   ) => Promise<SessionUser | null>;
