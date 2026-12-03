@@ -1,3 +1,5 @@
+import { newsRouter } from './imports/news-routes.js';
+import { News } from './entities/News.js';
 import { authRouter } from './auth/auth-routes.js';
 import { createVoteSessionResolver } from './votes/vote-session.js';
 import { createVoteDependencies } from './votes/vote-dependencies.js';
@@ -83,6 +85,7 @@ export function createApp({
 
   if (rankingDb) {
     app.use('/api/sources', sourcesRouter(rankingDb.getRepository(Source)));
+    app.use('/api/news', newsRouter(rankingDb.getRepository(News)));
     app.use('/api/rankings', rankingsRouter(rankingDb));
   }
   const resolveVoteUser =

@@ -58,6 +58,7 @@ describe('catalogue on PostgreSQL', () => {
       'CatalogSchema1791940953315',
       'ModelSuggestions1791940953316',
       'SavedComparisons1795520000000',
+      'Imports1795610000000',
       'Users1795687314709',
       'Votes1795688000000',
     ]);

@@ -1,3 +1,4 @@
+import NewsPage from './pages/NewsPage';
 import RankingPage from './pages/RankingPage';
 import ComparePage from './pages/ComparePage';
 import SuggestionsPage from './pages/SuggestionsPage';
@@ -13,6 +14,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="news" element={<NewsPage />} />
         <Route path="ranking" element={<RankingPage />} />
         <Route path="compare" element={<ComparePage />} />
         <Route path="suggestions" element={<SuggestionsPage />} />

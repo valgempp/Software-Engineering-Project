@@ -1433,3 +1433,32 @@ export type VoteForModelResponses = {
 };
 
 export type VoteForModelResponse = VoteForModelResponses[keyof VoteForModelResponses];
+
+export type GetNewsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/news';
+};
+
+export type GetNewsErrors = {
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type GetNewsResponses = {
+    /**
+     * Success
+     */
+    200: Array<{
+        id: number;
+        title: string;
+        url: string;
+        source: string;
+        publishedAt: string;
+    }>;
+};
+
+export type GetNewsResponse = GetNewsResponses[keyof GetNewsResponses];

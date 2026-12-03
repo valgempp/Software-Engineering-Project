@@ -13,6 +13,18 @@ export default function HomePage() {
       >
         Browse models
       </Link>
+      <Link
+        to="/ranking"
+        className="ml-3 inline-block rounded-md bg-indigo-600 px-5 py-2.5 font-medium text-white hover:bg-indigo-700"
+      >
+        Ranking
+      </Link>
+      <Link
+        to="/news"
+        className="ml-3 inline-block rounded-md bg-indigo-600 px-5 py-2.5 font-medium text-white hover:bg-indigo-700"
+      >
+        News
+      </Link>
     </section>
   );
 }

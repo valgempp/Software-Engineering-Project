@@ -1,3 +1,12 @@
+import { ImportService } from './imports/import-service.js';
+import {
+  approvedImporters,
+  BENCHMARK_URL,
+  NEWS_URL,
+} from './imports/providers.js';
+import { recalculateBenchmarkRankings } from './ranking/recalculate-rankings.js';
+import { scheduleImports } from './imports/scheduler.js';
+import { Source, SourceType } from './entities/Source.js';
 import { TypeOrmAuthStore } from './auth/auth-store.js';
 import { readJwtSecret } from './auth/session-token.js';
 import { TypeOrmBenchmarkStore } from './benchmarks/benchmark-store.js';
@@ -24,3 +33,26 @@ createApp({
 }).listen(port, () => {
   console.log(`API listening on http://localhost:${port}`);
 });
+
+if (process.env.ENABLE_EXTERNAL_IMPORTS === 'true') {
+  const sources = dataSource.getRepository(Source);
+  for (const input of [
+    {
+      name: 'Hugging Face Open LLM Leaderboard',
+      url: BENCHMARK_URL,
+      type: SourceType.BENCHMARK,
+    },
+    { name: 'Hugging Face Blog', url: NEWS_URL, type: SourceType.NEWS },
+  ]) {
+    if (!(await sources.existsBy({ url: input.url, type: input.type }))) {
+      await sources.save(
+        sources.create({ ...input, lastSuccessAt: null, lastError: null }),
+      );
+    }
+  }
+  scheduleImports(
+    new ImportService(dataSource, approvedImporters, () =>
+      recalculateBenchmarkRankings(dataSource),
+    ),
+  );
+}

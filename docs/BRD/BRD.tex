@@ -290,4 +290,16 @@ This document is reviewed and approved by:
   \item Development Team: Vivien GRUEL, Noé WALES, Valentin GEMPP, Maxence TESSIER
 \end{itemize}
 
+
+\section{External data sources: implementation decision}
+The proposed benchmark provider is the archived Hugging Face Open LLM
+Leaderboard v2 contents dataset. Raw accuracy proportions are expressed as
+percentages; chance-normalized display scores are excluded. License and metric
+interpretation require review before production publication.
+News metadata is obtained from the Hugging Face Blog RSS feed.
+Benchmark imports run every 24 hours and news imports every 6 hours when
+external imports are enabled. Unknown model identifiers remain unlinked
+aliases until administrator approval. Actual catalogue size and ranking
+coverage must be measured after verified catalogue registration and alias mapping.
+
 \end{document}

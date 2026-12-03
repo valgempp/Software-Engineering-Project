@@ -177,3 +177,28 @@ update the selection before requesting a live comparison.
 The automated CRUD tests cover creation, reading, replacement, deletion,
 invalid input, missing resources and IDs after deletion. Swagger at /api-docs
 provides executable requests. These endpoints are persistent through TypeORM.
+
+## External imports (SCRUM-15, SCRUM-24, SCRUM-25)
+
+Apply the migrations, then set `ENABLE_EXTERNAL_IMPORTS=true` in the root
+`.env` and start the backend. The scheduler runs on startup, every 24 hours
+for benchmark data and every 6 hours for news. Leave this setting false for
+local development without external network access.
+
+- Benchmark source: Hugging Face Open LLM Leaderboard v2, archived dataset
+  https://huggingface.co/datasets/open-llm-leaderboard/contents (dataset viewer API).
+  Only raw accuracy proportions are converted to percentages; normalized
+  display scores are excluded. This archived dataset is not a live frontier-model ranking.
+  Dataset license, redistribution permission and benchmark-specific interpretation
+  must be reviewed before production publication.
+- News source: https://huggingface.co/blog/feed.xml (RSS). Only title, URL,
+  publication date and source are stored; articles remain on the original site.
+- Unknown model names are stored as source-specific aliases, never automatically
+  created as catalogue models. An administrator must link aliases to verified models.
+- Source failures retain the previous imported records; the source records its
+  last successful import and last error.
+- Public news is available at `GET /api/news` and `/news`.
+
+Imports use the shared benchmark ranking service. Acceptance targets (30 real models, 5 labs,
+80% ranked) require an approved catalogue and administrator alias mapping; they
+are not established by this branch. No fabricated benchmark values are seeded.
