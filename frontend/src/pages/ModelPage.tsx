@@ -6,6 +6,7 @@ import { LoadError, Loading } from '../components/RequestStatus';
 import { formatDate, formatDateTime, formatPercent } from '../format';
 import { useApi } from '../useApi';
 import NotFoundPage from './NotFoundPage';
+import VoteControls from '../components/VoteControls';
 
 const formatRank = (rank: number | null) =>
   rank === null ? 'Not ranked' : `#${rank}`;
@@ -132,6 +133,14 @@ function ModelDetails({ model }: { model: ModelDetail }) {
             ? 'No votes yet'
             : `${formatPercent(model.communityScore)} up`}
         </p>
+        <div className="mt-4">
+          <VoteControls
+            authenticated={false}
+            myVote={null}
+            voteCount={0}
+            onVote={() => {}}
+          />
+        </div>
       </section>
     </article>
   );
