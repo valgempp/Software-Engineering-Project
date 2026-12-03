@@ -217,10 +217,10 @@ Le TP8 demande des composants, des appels à l'API, un formulaire contrôlé, Re
 Difficulté 3/5
 
 - [x] Route `/compare` et `ComparePage.tsx`, qui possède l'état de sélection (`selected: string[]`)
-- [ ] Sélection de 2 à 10 modèles du catalogue (`GET /api/models`), dans l'ordre de sélection
-- [ ] Tableau comparatif via `compareModels` (`GET /api/comparisons?models=…`) : une colonne par modèle, une ligne par benchmark, cellule vide sans score
-- [ ] États chargement, erreur et « sélectionnez au moins 2 modèles » ; cartes sur mobile
-- [ ] Tests de composant : sélection, ordre, erreur de l'API
+- [x] Sélection de 2 à 10 modèles du catalogue (`GET /api/models`), dans l'ordre de sélection
+- [x] Tableau comparatif via `compareModels` (`GET /api/comparisons?models=…`) : une colonne par modèle, une ligne par benchmark, cellule vide sans score
+- [x] États chargement, erreur et « sélectionnez au moins 2 modèles » ; cartes sur mobile
+- [x] Tests de composant : sélection, ordre, erreur de l'API
 
 **Fini quand** : choisir 3 modèles affiche leurs scores côte à côte sans recharger la page.
 
@@ -241,10 +241,10 @@ Difficulté 3/5
 
 Difficulté 2/5
 
-- [ ] Route `/suggestions` : liste des suggestions (`GET /api/model-suggestions`)
-- [ ] Formulaire contrôlé : nom et fournisseur de 1 à 100 caractères, erreurs de validation affichées
-- [ ] Suppression sans rechargement (`DELETE`)
-- [ ] Tests de composant : ajout, suppression, erreur de l'API
+- [x] Route `/suggestions` : liste des suggestions (`GET /api/model-suggestions`)
+- [x] Formulaire contrôlé : nom et fournisseur de 1 à 100 caractères, erreurs de validation affichées
+- [x] Suppression sans rechargement (`DELETE`)
+- [x] Tests de composant : ajout, suppression, erreur de l'API
 
 **Fini quand** : une suggestion ajoutée ou supprimée apparaît ou disparaît sans recharger la page.
 

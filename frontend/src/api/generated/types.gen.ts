@@ -104,6 +104,28 @@ export type Source = {
     lastError: string | null;
 };
 
+export type AuthUser = {
+    id: number;
+    email: string;
+    username: string;
+    role: 'USER' | 'ADMIN';
+};
+
+export type RegistrationInput = {
+    email: string;
+    username: string;
+    /**
+     * At most 72 bytes in UTF-8
+     */
+    password: string;
+    privacyAccepted: true;
+};
+
+export type LoginInput = {
+    email: string;
+    password: string;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -1127,3 +1149,106 @@ export type UpdateSourceResponses = {
 };
 
 export type UpdateSourceResponse = UpdateSourceResponses[keyof UpdateSourceResponses];
+
+export type RegisterData = {
+    body: RegistrationInput;
+    path?: never;
+    query?: never;
+    url: '/api/auth/register';
+};
+
+export type RegisterErrors = {
+    /**
+     * Invalid registration data
+     */
+    400: Error;
+    /**
+     * Email or username already exists
+     */
+    409: Error;
+};
+
+export type RegisterError = RegisterErrors[keyof RegisterErrors];
+
+export type RegisterResponses = {
+    /**
+     * Account created, session cookie set
+     */
+    201: AuthUser;
+};
+
+export type RegisterResponse = RegisterResponses[keyof RegisterResponses];
+
+export type LoginData = {
+    body: LoginInput;
+    path?: never;
+    query?: never;
+    url: '/api/auth/login';
+};
+
+export type LoginErrors = {
+    /**
+     * Invalid or missing required fields
+     */
+    400: Error;
+    /**
+     * Invalid email or password
+     */
+    401: Error;
+    /**
+     * Your account is blocked
+     */
+    403: Error;
+};
+
+export type LoginError = LoginErrors[keyof LoginErrors];
+
+export type LoginResponses = {
+    /**
+     * Logged in, session cookie set
+     */
+    200: AuthUser;
+};
+
+export type LoginResponse = LoginResponses[keyof LoginResponses];
+
+export type LogoutData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/auth/logout';
+};
+
+export type LogoutResponses = {
+    /**
+     * Session cookie cleared
+     */
+    204: void;
+};
+
+export type LogoutResponse = LogoutResponses[keyof LogoutResponses];
+
+export type GetCurrentUserData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/auth/me';
+};
+
+export type GetCurrentUserErrors = {
+    /**
+     * Not authenticated, or account blocked or deleted
+     */
+    401: Error;
+};
+
+export type GetCurrentUserError = GetCurrentUserErrors[keyof GetCurrentUserErrors];
+
+export type GetCurrentUserResponses = {
+    /**
+     * Successful response
+     */
+    200: AuthUser;
+};
+
+export type GetCurrentUserResponse = GetCurrentUserResponses[keyof GetCurrentUserResponses];
