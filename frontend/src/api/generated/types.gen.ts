@@ -417,6 +417,14 @@ export type GetModelBySlugResponses = {
      * Successful response
      */
     200: {
+        /**
+         * Total number of community votes
+         */
+        voteCount?: number;
+        /**
+         * Current user's vote, or null
+         */
+        myVote?: 'UP' | 'DOWN';
         [key: string]: unknown;
     };
 };

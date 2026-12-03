@@ -398,7 +398,19 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "additionalProperties": true
+                  "additionalProperties": true,
+                  "properties": {
+                    "voteCount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Total number of community votes"
+                    },
+                    "myVote": {
+                      "type": ["string", "null"],
+                      "enum": ["UP", "DOWN", null],
+                      "description": "Current user's vote, or null"
+                    }
+                  }
                 }
               }
             }
