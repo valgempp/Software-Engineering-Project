@@ -6,6 +6,7 @@ import request from 'supertest';
 import type { DataSource } from 'typeorm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../app.js';
+import { adminAuth, adminCookie } from '../auth/test-admin-session.js';
 import { createDataSource } from '../db/data-source.js';
 import { ModelSuggestion } from '../entities/index.js';
 import { TypeOrmSuggestionStore } from './suggestion-store.js';
@@ -33,29 +34,32 @@ afterAll(async () => {
 });
 
 function api() {
-  return request(
-    createApp({
-      catalog: {
-        listLabs: () => Promise.resolve([]),
-        findModel: () => Promise.resolve(null),
-        listModels: () => Promise.resolve([]),
-        modelExists: () => Promise.resolve(false),
-        createModel: () => Promise.resolve(null),
-        updateModel: () => Promise.resolve(null),
-        deleteModel: () => Promise.resolve(false),
-        findLab: () => Promise.resolve(null),
-        labNameTaken: () => Promise.resolve(false),
-        createLab: (input) =>
-          Promise.resolve({ id: 1, ...input, logoUrl: null }),
-        updateLab: (id, input) =>
-          Promise.resolve({ id, ...input, logoUrl: null }),
-        deleteLab: () => Promise.resolve(false),
-      },
-      suggestions: new TypeOrmSuggestionStore(
-        dataSource.getRepository(ModelSuggestion),
-      ),
-    }),
-  );
+  return request
+    .agent(
+      createApp({
+        auth: adminAuth,
+        catalog: {
+          listLabs: () => Promise.resolve([]),
+          findModel: () => Promise.resolve(null),
+          listModels: () => Promise.resolve([]),
+          modelExists: () => Promise.resolve(false),
+          createModel: () => Promise.resolve(null),
+          updateModel: () => Promise.resolve(null),
+          deleteModel: () => Promise.resolve(false),
+          findLab: () => Promise.resolve(null),
+          labNameTaken: () => Promise.resolve(false),
+          createLab: (input) =>
+            Promise.resolve({ id: 1, ...input, logoUrl: null }),
+          updateLab: (id, input) =>
+            Promise.resolve({ id, ...input, logoUrl: null }),
+          deleteLab: () => Promise.resolve(false),
+        },
+        suggestions: new TypeOrmSuggestionStore(
+          dataSource.getRepository(ModelSuggestion),
+        ),
+      }),
+    )
+    .set('Cookie', adminCookie);
 }
 
 describe('Model Suggestions PostgreSQL CRUD', () => {

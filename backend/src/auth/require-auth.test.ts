@@ -3,7 +3,7 @@ import express from 'express';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import type { AuthStore } from './auth-store.js';
-import { requireAdmin, requireAuth } from './require-auth.js';
+import { currentUser, requireAdmin, requireAuth } from './require-auth.js';
 import { signSessionToken } from './session-token.js';
 
 const SECRET = 'test-secret-with-at-least-32-characters';
@@ -22,7 +22,7 @@ function createTestApp(account: AuthUser | null = user) {
   const app = express();
   const authenticated = requireAuth({ findActiveUser }, SECRET);
   app.get('/private', authenticated, (_req, res) => {
-    res.json(res.locals.user);
+    res.json(currentUser(res));
   });
   app.get('/admin', authenticated, requireAdmin, (_req, res) => {
     res.status(204).end();

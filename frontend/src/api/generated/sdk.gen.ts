@@ -32,6 +32,11 @@ export const getLabs = <ThrowOnError extends boolean = false>(options?: Options<
  * Create a lab without logo
  */
 export const createLab = <ThrowOnError extends boolean = false>(options: Options<CreateLabData, ThrowOnError>): RequestResult<CreateLabResponses, CreateLabErrors, ThrowOnError> => (options.client ?? client).post<CreateLabResponses, CreateLabErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/labs',
     ...options,
     headers: {
@@ -43,7 +48,15 @@ export const createLab = <ThrowOnError extends boolean = false>(options: Options
 /**
  * Delete a lab that has no models
  */
-export const deleteLab = <ThrowOnError extends boolean = false>(options: Options<DeleteLabData, ThrowOnError>): RequestResult<DeleteLabResponses, DeleteLabErrors, ThrowOnError> => (options.client ?? client).delete<DeleteLabResponses, DeleteLabErrors, ThrowOnError>({ url: '/api/labs/{id}', ...options });
+export const deleteLab = <ThrowOnError extends boolean = false>(options: Options<DeleteLabData, ThrowOnError>): RequestResult<DeleteLabResponses, DeleteLabErrors, ThrowOnError> => (options.client ?? client).delete<DeleteLabResponses, DeleteLabErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/labs/{id}',
+    ...options
+});
 
 /**
  * Get a lab
@@ -54,6 +67,11 @@ export const getLab = <ThrowOnError extends boolean = false>(options: Options<Ge
  * Rename a lab; its logo is kept
  */
 export const updateLab = <ThrowOnError extends boolean = false>(options: Options<UpdateLabData, ThrowOnError>): RequestResult<UpdateLabResponses, UpdateLabErrors, ThrowOnError> => (options.client ?? client).put<UpdateLabResponses, UpdateLabErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/labs/{id}',
     ...options,
     headers: {
@@ -71,6 +89,11 @@ export const listModels = <ThrowOnError extends boolean = false>(options?: Optio
  * Add an AI model to an existing lab
  */
 export const createModel = <ThrowOnError extends boolean = false>(options: Options<CreateModelData, ThrowOnError>): RequestResult<CreateModelResponses, CreateModelErrors, ThrowOnError> => (options.client ?? client).post<CreateModelResponses, CreateModelErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/models',
     ...options,
     headers: {
@@ -82,7 +105,15 @@ export const createModel = <ThrowOnError extends boolean = false>(options: Optio
 /**
  * Delete an AI model that has no benchmark scores
  */
-export const deleteModel = <ThrowOnError extends boolean = false>(options: Options<DeleteModelData, ThrowOnError>): RequestResult<DeleteModelResponses, DeleteModelErrors, ThrowOnError> => (options.client ?? client).delete<DeleteModelResponses, DeleteModelErrors, ThrowOnError>({ url: '/api/models/{slug}', ...options });
+export const deleteModel = <ThrowOnError extends boolean = false>(options: Options<DeleteModelData, ThrowOnError>): RequestResult<DeleteModelResponses, DeleteModelErrors, ThrowOnError> => (options.client ?? client).delete<DeleteModelResponses, DeleteModelErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/models/{slug}',
+    ...options
+});
 
 /**
  * Get an AI model by its slug
@@ -93,6 +124,11 @@ export const getModelBySlug = <ThrowOnError extends boolean = false>(options: Op
  * Update the name, lab and release date of an AI model
  */
 export const updateModel = <ThrowOnError extends boolean = false>(options: Options<UpdateModelData, ThrowOnError>): RequestResult<UpdateModelResponses, UpdateModelErrors, ThrowOnError> => (options.client ?? client).put<UpdateModelResponses, UpdateModelErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/models/{slug}',
     ...options,
     headers: {
@@ -110,6 +146,11 @@ export const listModelSuggestions = <ThrowOnError extends boolean = false>(optio
  * Create a model suggestion
  */
 export const createModelSuggestion = <ThrowOnError extends boolean = false>(options: Options<CreateModelSuggestionData, ThrowOnError>): RequestResult<CreateModelSuggestionResponses, CreateModelSuggestionErrors, ThrowOnError> => (options.client ?? client).post<CreateModelSuggestionResponses, CreateModelSuggestionErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/model-suggestions',
     ...options,
     headers: {
@@ -126,7 +167,15 @@ export const compareModels = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Delete a suggestion
  */
-export const deleteModelSuggestion = <ThrowOnError extends boolean = false>(options: Options<DeleteModelSuggestionData, ThrowOnError>): RequestResult<DeleteModelSuggestionResponses, DeleteModelSuggestionErrors, ThrowOnError> => (options.client ?? client).delete<DeleteModelSuggestionResponses, DeleteModelSuggestionErrors, ThrowOnError>({ url: '/api/model-suggestions/{id}', ...options });
+export const deleteModelSuggestion = <ThrowOnError extends boolean = false>(options: Options<DeleteModelSuggestionData, ThrowOnError>): RequestResult<DeleteModelSuggestionResponses, DeleteModelSuggestionErrors, ThrowOnError> => (options.client ?? client).delete<DeleteModelSuggestionResponses, DeleteModelSuggestionErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/model-suggestions/{id}',
+    ...options
+});
 
 /**
  * Get a suggestion by ID
@@ -137,6 +186,11 @@ export const getModelSuggestion = <ThrowOnError extends boolean = false>(options
  * Update a suggestion
  */
 export const updateModelSuggestion = <ThrowOnError extends boolean = false>(options: Options<UpdateModelSuggestionData, ThrowOnError>): RequestResult<UpdateModelSuggestionResponses, UpdateModelSuggestionErrors, ThrowOnError> => (options.client ?? client).put<UpdateModelSuggestionResponses, UpdateModelSuggestionErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/model-suggestions/{id}',
     ...options,
     headers: {
@@ -154,6 +208,11 @@ export const getSavedComparison = <ThrowOnError extends boolean = false>(options
  * post saved comparisons
  */
 export const postSavedComparison = <ThrowOnError extends boolean = false>(options: Options<PostSavedComparisonData, ThrowOnError>): RequestResult<PostSavedComparisonResponses, PostSavedComparisonErrors, ThrowOnError> => (options.client ?? client).post<PostSavedComparisonResponses, PostSavedComparisonErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/saved-comparisons',
     ...options,
     headers: {
@@ -165,7 +224,15 @@ export const postSavedComparison = <ThrowOnError extends boolean = false>(option
 /**
  * delete saved comparisons
  */
-export const deleteSavedComparisonById = <ThrowOnError extends boolean = false>(options: Options<DeleteSavedComparisonByIdData, ThrowOnError>): RequestResult<DeleteSavedComparisonByIdResponses, DeleteSavedComparisonByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSavedComparisonByIdResponses, DeleteSavedComparisonByIdErrors, ThrowOnError>({ url: '/api/saved-comparisons/{id}', ...options });
+export const deleteSavedComparisonById = <ThrowOnError extends boolean = false>(options: Options<DeleteSavedComparisonByIdData, ThrowOnError>): RequestResult<DeleteSavedComparisonByIdResponses, DeleteSavedComparisonByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSavedComparisonByIdResponses, DeleteSavedComparisonByIdErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/saved-comparisons/{id}',
+    ...options
+});
 
 /**
  * get saved comparisons
@@ -176,6 +243,11 @@ export const getSavedComparisonById = <ThrowOnError extends boolean = false>(opt
  * put saved comparisons
  */
 export const putSavedComparisonById = <ThrowOnError extends boolean = false>(options: Options<PutSavedComparisonByIdData, ThrowOnError>): RequestResult<PutSavedComparisonByIdResponses, PutSavedComparisonByIdErrors, ThrowOnError> => (options.client ?? client).put<PutSavedComparisonByIdResponses, PutSavedComparisonByIdErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/saved-comparisons/{id}',
     ...options,
     headers: {
@@ -193,6 +265,11 @@ export const listBenchmarks = <ThrowOnError extends boolean = false>(options?: O
  * Create a benchmark score for an existing AI model
  */
 export const createBenchmark = <ThrowOnError extends boolean = false>(options: Options<CreateBenchmarkData, ThrowOnError>): RequestResult<CreateBenchmarkResponses, CreateBenchmarkErrors, ThrowOnError> => (options.client ?? client).post<CreateBenchmarkResponses, CreateBenchmarkErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/benchmarks',
     ...options,
     headers: {
@@ -204,7 +281,15 @@ export const createBenchmark = <ThrowOnError extends boolean = false>(options: O
 /**
  * Delete a benchmark score by ID
  */
-export const deleteBenchmark = <ThrowOnError extends boolean = false>(options: Options<DeleteBenchmarkData, ThrowOnError>): RequestResult<DeleteBenchmarkResponses, DeleteBenchmarkErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBenchmarkResponses, DeleteBenchmarkErrors, ThrowOnError>({ url: '/api/benchmarks/{id}', ...options });
+export const deleteBenchmark = <ThrowOnError extends boolean = false>(options: Options<DeleteBenchmarkData, ThrowOnError>): RequestResult<DeleteBenchmarkResponses, DeleteBenchmarkErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBenchmarkResponses, DeleteBenchmarkErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/benchmarks/{id}',
+    ...options
+});
 
 /**
  * Retrieve a benchmark score by ID
@@ -215,6 +300,11 @@ export const getBenchmarkById = <ThrowOnError extends boolean = false>(options: 
  * Update a benchmark score by ID
  */
 export const updateBenchmark = <ThrowOnError extends boolean = false>(options: Options<UpdateBenchmarkData, ThrowOnError>): RequestResult<UpdateBenchmarkResponses, UpdateBenchmarkErrors, ThrowOnError> => (options.client ?? client).put<UpdateBenchmarkResponses, UpdateBenchmarkErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/benchmarks/{id}',
     ...options,
     headers: {
@@ -237,6 +327,11 @@ export const listSources = <ThrowOnError extends boolean = false>(options?: Opti
  * Create import source
  */
 export const createSource = <ThrowOnError extends boolean = false>(options: Options<CreateSourceData, ThrowOnError>): RequestResult<CreateSourceResponses, CreateSourceErrors, ThrowOnError> => (options.client ?? client).post<CreateSourceResponses, CreateSourceErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/sources',
     ...options,
     headers: {
@@ -245,11 +340,24 @@ export const createSource = <ThrowOnError extends boolean = false>(options: Opti
     }
 });
 
-export const deleteSource = <ThrowOnError extends boolean = false>(options: Options<DeleteSourceData, ThrowOnError>): RequestResult<DeleteSourceResponses, DeleteSourceErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSourceResponses, DeleteSourceErrors, ThrowOnError>({ url: '/api/sources/{id}', ...options });
+export const deleteSource = <ThrowOnError extends boolean = false>(options: Options<DeleteSourceData, ThrowOnError>): RequestResult<DeleteSourceResponses, DeleteSourceErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSourceResponses, DeleteSourceErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/sources/{id}',
+    ...options
+});
 
 export const getSource = <ThrowOnError extends boolean = false>(options: Options<GetSourceData, ThrowOnError>): RequestResult<GetSourceResponses, GetSourceErrors, ThrowOnError> => (options.client ?? client).get<GetSourceResponses, GetSourceErrors, ThrowOnError>({ url: '/api/sources/{id}', ...options });
 
 export const updateSource = <ThrowOnError extends boolean = false>(options: Options<UpdateSourceData, ThrowOnError>): RequestResult<UpdateSourceResponses, UpdateSourceErrors, ThrowOnError> => (options.client ?? client).put<UpdateSourceResponses, UpdateSourceErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
     url: '/api/sources/{id}',
     ...options,
     headers: {
@@ -290,4 +398,12 @@ export const logout = <ThrowOnError extends boolean = false>(options?: Options<L
 /**
  * Get the logged-in user
  */
-export const getCurrentUser = <ThrowOnError extends boolean = false>(options?: Options<GetCurrentUserData, ThrowOnError>): RequestResult<GetCurrentUserResponses, GetCurrentUserErrors, ThrowOnError> => (options?.client ?? client).get<GetCurrentUserResponses, GetCurrentUserErrors, ThrowOnError>({ url: '/api/auth/me', ...options });
+export const getCurrentUser = <ThrowOnError extends boolean = false>(options?: Options<GetCurrentUserData, ThrowOnError>): RequestResult<GetCurrentUserResponses, GetCurrentUserErrors, ThrowOnError> => (options?.client ?? client).get<GetCurrentUserResponses, GetCurrentUserErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'aimc_session',
+            type: 'apiKey'
+        }],
+    url: '/api/auth/me',
+    ...options
+});
