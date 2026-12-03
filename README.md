@@ -66,7 +66,7 @@ Interactive documentation: Swagger UI at `/api-docs`, specification at `GET /api
 ## Setup
 
 ```sh
-cp .env.example .env   # then change POSTGRES_PASSWORD
+cp .env.example .env   # then change POSTGRES_PASSWORD and JWT_SECRET
 npm install
 ```
 
@@ -109,6 +109,7 @@ Copy `.env.example` to `.env` at the repository root. Never commit the real
 | `POSTGRES_USER`     | Database login            | aimc                     |
 | `POSTGRES_PASSWORD` | Database password         | Choose a strong password |
 | `API_PORT`          | Express listening port    | 3000                     |
+| `JWT_SECRET`        | Signs the session cookies | 32 random characters min |
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`
 if needed. Start the database with `npm run db:up`, apply migrations with
