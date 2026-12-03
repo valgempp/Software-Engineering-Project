@@ -35,6 +35,11 @@ npm workspaces, all in TypeScript:
 | `/models`       | Labs in alphabetical order, with their models          |
 | `/models/:slug` | Model header, ranks, benchmark scores, community block |
 | `/ranking`      | Benchmarks or community ranking, unranked models below |
+| `/compare`      | Compare 2 to 10 models side by side, saved comparisons |
+| `/suggestions`  | List, submit and delete model suggestions              |
+| `/news`         | Latest AI news from imported RSS feeds                 |
+
+React component props are statically typed with TypeScript interfaces, so `prop-types` is not needed.
 
 ## API
 
