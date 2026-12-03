@@ -10,6 +10,7 @@ import { createApp } from '../app.js';
 import { CatalogService } from '../catalog/catalog-service.js';
 import { createDataSource } from '../db/data-source.js';
 import { User, UserStatus } from '../entities/User.js';
+import { seedAdmin } from '../db/seed/seed-admin.js';
 import { TypeOrmAuthStore } from './auth-store.js';
 
 // Runs against a throwaway PostgreSQL 17 container: requires Docker.
@@ -130,5 +131,20 @@ describe('accounts on PostgreSQL', () => {
 
     expect(login.status).toBe(403);
     expect(me.status).toBe(401);
+  });
+
+  it('seeds an admin who can log in, without duplicating the account', async () => {
+    await seedAdmin(db, ' Admin@Example.com', 'admin password');
+    await seedAdmin(db, 'admin@example.com', 'admin password');
+
+    const login = await api()
+      .post('/api/auth/login')
+      .send({ email: 'admin@example.com', password: 'admin password' });
+
+    expect(login.status).toBe(200);
+    expect((login.body as AuthUser).role).toBe('ADMIN');
+    expect(
+      await db.getRepository(User).countBy({ email: 'admin@example.com' }),
+    ).toBe(1);
   });
 });
