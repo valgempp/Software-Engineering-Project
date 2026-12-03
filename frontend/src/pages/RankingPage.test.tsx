@@ -98,6 +98,28 @@ describe('/ranking', () => {
     expect(await screen.findByText('No ranked models yet')).toBeTruthy();
   });
 
+  it('explains why a model is not community ranked yet', async () => {
+    stubFetch({
+      body: {
+        models: [
+          {
+            name: 'Test Model',
+            slug: 'test-model',
+            lab: 'Test Lab',
+            rank: null,
+            score: 80,
+            otherRank: null,
+          },
+        ],
+      },
+    });
+
+    renderAt('/ranking?type=community');
+
+    expect(await screen.findByText(/Not enough votes/)).toBeTruthy();
+    expect(await screen.findByText('No ranked models yet')).toBeTruthy();
+  });
+
   it('switches between benchmark and community rankings', async () => {
     const fetchMock = stubFetch({ body: ranking }, { body: { models: [] } });
 

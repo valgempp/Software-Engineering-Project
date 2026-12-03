@@ -175,6 +175,14 @@ export type CreateLabErrors = {
      */
     400: Error;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Lab name already exists
      */
     409: Error;
@@ -205,6 +213,14 @@ export type DeleteLabErrors = {
      * Invalid lab id
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
     /**
      * Lab not found
      */
@@ -272,6 +288,14 @@ export type UpdateLabErrors = {
      */
     400: Error;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Lab not found
      */
     404: Error;
@@ -335,6 +359,14 @@ export type CreateModelErrors = {
      */
     400: Error;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Lab not found
      */
     404: Error;
@@ -369,6 +401,14 @@ export type DeleteModelErrors = {
      * Invalid model slug
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
     /**
      * Model not found
      */
@@ -417,6 +457,14 @@ export type GetModelBySlugResponses = {
      * Successful response
      */
     200: {
+        /**
+         * Total number of community votes
+         */
+        voteCount?: number;
+        /**
+         * Current user's vote, or null
+         */
+        myVote?: 'UP' | 'DOWN';
         [key: string]: unknown;
     };
 };
@@ -437,6 +485,14 @@ export type UpdateModelErrors = {
      * Invalid model slug or invalid fields
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
     /**
      * Model or lab not found
      */
@@ -482,6 +538,10 @@ export type CreateModelSuggestionErrors = {
      * HTTP 400
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
 };
 
 export type CreateModelSuggestionError = CreateModelSuggestionErrors[keyof CreateModelSuggestionErrors];
@@ -559,6 +619,10 @@ export type DeleteModelSuggestionErrors = {
      */
     400: Error;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
      * HTTP 404
      */
     404: Error;
@@ -620,6 +684,10 @@ export type UpdateModelSuggestionErrors = {
      * HTTP 400
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
     /**
      * HTTP 404
      */
@@ -688,6 +756,10 @@ export type PostSavedComparisonErrors = {
      */
     400: unknown;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
      * Unknown comparison or selected model
      */
     404: unknown;
@@ -696,6 +768,8 @@ export type PostSavedComparisonErrors = {
      */
     500: unknown;
 };
+
+export type PostSavedComparisonError = PostSavedComparisonErrors[keyof PostSavedComparisonErrors];
 
 export type PostSavedComparisonResponses = {
     /**
@@ -725,6 +799,10 @@ export type DeleteSavedComparisonByIdErrors = {
      */
     400: unknown;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
      * Unknown comparison or selected model
      */
     404: unknown;
@@ -733,6 +811,8 @@ export type DeleteSavedComparisonByIdErrors = {
      */
     500: unknown;
 };
+
+export type DeleteSavedComparisonByIdError = DeleteSavedComparisonByIdErrors[keyof DeleteSavedComparisonByIdErrors];
 
 export type DeleteSavedComparisonByIdResponses = {
     /**
@@ -798,6 +878,10 @@ export type PutSavedComparisonByIdErrors = {
      */
     400: unknown;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
      * Unknown comparison or selected model
      */
     404: unknown;
@@ -806,6 +890,8 @@ export type PutSavedComparisonByIdErrors = {
      */
     500: unknown;
 };
+
+export type PutSavedComparisonByIdError = PutSavedComparisonByIdErrors[keyof PutSavedComparisonByIdErrors];
 
 export type PutSavedComparisonByIdResponses = {
     /**
@@ -849,6 +935,14 @@ export type CreateBenchmarkErrors = {
      */
     400: Error;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Model not found
      */
     404: Error;
@@ -882,6 +976,14 @@ export type DeleteBenchmarkErrors = {
      * Invalid ID
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
     /**
      * Benchmark not found
      */
@@ -950,6 +1052,14 @@ export type UpdateBenchmarkErrors = {
      * Invalid ID or fields
      */
     400: Error;
+    /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
     /**
      * Benchmark not found
      */
@@ -1033,10 +1143,20 @@ export type CreateSourceErrors = {
      */
     400: unknown;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Internal server error
      */
     500: unknown;
 };
+
+export type CreateSourceError = CreateSourceErrors[keyof CreateSourceErrors];
 
 export type CreateSourceResponses = {
     /**
@@ -1062,6 +1182,14 @@ export type DeleteSourceErrors = {
      */
     400: unknown;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Source not found
      */
     404: unknown;
@@ -1074,6 +1202,8 @@ export type DeleteSourceErrors = {
      */
     500: unknown;
 };
+
+export type DeleteSourceError = DeleteSourceErrors[keyof DeleteSourceErrors];
 
 export type DeleteSourceResponses = {
     /**
@@ -1132,6 +1262,14 @@ export type UpdateSourceErrors = {
      */
     400: unknown;
     /**
+     * Not authenticated
+     */
+    401: Error;
+    /**
+     * Admin access required
+     */
+    403: Error;
+    /**
      * Source not found
      */
     404: unknown;
@@ -1140,6 +1278,8 @@ export type UpdateSourceErrors = {
      */
     500: unknown;
 };
+
+export type UpdateSourceError = UpdateSourceErrors[keyof UpdateSourceErrors];
 
 export type UpdateSourceResponses = {
     /**
@@ -1252,3 +1392,73 @@ export type GetCurrentUserResponses = {
 };
 
 export type GetCurrentUserResponse = GetCurrentUserResponses[keyof GetCurrentUserResponses];
+
+export type VoteForModelData = {
+    body: {
+        direction: 'UP' | 'DOWN';
+    };
+    path: {
+        slug: string;
+    };
+    query?: never;
+    url: '/api/models/{slug}/vote';
+};
+
+export type VoteForModelErrors = {
+    /**
+     * Invalid vote
+     */
+    400: unknown;
+    /**
+     * Not authenticated
+     */
+    401: unknown;
+    /**
+     * Account inactive
+     */
+    403: unknown;
+    /**
+     * Model not found
+     */
+    404: unknown;
+};
+
+export type VoteForModelResponses = {
+    /**
+     * Vote updated
+     */
+    200: {
+        myVote: 'UP' | 'DOWN';
+    };
+};
+
+export type VoteForModelResponse = VoteForModelResponses[keyof VoteForModelResponses];
+
+export type GetNewsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/news';
+};
+
+export type GetNewsErrors = {
+    /**
+     * Internal server error
+     */
+    500: unknown;
+};
+
+export type GetNewsResponses = {
+    /**
+     * Success
+     */
+    200: Array<{
+        id: number;
+        title: string;
+        url: string;
+        source: string;
+        publishedAt: string;
+    }>;
+};
+
+export type GetNewsResponse = GetNewsResponses[keyof GetNewsResponses];

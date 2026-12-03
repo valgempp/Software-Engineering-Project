@@ -75,7 +75,7 @@ npm install
 ```sh
 npm run db:up          # starts PostgreSQL 17 and waits until it is healthy
 npm run db:migrate     # applies the TypeORM migrations
-npm run db:seed        # fictional demo data; safe to run again (no duplicates)
+npm run db:seed        # fictional demo data + admin account (ADMIN_EMAIL); safe to run again
 npm run dev:backend    # API on http://localhost:3000 (API_PORT)
 npm run dev:frontend   # http://localhost:5173, /api is proxied to the API
 ```
@@ -110,6 +110,12 @@ Copy `.env.example` to `.env` at the repository root. Never commit the real
 | `POSTGRES_PASSWORD` | Database password         | Choose a strong password |
 | `API_PORT`          | Express listening port    | 3000                     |
 | `JWT_SECRET`        | Signs the session cookies | 32 random characters min |
+| `ADMIN_EMAIL`       | Admin created by the seed | admin@example.com        |
+| `ADMIN_PASSWORD`    | Its password              | Choose a strong password |
+
+Reads are public. Writing requires a session cookie (`POST /api/auth/login`):
+saved comparisons and suggestions need a logged-in user, the catalogue
+(models, labs, benchmark scores, sources) an admin.
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`
 if needed. Start the database with `npm run db:up`, apply migrations with
@@ -173,7 +179,6 @@ invalid input, missing resources and IDs after deletion. Swagger at /api-docs
 provides executable requests. These endpoints are persistent through TypeORM.
 
 ## External imports (SCRUM-15, SCRUM-24, SCRUM-25)
-
 
 Apply the migrations, then set `ENABLE_EXTERNAL_IMPORTS=true` in the root
 `.env` and start the backend. The scheduler runs on startup, every 24 hours

@@ -7,6 +7,7 @@ import request from 'supertest';
 import type { DataSource } from 'typeorm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../app.js';
+import { adminAuth, adminCookie } from '../auth/test-admin-session.js';
 import { createDataSource } from '../db/data-source.js';
 import { seedDemoData } from '../db/seed/seed-demo-data.js';
 import { Benchmark, Lab, LLMModel, Score, Source } from '../entities/index.js';
@@ -33,7 +34,11 @@ afterAll(async () => {
 });
 
 const api = () =>
-  request(createApp({ catalog: new CatalogService(dataSource) }));
+  request
+    .agent(
+      createApp({ auth: adminAuth, catalog: new CatalogService(dataSource) }),
+    )
+    .set('Cookie', adminCookie);
 
 async function countRows() {
   return {
@@ -53,7 +58,9 @@ describe('catalogue on PostgreSQL', () => {
       'CatalogSchema1791940953315',
       'ModelSuggestions1791940953316',
       'SavedComparisons1795520000000',
+      'Imports1795610000000',
       'Users1795687314709',
+      'Votes1795688000000',
     ]);
     expect(await dataSource.showMigrations()).toBe(false);
     const pending = await dataSource.driver.createSchemaBuilder().log();

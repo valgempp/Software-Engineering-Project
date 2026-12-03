@@ -9,13 +9,15 @@ export function newsRouter(repository: Repository<News>): Router {
       relations: { source: true },
       order: { publishedAt: 'DESC', id: 'DESC' },
     });
-    res.json(news.map((item) => ({
-      id: item.id,
-      title: item.title,
-      url: item.url,
-      source: item.source.name,
-      publishedAt: item.publishedAt.toISOString(),
-    })));
+    res.json(
+      news.map((item) => ({
+        id: item.id,
+        title: item.title,
+        url: item.url,
+        source: item.source.name,
+        publishedAt: item.publishedAt.toISOString(),
+      })),
+    );
   });
   return router;
 }

@@ -6,6 +6,8 @@ import { LoadError, Loading } from '../components/RequestStatus';
 import { formatDate, formatDateTime, formatPercent } from '../format';
 import { useApi } from '../useApi';
 import NotFoundPage from './NotFoundPage';
+import VoteControls from '../components/VoteControls';
+import CommunityVoting from '../components/CommunityVoting';
 
 const formatRank = (rank: number | null) =>
   rank === null ? 'Not ranked' : `#${rank}`;
@@ -58,7 +60,16 @@ function BenchmarkTable({ results }: { results: BenchmarkResult[] }) {
   );
 }
 
-function ModelDetails({ model }: { model: ModelDetail }) {
+function ModelDetails({
+  model,
+  onVoteUpdated,
+}: {
+  model: ModelDetail & {
+    voteCount?: number;
+    myVote?: 'UP' | 'DOWN' | null;
+  };
+  onVoteUpdated: () => void;
+}) {
   return (
     <article className="space-y-8">
       <header>
@@ -132,6 +143,23 @@ function ModelDetails({ model }: { model: ModelDetail }) {
             ? 'No votes yet'
             : `${formatPercent(model.communityScore)} up`}
         </p>
+        <div className="mt-4">
+          {typeof model.voteCount === 'number' ? (
+            <CommunityVoting
+              slug={model.slug}
+              voteCount={model.voteCount}
+              myVote={model.myVote ?? null}
+              onUpdated={onVoteUpdated}
+            />
+          ) : (
+            <VoteControls
+              authenticated={false}
+              myVote={null}
+              voteCount={0}
+              onVote={() => {}}
+            />
+          )}
+        </div>
       </section>
     </article>
   );
@@ -168,7 +196,9 @@ function ModelContent({ slug }: { slug: string }) {
       {state.status === 'error' && (
         <LoadError message="The model could not be loaded." onRetry={retry} />
       )}
-      {state.status === 'success' && <ModelDetails model={state.data} />}
+      {state.status === 'success' && (
+        <ModelDetails model={state.data} onVoteUpdated={retry} />
+      )}
     </>
   );
 }

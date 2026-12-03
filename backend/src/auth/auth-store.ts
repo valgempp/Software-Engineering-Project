@@ -6,6 +6,10 @@ import { User, UserStatus } from '../entities/User.js';
 const BCRYPT_COST = 12;
 const UNIQUE_VIOLATION = '23505';
 
+export function hashPassword(password: string): Promise<string> {
+  return bcrypt.hash(password, BCRYPT_COST);
+}
+
 export interface RegistrationInput {
   email: string;
   username: string;
@@ -43,7 +47,7 @@ export class TypeOrmAuthStore implements AuthStore {
       return null;
     }
 
-    const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
+    const passwordHash = await hashPassword(password);
     try {
       const user = await this.users.save(
         this.users.create({

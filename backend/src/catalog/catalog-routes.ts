@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import type { Catalog } from './catalog-service.js';
+import type { ModelVoteLookup } from '../controllers/catalog-controller.js';
 import {
   listLabsController,
   createLabController,
@@ -13,7 +14,10 @@ import {
   deleteModelController,
 } from '../controllers/catalog-controller.js';
 
-export function catalogRouter(catalog: Catalog): Router {
+export function catalogRouter(
+  catalog: Catalog,
+  voteLookup?: ModelVoteLookup,
+): Router {
   const router = Router();
 
   router.get('/labs', listLabsController(catalog));
@@ -24,7 +28,7 @@ export function catalogRouter(catalog: Catalog): Router {
 
   router.get('/models', listModelsController(catalog));
   router.post('/models', createModelController(catalog));
-  router.get('/models/:slug', getModelController(catalog));
+  router.get('/models/:slug', getModelController(catalog, voteLookup));
   router.put('/models/:slug', updateModelController(catalog));
   router.delete('/models/:slug', deleteModelController(catalog));
 

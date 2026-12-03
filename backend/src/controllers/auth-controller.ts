@@ -1,20 +1,12 @@
-import type { AuthUser, ErrorResponse } from '@aimc/shared';
-import type { CookieOptions, Request, RequestHandler, Response } from 'express';
+import type { ErrorResponse } from '@aimc/shared';
+import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AuthStore } from '../auth/auth-store.js';
+import { currentUser } from '../auth/require-auth.js';
 import {
-  readSessionToken,
-  SESSION_DURATION_MS,
-  signSessionToken,
-} from '../auth/session-token.js';
-
-const SESSION_COOKIE = 'aimc_session';
-const cookieOptions: CookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
-  path: '/',
-};
+  clearSessionCookie,
+  setSessionCookie,
+} from '../auth/session-cookie.js';
 
 const emailSchema = z.string().trim().toLowerCase();
 
@@ -35,30 +27,6 @@ const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1),
 });
-
-function sessionToken(req: Request): string | undefined {
-  return req.headers.cookie
-    ?.split(';')
-    .map((cookie) => cookie.trim())
-    .find((cookie) => cookie.startsWith(`${SESSION_COOKIE}=`))
-    ?.slice(SESSION_COOKIE.length + 1);
-}
-
-async function startSession(
-  res: Response,
-  user: AuthUser,
-  secret: string,
-): Promise<void> {
-  res.cookie(SESSION_COOKIE, await signSessionToken(user.id, secret), {
-    ...cookieOptions,
-    maxAge: SESSION_DURATION_MS,
-  });
-}
-
-function notAuthenticated(res: Response): void {
-  const body: ErrorResponse = { error: 'Not authenticated' };
-  res.status(401).json(body);
-}
 
 export function registerController(
   store: AuthStore,
@@ -88,7 +56,7 @@ export function registerController(
         return;
       }
 
-      await startSession(res, user, secret);
+      await setSessionCookie(res, user.id, secret);
       res.status(201).json(user);
     } catch (error) {
       next(error);
@@ -126,7 +94,7 @@ export function loginController(
         return;
       }
 
-      await startSession(res, user, secret);
+      await setSessionCookie(res, user.id, secret);
       res.status(200).json(user);
     } catch (error) {
       next(error);
@@ -135,31 +103,11 @@ export function loginController(
 }
 
 export const logoutController: RequestHandler = (_req, res) => {
-  res.clearCookie(SESSION_COOKIE, cookieOptions);
+  clearSessionCookie(res);
   res.status(204).end();
 };
 
-export function meController(store: AuthStore, secret: string): RequestHandler {
-  return async (req, res, next) => {
-    try {
-      const token = sessionToken(req);
-      const userId = token ? await readSessionToken(token, secret) : null;
-      if (userId === null) {
-        notAuthenticated(res);
-        return;
-      }
-
-      // Re-read on every request: a blocked or deleted account loses its session at once.
-      const user = await store.findActiveUser(userId);
-      if (!user) {
-        res.clearCookie(SESSION_COOKIE, cookieOptions);
-        notAuthenticated(res);
-        return;
-      }
-
-      res.status(200).json(user);
-    } catch (error) {
-      next(error);
-    }
-  };
-}
+/** Runs after `requireAuth`. */
+export const meController: RequestHandler = (_req, res) => {
+  res.status(200).json(currentUser(res));
+};

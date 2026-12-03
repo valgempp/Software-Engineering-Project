@@ -31,44 +31,63 @@ export class ImportService {
           const benchmarks = manager.getRepository(Benchmark);
           const scores = manager.getRepository(Score);
           for (const row of rows) {
-            await aliases.createQueryBuilder().insert().values({
-              sourceId: source.id,
-              externalName: row.model,
-            }).orIgnore().execute();
+            await aliases
+              .createQueryBuilder()
+              .insert()
+              .values({
+                sourceId: source.id,
+                externalName: row.model,
+              })
+              .orIgnore()
+              .execute();
             const alias = await aliases.findOneByOrFail({
               sourceId: source.id,
               externalName: row.model,
             });
             if (alias.modelId === null) continue;
-            await benchmarks.createQueryBuilder().insert().values({
+            await benchmarks
+              .createQueryBuilder()
+              .insert()
+              .values({
+                name: row.benchmark,
+                description: null,
+              })
+              .orIgnore()
+              .execute();
+            const benchmark = await benchmarks.findOneByOrFail({
               name: row.benchmark,
-              description: null,
-            }).orIgnore().execute();
-            const benchmark = await benchmarks.findOneByOrFail({ name: row.benchmark });
+            });
             const previous = await scores.findOne({
               where: { modelId: alias.modelId, benchmarkId: benchmark.id },
               lock: { mode: 'pessimistic_write' },
             });
             if (previous && previous.fetchedAt > started) continue;
-            await scores.save(scores.create({
-              modelId: alias.modelId,
-              benchmarkId: benchmark.id,
-              source,
-              value: row.value,
-              fetchedAt: started,
-            }));
+            await scores.save(
+              scores.create({
+                modelId: alias.modelId,
+                benchmarkId: benchmark.id,
+                source,
+                value: row.value,
+                fetchedAt: started,
+              }),
+            );
           }
         } else {
           const rows = newsRows(raw);
           if (!rows.length) throw new Error('No valid news items');
           const repository = manager.getRepository(News);
           for (const row of rows) {
-            await repository.createQueryBuilder().insert().values({
-              title: row.title,
-              url: row.url,
-              publishedAt: new Date(row.publishedAt),
-              source,
-            }).orIgnore().execute();
+            await repository
+              .createQueryBuilder()
+              .insert()
+              .values({
+                title: row.title,
+                url: row.url,
+                publishedAt: new Date(row.publishedAt),
+                source,
+              })
+              .orIgnore()
+              .execute();
           }
         }
         await manager.getRepository(Source).update(source.id, {
@@ -78,7 +97,8 @@ export class ImportService {
       });
       if (source.type === SourceType.BENCHMARK) await this.recalculate();
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown import error';
+      const message =
+        error instanceof Error ? error.message : 'Unknown import error';
       await this.db.getRepository(Source).update(source.id, {
         lastError: message.slice(0, 1000),
       });
