@@ -21,12 +21,13 @@ const registration = {
   privacyAccepted: true,
 };
 
-function createTestApp(overrides: Partial<AuthStore> = {}) {
-  const store: AuthStore = {
-    register: vi.fn(() => Promise.resolve(alice)),
-    authenticate: vi.fn(() => Promise.resolve(alice)),
-    findActiveUser: vi.fn(() => Promise.resolve(alice)),
-    ...overrides,
+function createTestApp() {
+  const store = {
+    register: vi.fn<AuthStore['register']>().mockResolvedValue(alice),
+    authenticate: vi.fn<AuthStore['authenticate']>().mockResolvedValue(alice),
+    findActiveUser: vi
+      .fn<AuthStore['findActiveUser']>()
+      .mockResolvedValue(alice),
   };
   const app = express();
   app.use(express.json());
@@ -83,7 +84,8 @@ describe('POST /api/auth/register', () => {
   });
 
   it('rejects an e-mail or username already in use with 409', async () => {
-    const { app } = createTestApp({ register: () => Promise.resolve(null) });
+    const { app, store } = createTestApp();
+    store.register.mockResolvedValue(null);
 
     const res = await request(app)
       .post('/api/auth/register')
@@ -96,7 +98,10 @@ describe('POST /api/auth/register', () => {
 });
 
 describe('POST /api/auth/login', () => {
-  const credentials = { email: ' Alice@Example.com', password: 'correct horse' };
+  const credentials = {
+    email: ' Alice@Example.com',
+    password: 'correct horse',
+  };
 
   it('logs the user in with a session cookie', async () => {
     const { app, store } = createTestApp();
@@ -113,9 +118,8 @@ describe('POST /api/auth/login', () => {
   });
 
   it('rejects wrong credentials with 401', async () => {
-    const { app } = createTestApp({
-      authenticate: () => Promise.resolve('invalid' as const),
-    });
+    const { app, store } = createTestApp();
+    store.authenticate.mockResolvedValue('invalid');
 
     const res = await request(app).post('/api/auth/login').send(credentials);
 
@@ -125,9 +129,8 @@ describe('POST /api/auth/login', () => {
   });
 
   it('refuses a blocked account with 403', async () => {
-    const { app } = createTestApp({
-      authenticate: () => Promise.resolve('blocked' as const),
-    });
+    const { app, store } = createTestApp();
+    store.authenticate.mockResolvedValue('blocked');
 
     const res = await request(app).post('/api/auth/login').send(credentials);
 
@@ -192,9 +195,8 @@ describe('GET /api/auth/me', () => {
   });
 
   it('answers 401 and clears the cookie when the account is blocked or deleted', async () => {
-    const { app } = createTestApp({
-      findActiveUser: () => Promise.resolve(null),
-    });
+    const { app, store } = createTestApp();
+    store.findActiveUser.mockResolvedValue(null);
     const token = await signSessionToken(alice.id, SECRET);
 
     const res = await request(app)

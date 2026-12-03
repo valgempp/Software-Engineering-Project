@@ -47,7 +47,9 @@ const api = () =>
 
 function sessionCookie(res: request.Response): string {
   const cookies = res.headers['set-cookie'] as unknown as string[] | undefined;
-  return cookies?.find((c) => c.startsWith('aimc_session='))?.split(';')[0] ?? '';
+  return (
+    cookies?.find((c) => c.startsWith('aimc_session='))?.split(';')[0] ?? ''
+  );
 }
 
 const register = (email: string, username: string) =>

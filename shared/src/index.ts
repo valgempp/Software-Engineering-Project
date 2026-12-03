@@ -8,6 +8,15 @@ export interface ErrorResponse {
   error: string;
 }
 
+export type UserRole = 'USER' | 'ADMIN';
+
+export interface AuthUser {
+  id: number;
+  email: string;
+  username: string;
+  role: UserRole;
+}
+
 export interface ModelSummary {
   name: string;
   slug: string;
