@@ -36,6 +36,13 @@ npm workspaces, all in TypeScript:
 | `/models/:slug` | Model header, ranks, benchmark scores, community block |
 | `/ranking`      | Benchmarks or community ranking, unranked models below |
 
+The Lab 8 comparison page at `/compare` exposes saved comparisons. The full model
+selection and comparison table are provided by step 8.1. The `/suggestions`
+page is planned in step 8.3 and is not yet available on this branch.
+
+React component props are statically typed with TypeScript interfaces, so the
+separate `prop-types` runtime dependency is unnecessary for this project.
+
 ## API
 
 Interactive documentation: Swagger UI at `/api-docs`, specification at `GET /api/openapi.json`.
