@@ -217,10 +217,10 @@ Le TP8 demande des composants, des appels à l'API, un formulaire contrôlé, Re
 Difficulté 3/5
 
 - [x] Route `/compare` et `ComparePage.tsx`, qui possède l'état de sélection (`selected: string[]`)
-- [ ] Sélection de 2 à 10 modèles du catalogue (`GET /api/models`), dans l'ordre de sélection
-- [ ] Tableau comparatif via `compareModels` (`GET /api/comparisons?models=…`) : une colonne par modèle, une ligne par benchmark, cellule vide sans score
-- [ ] États chargement, erreur et « sélectionnez au moins 2 modèles » ; cartes sur mobile
-- [ ] Tests de composant : sélection, ordre, erreur de l'API
+- [x] Sélection de 2 à 10 modèles du catalogue (`GET /api/models`), dans l'ordre de sélection
+- [x] Tableau comparatif via `compareModels` (`GET /api/comparisons?models=…`) : une colonne par modèle, une ligne par benchmark, cellule vide sans score
+- [x] États chargement, erreur et « sélectionnez au moins 2 modèles » ; cartes sur mobile
+- [x] Tests de composant : sélection, ordre, erreur de l'API
 
 **Fini quand** : choisir 3 modèles affiche leurs scores côte à côte sans recharger la page.
 
