@@ -14,7 +14,7 @@ export class ApiError extends Error {
   }
 }
 
-function extractErrorMessage(body: unknown): string | null {
+export function extractErrorMessage(body: unknown): string | null {
   if (
     typeof body === 'object' &&
     body !== null &&

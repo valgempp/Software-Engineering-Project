@@ -1,4 +1,6 @@
 import {
+  BeforeInsert,
+  BeforeUpdate,
   Column,
   Entity,
   JoinColumn,
@@ -62,4 +64,11 @@ export class LLMModel {
 
   @OneToMany(() => Score, (score) => score.model)
   scores!: Relation<Score[]>;
+
+  @BeforeInsert()
+  @BeforeUpdate()
+  normalize(): void {
+    this.name = this.name.trim();
+    this.slug = this.slug.trim().toLowerCase();
+  }
 }

@@ -7,8 +7,9 @@ import { Lab } from './Lab.js';
 import { LLMModel } from './LLMModel.js';
 import { Score } from './Score.js';
 import { Source } from './Source.js';
+import { User } from './User.js';
 
-export { Benchmark, Lab, LLMModel, ModelSuggestion, Score, Source };
+export { Benchmark, Lab, LLMModel, ModelSuggestion, Score, Source, User };
 export { SourceType } from './Source.js';
 
 export const entities = [
@@ -21,4 +22,5 @@ export const entities = [
   Score,
   Source,
   ModelSuggestion,
+  User,
 ];

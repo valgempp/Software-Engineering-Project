@@ -1,5 +1,7 @@
 import { newsRouter } from './imports/news-routes.js';
 import { News } from './entities/News.js';
+import { authRouter } from './auth/auth-routes.js';
+import type { AuthStore } from './auth/auth-store.js';
 import { sourcesRouter } from './sources/sources-routes.js';
 import { Source } from './entities/Source.js';
 import { benchmarksRouter } from './benchmarks/benchmarks-routes.js';
@@ -28,6 +30,7 @@ export interface AppDependencies {
   benchmarks?: BenchmarkStore;
   rankingDb?: DataSource;
   suggestions?: SuggestionStore;
+  auth?: { store: AuthStore; secret: string };
 }
 
 export function createApp({
@@ -35,10 +38,12 @@ export function createApp({
   benchmarks,
   suggestions,
   rankingDb,
+  auth,
 }: AppDependencies): express.Express {
   const app = express();
 
   app.use(express.json());
+  if (auth) app.use('/api/auth', authRouter(auth.store, auth.secret));
   if (rankingDb)
     app.use(
       '/api/saved-comparisons',

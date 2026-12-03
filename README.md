@@ -66,7 +66,7 @@ Interactive documentation: Swagger UI at `/api-docs`, specification at `GET /api
 ## Setup
 
 ```sh
-cp .env.example .env   # then change POSTGRES_PASSWORD
+cp .env.example .env   # then change POSTGRES_PASSWORD and JWT_SECRET
 npm install
 ```
 
@@ -109,6 +109,7 @@ Copy `.env.example` to `.env` at the repository root. Never commit the real
 | `POSTGRES_USER`     | Database login            | aimc                     |
 | `POSTGRES_PASSWORD` | Database password         | Choose a strong password |
 | `API_PORT`          | Express listening port    | 3000                     |
+| `JWT_SECRET`        | Signs the session cookies | 32 random characters min |
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`
 if needed. Start the database with `npm run db:up`, apply migrations with
@@ -173,6 +174,7 @@ provides executable requests. These endpoints are persistent through TypeORM.
 
 ## External imports (SCRUM-15, SCRUM-24, SCRUM-25)
 
+
 Apply the migrations, then set `ENABLE_EXTERNAL_IMPORTS=true` in the root
 `.env` and start the backend. The scheduler runs on startup, every 24 hours
 for benchmark data and every 6 hours for news. Leave this setting false for
@@ -192,7 +194,6 @@ local development without external network access.
   last successful import and last error.
 - Public news is available at `GET /api/news` and `/news`.
 
-The temporary benchmark ranking recalculation must be replaced with the shared
-RankingService when it is merged. Acceptance targets (30 real models, 5 labs,
+Imports use the shared benchmark ranking service. Acceptance targets (30 real models, 5 labs,
 80% ranked) require an approved catalogue and administrator alias mapping; they
 are not established by this branch. No fabricated benchmark values are seeded.
