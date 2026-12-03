@@ -241,10 +241,10 @@ Difficulté 3/5
 
 Difficulté 2/5
 
-- [ ] Route `/suggestions` : liste des suggestions (`GET /api/model-suggestions`)
-- [ ] Formulaire contrôlé : nom et fournisseur de 1 à 100 caractères, erreurs de validation affichées
-- [ ] Suppression sans rechargement (`DELETE`)
-- [ ] Tests de composant : ajout, suppression, erreur de l'API
+- [x] Route `/suggestions` : liste des suggestions (`GET /api/model-suggestions`)
+- [x] Formulaire contrôlé : nom et fournisseur de 1 à 100 caractères, erreurs de validation affichées
+- [x] Suppression sans rechargement (`DELETE`)
+- [x] Tests de composant : ajout, suppression, erreur de l'API
 
 **Fini quand** : une suggestion ajoutée ou supprimée apparaît ou disparaît sans recharger la page.
 
