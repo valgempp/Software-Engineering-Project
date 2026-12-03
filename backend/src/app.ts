@@ -1,5 +1,6 @@
 import { authRouter } from './auth/auth-routes.js';
 import type { AuthStore } from './auth/auth-store.js';
+import { requireAdmin, requireAuth } from './auth/require-auth.js';
 import { sourcesRouter } from './sources/sources-routes.js';
 import { Source } from './entities/Source.js';
 import { benchmarksRouter } from './benchmarks/benchmarks-routes.js';
@@ -28,8 +29,17 @@ export interface AppDependencies {
   benchmarks?: BenchmarkStore;
   rankingDb?: DataSource;
   suggestions?: SuggestionStore;
-  auth?: { store: AuthStore; secret: string };
+  auth: { store: AuthStore; secret: string };
 }
+
+// Reads stay public: only these write routes are guarded, before their routers.
+const ADMIN_WRITES = [
+  '/api/labs',
+  '/api/models',
+  '/api/benchmarks',
+  '/api/sources',
+];
+const USER_WRITES = ['/api/saved-comparisons', '/api/model-suggestions'];
 
 export function createApp({
   catalog,
@@ -41,7 +51,19 @@ export function createApp({
   const app = express();
 
   app.use(express.json());
-  if (auth) app.use('/api/auth', authRouter(auth.store, auth.secret));
+  app.use('/api/auth', authRouter(auth.store, auth.secret));
+
+  const authenticated = requireAuth(auth.store, auth.secret);
+  const guard = (paths: string[], ...guards: express.RequestHandler[]) => {
+    for (const path of paths) {
+      app.post(path, ...guards);
+      app.put(`${path}/:key`, ...guards);
+      app.delete(`${path}/:key`, ...guards);
+    }
+  };
+  guard(ADMIN_WRITES, authenticated, requireAdmin);
+  guard(USER_WRITES, authenticated);
+
   if (rankingDb)
     app.use(
       '/api/saved-comparisons',

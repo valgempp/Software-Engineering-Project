@@ -6,6 +6,7 @@ import request from 'supertest';
 import type { DataSource } from 'typeorm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../app.js';
+import { adminAuth, adminCookie } from '../auth/test-admin-session.js';
 import { TypeOrmBenchmarkStore } from '../benchmarks/benchmark-store.js';
 import { CatalogService } from '../catalog/catalog-service.js';
 import { createDataSource } from '../db/data-source.js';
@@ -36,13 +37,16 @@ afterAll(async () => {
 });
 
 const api = () =>
-  request(
-    createApp({
-      catalog: new CatalogService(db),
-      benchmarks: new TypeOrmBenchmarkStore(db),
-      rankingDb: db,
-    }),
-  );
+  request
+    .agent(
+      createApp({
+        auth: adminAuth,
+        catalog: new CatalogService(db),
+        benchmarks: new TypeOrmBenchmarkStore(db),
+        rankingDb: db,
+      }),
+    )
+    .set('Cookie', adminCookie);
 
 async function getModel(slug: string) {
   return db.getRepository(LLMModel).findOneByOrFail({ slug });
