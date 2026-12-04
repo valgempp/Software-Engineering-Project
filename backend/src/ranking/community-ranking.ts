@@ -36,7 +36,7 @@ export function calculateCommunityRanking(
   }));
 
   const eligible = results
-    .filter((model) => model.voteCount >= 10)
+    .filter((model) => model.voteCount >= 2)
     .sort(
       (a, b) =>
         (b.score ?? 0) - (a.score ?? 0) ||

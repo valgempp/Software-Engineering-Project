@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router';
 import { useApi } from '../useApi';
 import { LoadError, Loading } from '../components/RequestStatus';
+import { isPresentationModel, presentationMode } from '../presentation-models';
 
 interface Row {
   name: string;
@@ -18,8 +19,11 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
     return (
       <LoadError message="The ranking could not be loaded." onRetry={retry} />
     );
-  const ranked = state.data.models.filter((row) => row.rank !== null);
-  const unranked = state.data.models.filter((row) => row.rank === null);
+  const visibleModels = state.data.models.filter((row) =>
+    isPresentationModel(row.slug),
+  );
+  const ranked = visibleModels.filter((row) => row.rank !== null);
+  const unranked = visibleModels.filter((row) => row.rank === null);
   return (
     <>
       {ranked.length === 0 && <p>No ranked models yet</p>}
@@ -39,9 +43,11 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
               </tr>
             </thead>
             <tbody>
-              {ranked.map((row) => (
+              {ranked.map((row, index) => (
                 <tr key={row.slug} className="border-t">
-                  <td className="p-3">{row.rank}</td>
+                  <td className="p-3">
+                    {presentationMode ? index + 1 : row.rank}
+                  </td>
                   <td className="p-3">
                     <Link
                       to={`/models/${row.slug}`}

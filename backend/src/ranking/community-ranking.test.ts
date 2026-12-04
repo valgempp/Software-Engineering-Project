@@ -35,9 +35,9 @@ describe('community ranking', () => {
     ]);
   });
 
-  it('does not rank models with fewer than 10 votes', () => {
+  it('does not rank models with fewer than 2 votes', () => {
     const result = calculateCommunityRanking([
-      { id: 1, name: 'Alpha', up: 9, down: 0 },
+      { id: 1, name: 'Alpha', up: 1, down: 0 },
     ]);
 
     expect(result).toEqual([{ id: 1, score: 100, rank: null }]);
@@ -55,14 +55,14 @@ describe('community ranking', () => {
     ]);
   });
 
-  it('removes the rank when the vote count falls below 10', () => {
+  it('removes the rank when the vote count falls below 2', () => {
     const result = calculateCommunityRanking([
-      { id: 1, name: 'Alpha', up: 7, down: 2 },
+      { id: 1, name: 'Alpha', up: 0, down: 1 },
     ]);
 
     expect(result[0]).toEqual({
       id: 1,
-      score: 77.77777777777779,
+      score: 0,
       rank: null,
     });
   });

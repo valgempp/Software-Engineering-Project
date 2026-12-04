@@ -6,6 +6,7 @@ import type {
 } from '../api/generated/types.gen';
 import { extractErrorMessage } from '../api';
 import SavedComparisons from '../components/SavedComparisons';
+import { isPresentationModel } from '../presentation-models';
 
 type LoadState<T> =
   | { status: 'loading' }
@@ -43,7 +44,9 @@ export default function ComparePage() {
         } else {
           setCatalog({
             status: 'success',
-            data: result.data ?? [],
+            data: (result.data ?? []).filter((model) =>
+              isPresentationModel(model.slug),
+            ),
           });
         }
       },
@@ -258,7 +261,10 @@ export default function ComparePage() {
         </>
       )}
 
-      <SavedComparisons selection={selected} onOpen={setSelected} />
+      <SavedComparisons
+        selection={selected}
+        onOpen={(slugs) => setSelected(slugs.filter(isPresentationModel))}
+      />
     </section>
   );
 }

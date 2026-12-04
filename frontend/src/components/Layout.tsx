@@ -7,6 +7,9 @@ const links = [
   { to: '/compare', label: 'Compare' },
   { to: '/suggestions', label: 'Suggestions' },
   { to: '/news', label: 'News' },
+  { to: '/login', label: 'Login' },
+  { to: '/register', label: 'Register' },
+  { to: '/account', label: 'Account' },
 ];
 
 export default function Layout() {
