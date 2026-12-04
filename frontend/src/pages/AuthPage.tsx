@@ -33,7 +33,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
     })
       .then(async (response) => {
         if (!response.ok) {
-          void navigate('/login', { replace: true });
+          void void navigate('/login', { replace: true });
           return;
         }
 
@@ -73,15 +73,15 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       });
 
       if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as
-          | { error?: string }
-          | null;
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
 
         setError(data?.error ?? 'Authentication failed.');
         return;
       }
 
-      void navigate('/account', { replace: true });
+      void void navigate('/account', { replace: true });
     } catch {
       setError('Unable to connect to the server.');
     } finally {
@@ -104,7 +104,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         return;
       }
 
-      void navigate('/login', { replace: true });
+      void void navigate('/login', { replace: true });
     } catch {
       setError('Unable to log out.');
     } finally {
@@ -149,7 +149,11 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           </div>
         )}
 
-        {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+        {error && (
+          <p role="alert" className="mt-4 text-red-700">
+            {error}
+          </p>
+        )}
       </section>
     );
   }
@@ -169,7 +173,10 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       <form onSubmit={(event) => void submit(event)} className="space-y-4">
         {mode === 'register' && (
           <div>
-            <label htmlFor="auth-username" className="mb-1 block text-sm font-medium">
+            <label
+              htmlFor="auth-username"
+              className="mb-1 block text-sm font-medium"
+            >
               Username
             </label>
             <input
@@ -184,7 +191,10 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         )}
 
         <div>
-          <label htmlFor="auth-email" className="mb-1 block text-sm font-medium">
+          <label
+            htmlFor="auth-email"
+            className="mb-1 block text-sm font-medium"
+          >
             Email
           </label>
           <input
@@ -200,7 +210,10 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         </div>
 
         <div>
-          <label htmlFor="auth-password" className="mb-1 block text-sm font-medium">
+          <label
+            htmlFor="auth-password"
+            className="mb-1 block text-sm font-medium"
+          >
             Password
           </label>
           <input
@@ -208,7 +221,9 @@ export default function AuthPage({ mode }: { mode: Mode }) {
             type="password"
             required
             minLength={mode === 'register' ? 8 : undefined}
-            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            autoComplete={
+              mode === 'login' ? 'current-password' : 'new-password'
+            }
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             className="w-full rounded-md border border-slate-300 px-3 py-2"
@@ -227,7 +242,11 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           </label>
         )}
 
-        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+        {error && (
+          <p role="alert" className="text-sm text-red-700">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

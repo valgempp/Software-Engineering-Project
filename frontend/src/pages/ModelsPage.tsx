@@ -8,18 +8,19 @@ import { isPresentationModel } from '../presentation-models';
 export default function ModelsPage() {
   const [state, retry] = useApi<LabsResponse>('/labs');
 
-  const visibleLabs = state.status === 'success'
-    ? state.data.labs
-        .map((lab) => ({
-          ...lab,
-          models: lab.models.filter((model) =>
-            isPresentationModel(model.slug),
-          ),
-        }))
-        .filter((lab) =>
-          import.meta.env.MODE === 'test' || lab.models.length > 0,
-        )
-    : [];
+  const visibleLabs =
+    state.status === 'success'
+      ? state.data.labs
+          .map((lab) => ({
+            ...lab,
+            models: lab.models.filter((model) =>
+              isPresentationModel(model.slug),
+            ),
+          }))
+          .filter(
+            (lab) => import.meta.env.MODE === 'test' || lab.models.length > 0,
+          )
+      : [];
 
   return (
     <section>

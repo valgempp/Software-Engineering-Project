@@ -7,10 +7,21 @@ import { Lab } from './Lab.js';
 import { LLMModel } from './LLMModel.js';
 import { Score } from './Score.js';
 import { Source } from './Source.js';
+import { Comment } from './Comment.js';
 import { User } from './User.js';
 import { Vote } from './Vote.js';
 
-export { Benchmark, Lab, LLMModel, ModelSuggestion, Score, Source, User, Vote };
+export {
+  Benchmark,
+  Comment,
+  Lab,
+  LLMModel,
+  ModelSuggestion,
+  Score,
+  Source,
+  User,
+  Vote,
+};
 export { SourceType } from './Source.js';
 
 export const entities = [
@@ -25,4 +36,5 @@ export const entities = [
   ModelSuggestion,
   User,
   Vote,
+  Comment,
 ];

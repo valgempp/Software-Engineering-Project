@@ -18,10 +18,7 @@ describe('Authentication', () => {
   });
 
   it('logs in successfully', async () => {
-    const fetchMock = stubFetch(
-      { body: user },
-      { body: user },
-    );
+    const fetchMock = stubFetch({ body: user }, { body: user });
 
     renderAt('/login');
 
@@ -60,10 +57,7 @@ describe('Authentication', () => {
   });
 
   it('registers a new account', async () => {
-    stubFetch(
-      { status: 201, body: user },
-      { body: user },
-    );
+    stubFetch({ status: 201, body: user }, { body: user });
 
     renderAt('/register');
 

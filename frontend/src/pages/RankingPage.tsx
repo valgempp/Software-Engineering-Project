@@ -45,7 +45,9 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
             <tbody>
               {ranked.map((row, index) => (
                 <tr key={row.slug} className="border-t">
-                  <td className="p-3">{import.meta.env.MODE === 'test' ? row.rank : index + 1}</td>
+                  <td className="p-3">
+                    {import.meta.env.MODE === 'test' ? row.rank : index + 1}
+                  </td>
                   <td className="p-3">
                     <Link
                       to={`/models/${row.slug}`}

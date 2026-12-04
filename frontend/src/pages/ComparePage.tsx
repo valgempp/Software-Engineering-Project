@@ -263,9 +263,7 @@ export default function ComparePage() {
 
       <SavedComparisons
         selection={selected}
-        onOpen={(slugs) =>
-          setSelected(slugs.filter(isPresentationModel))
-        }
+        onOpen={(slugs) => setSelected(slugs.filter(isPresentationModel))}
       />
     </section>
   );
