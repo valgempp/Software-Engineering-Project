@@ -252,9 +252,9 @@ Difficulté 2/5
 
 Difficulté 2/5
 
-- [ ] Liens « Compare » et « Suggestions » dans `Layout.tsx`, même style actif pour tous les liens (dont « Ranking »), boutons dans `HomePage.tsx`
-- [ ] Scénarios Playwright : comparer 2 modèles ; enregistrer puis supprimer une comparaison ; ajouter puis supprimer une suggestion (sans laisser de données)
-- [ ] README : pages `/compare` et `/suggestions`, et « props typées par TypeScript, d'où pas de `prop-types` »
+- [x] Liens « Compare » et « Suggestions » dans `Layout.tsx`, même style actif pour tous les liens (dont « Ranking »), boutons dans `HomePage.tsx` (fait par Vivien, PR #36)
+- [x] Scénarios Playwright : comparer 2 modèles ; enregistrer puis supprimer une comparaison ; ajouter puis supprimer une suggestion (sans laisser de données)
+- [x] README : pages `/compare` et `/suggestions`, et « props typées par TypeScript, d'où pas de `prop-types` »
 
 **Fini quand** : les scénarios E2E passent en CI.
 **Dépend de** : 8.1, 8.2 et 8.3.
@@ -294,20 +294,20 @@ Difficulté 5/5
 - [x] `POST /api/auth/login` (refus si `BLOCKED` : « Your account is blocked »), `POST /api/auth/logout` (efface le cookie)
 - [ ] JWT expiré ou invalide : actions protégées refusées, retour en mode visiteur
 - [ ] `DELETE /api/users/me` avec confirmation : cascade votes + commentaires, recalcul du classement communautaire, cookie effacé
-- [ ] Middleware auth + RBAC : session, existence, statut et rôle relus en base à chaque requête (blocage immédiat)
-- [ ] Protéger toutes les routes d'écriture existantes : catalogue (modèles, labs, scores, sources) réservé aux admins, comparaisons sauvegardées et suggestions aux utilisateurs connectés
-- [ ] Front : `/login` (onglets, case confidentialité), `/account` (pseudo, e-mail, suppression), navigation « Log in » ↔ « Account » + « Log out »
+- [x] Middleware auth + RBAC : session, existence, statut et rôle relus en base à chaque requête (blocage immédiat) (PR #33)
+- [x] Protéger toutes les routes d'écriture existantes : catalogue (modèles, labs, scores, sources) réservé aux admins, comparaisons sauvegardées et suggestions aux utilisateurs connectés
+- [ ] Front : `/login` (onglets, case confidentialité), `/account` (pseudo, e-mail, suppression), navigation « Log in » ↔ « Account » + « Log out » — pages faites par Valentin (PR #37) ; manquent les onglets, la suppression et la bascule du menu (affiche toujours « Login », « Register » et « Account »)
 
 ### 4.2 Votes + classement communautaire (SCRUM-17, 18) — dev1 (Valentin)
 
 Difficulté 4/5
 
-- [ ] Entité `Vote` + migration (PK `(user_id, model_id)`, enum `UP`/`DOWN`, cascade sur user, restrict sur model, index `model_id`)
-- [ ] `POST /api/models/:slug/vote`, réservé aux comptes actifs connectés : créer, retirer au re-clic, inverser
-- [ ] `RankingService` : `community_score` = up ÷ total × 100, rang seulement si ≥ 10 votes, départage par nombre de votes ; recalcul après chaque vote, y compris quand un retrait fait repasser sous le seuil
-- [ ] `GET /api/models/:slug` enrichi (`voteCount`, `myVote`)
-- [ ] `ModelPage.tsx` : flèches, compteur, mise à jour sans rechargement, « Log in to vote », « No votes yet », « Not ranked »
-- [ ] `RankingPage.tsx` : « Not enough votes » pour les modèles sous le seuil de 10 votes
+- [x] Entité `Vote` + migration (PK `(user_id, model_id)`, enum `UP`/`DOWN`, cascade sur user, restrict sur model, index `model_id`)
+- [x] `POST /api/models/:slug/vote`, réservé aux comptes actifs connectés : créer, retirer au re-clic, inverser
+- [ ] `RankingService` : `community_score` = up ÷ total × 100, rang seulement si ≥ 10 votes, départage par nombre de votes ; recalcul après chaque vote, y compris quand un retrait fait repasser sous le seuil — **seuil abaissé à 2 par la PR #37, à trancher (SDD + SCRUM-18 disent 10)**
+- [x] `GET /api/models/:slug` enrichi (`voteCount`, `myVote`)
+- [ ] `ModelPage.tsx` : flèches, compteur, mise à jour sans rechargement, « Log in to vote », « No votes yet », « Not ranked » — textes présents, reste à vérifier à l'écran
+- [ ] `RankingPage.tsx` : « Not enough votes » pour les modèles sous le seuil de 10 votes — dépend du seuil ; absent pour un modèle à 0 vote
 
 **Dépend de** : 2.2 et 4.1.
 
@@ -315,13 +315,13 @@ Difficulté 4/5
 
 Difficulté 4/5
 
-- [ ] Entité `Comment` + migration (1–1000 caractères, cascade sur user, index `model_id`)
-- [ ] `GET /api/models/:slug/comments` : public, plus récent en haut, pagination par 20 sans doublons
-- [ ] `POST /api/models/:slug/comments` : comptes actifs connectés, refus des textes vides ou composés d'espaces
-- [ ] `DELETE /api/comments/:id` : propriété vérifiée côté serveur (auteur ou admin)
-- [ ] Fil sur `ModelPage.tsx` : formulaire au-dessus, « Log in to comment », « No comments yet », « Load more » visible seulement s'il en reste, rendu en **texte brut** (pas de HTML exécuté)
-- [ ] Routes `/api/admin/*` : utilisateurs (lister, bloquer/débloquer, supprimer avec confirmation et recalcul), commentaires (lister, supprimer), statut des imports par source, alias (lier à un modèle ou créer le modèle), création de lab
-- [ ] Page `/admin` sans lien dans le menu, « Access denied » si non-admin
+- [x] Entité `Comment` + migration (1–1000 caractères, cascade sur user, index `model_id`)
+- [ ] `GET /api/models/:slug/comments` : public, plus récent en haut, pagination par 20 sans doublons — le curseur filtre sur `id` mais trie sur `created_at` : doublons ou trous possibles
+- [x] `POST /api/models/:slug/comments` : comptes actifs connectés, refus des textes vides ou composés d'espaces
+- [x] `DELETE /api/comments/:id` : propriété vérifiée côté serveur (auteur ou admin)
+- [x] Fil sur `ModelPage.tsx` : formulaire au-dessus, « Log in to comment », « No comments yet », « Load more » visible seulement s'il en reste, rendu en **texte brut** (pas de HTML exécuté)
+- [x] Routes `/api/admin/*` : utilisateurs (lister, bloquer/débloquer, supprimer avec confirmation et recalcul), commentaires (lister, supprimer), statut des imports par source, alias (lier à un modèle ou créer le modèle), création de lab
+- [x] Page `/admin` sans lien dans le menu, « Access denied » si non-admin
 
 **Dépend de** : 4.1.
 
@@ -329,13 +329,13 @@ Difficulté 4/5
 
 Difficulté 4/5
 
-- [ ] Choisir l'API de benchmarks en % et le flux RSS, reporter le choix dans BRD/SRS/SDD
-- [ ] Entités `model_aliases` (unique par source + nom externe) et `news` (URL unique) + migrations
-- [ ] `ImportService` : un importeur par source, scores 0–100 uniquement, un résultat par couple modèle/benchmark, réimport sans doublon, échecs journalisés sans écraser les dernières données valides, noms inconnus envoyés en alias et jamais de création automatique de modèle
-- [ ] Planification : benchmarks toutes les 24 h + recalcul `RankingService`, news toutes les 6 h
-- [ ] Enregistrement de la date du dernier import réussi et de la dernière erreur par source (lu par l'admin en 4.3)
-- [ ] `GET /api/news` + page `/news` (plus récent en premier, nouvel onglet, états chargement/erreur/vide) + liens dans `HomePage.tsx` (3 boutons) et `Layout.tsx`
-- [ ] Données réelles : ≥ 30 modèles, ≥ 5 labs, ≥ 80 % classés (critères BRD)
+- [x] Choisir l'API de benchmarks en % et le flux RSS, reporter le choix dans BRD/SRS/SDD (Hugging Face Open LLM Leaderboard + blog Hugging Face)
+- [x] Entités `model_aliases` (unique par source + nom externe) et `news` (URL unique) + migrations
+- [ ] `ImportService` : un importeur par source, scores 0–100 uniquement, un résultat par couple modèle/benchmark, réimport sans doublon, échecs journalisés sans écraser les dernières données valides, noms inconnus envoyés en alias et jamais de création automatique de modèle — absence de doublon au réimport non vérifiée
+- [x] Planification : benchmarks toutes les 24 h + recalcul `RankingService`, news toutes les 6 h (active seulement avec `ENABLE_EXTERNAL_IMPORTS=true`)
+- [x] Enregistrement de la date du dernier import réussi et de la dernière erreur par source (lu par l'admin en 4.3)
+- [x] `GET /api/news` + page `/news` (plus récent en premier, nouvel onglet, états chargement/erreur/vide) + liens dans `HomePage.tsx` (3 boutons) et `Layout.tsx`
+- [ ] Données réelles : ≥ 30 modèles, ≥ 5 labs, ≥ 80 % classés (critères BRD) — 6 modèles réels et 4 labs dans `seed-presentation-models.ts` (PR #37), scores seulement dans la base locale de Valentin
 
 **Dépend de** : 2.2, et 4.3 pour la liaison des alias par l'admin.
 
