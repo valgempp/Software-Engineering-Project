@@ -9,9 +9,82 @@ import NotFoundPage from './NotFoundPage';
 import VoteControls from '../components/VoteControls';
 import CommunityVoting from '../components/CommunityVoting';
 import CommentsSection from '../components/CommentsSection';
+import { isPresentationModel, presentationMode } from '../presentation-models';
 
 const formatRank = (rank: number | null) =>
   rank === null ? 'Not ranked' : `#${rank}`;
+
+interface RankedModel {
+  slug: string;
+  rank: number | null;
+}
+
+function RankCards({
+  benchmark,
+  community,
+}: {
+  benchmark: string;
+  community: string;
+}) {
+  return (
+    <section aria-labelledby="ranks">
+      <h2 id="ranks" className="sr-only">
+        Ranks
+      </h2>
+      <dl className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <dt className="text-sm text-slate-500">Benchmark rank</dt>
+          <dd className="mt-1 text-xl font-semibold">{benchmark}</dd>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <dt className="text-sm text-slate-500">Community rank</dt>
+          <dd className="mt-1 text-xl font-semibold">{community}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+function PresentationRankCards({ slug }: { slug: string }) {
+  const [benchmarkState] = useApi<{ models: RankedModel[] }>(
+    '/rankings?type=benchmark',
+  );
+  const [communityState] = useApi<{ models: RankedModel[] }>(
+    '/rankings?type=community',
+  );
+
+  function visibleRank(state: typeof benchmarkState): string {
+    if (state.status === 'loading') return 'Loading...';
+    if (state.status === 'error') return 'Unavailable';
+
+    const ranked = state.data.models
+      .filter((row) => isPresentationModel(row.slug) && row.rank !== null)
+      .sort((a, b) => a.rank! - b.rank!);
+
+    const index = ranked.findIndex((row) => row.slug === slug);
+    return index === -1 ? 'Not ranked' : `#${index + 1}`;
+  }
+
+  return (
+    <RankCards
+      benchmark={visibleRank(benchmarkState)}
+      community={visibleRank(communityState)}
+    />
+  );
+}
+
+function ModelRankCards({ model }: { model: ModelDetail }) {
+  if (presentationMode) {
+    return <PresentationRankCards slug={model.slug} />;
+  }
+
+  return (
+    <RankCards
+      benchmark={formatRank(model.benchmarkRank)}
+      community={formatRank(model.communityRank)}
+    />
+  );
+}
 
 function BenchmarkTable({ results }: { results: BenchmarkResult[] }) {
   const cell =
@@ -104,25 +177,7 @@ function ModelDetails({
         </dl>
       </header>
 
-      <section aria-labelledby="ranks">
-        <h2 id="ranks" className="sr-only">
-          Ranks
-        </h2>
-        <dl className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <dt className="text-sm text-slate-500">Benchmark rank</dt>
-            <dd className="mt-1 text-xl font-semibold">
-              {formatRank(model.benchmarkRank)}
-            </dd>
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <dt className="text-sm text-slate-500">Community rank</dt>
-            <dd className="mt-1 text-xl font-semibold">
-              {formatRank(model.communityRank)}
-            </dd>
-          </div>
-        </dl>
-      </section>
+      <ModelRankCards model={model} />
 
       <section aria-labelledby="benchmarks">
         <h2 id="benchmarks" className="mb-3 text-lg font-semibold">

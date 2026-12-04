@@ -24,6 +24,14 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
   );
   const ranked = visibleModels.filter((row) => row.rank !== null);
   const unranked = visibleModels.filter((row) => row.rank === null);
+
+  const otherRanks = [...visibleModels]
+    .filter((row) => row.otherRank !== null)
+    .sort((a, b) => a.otherRank! - b.otherRank!);
+
+  const otherRankBySlug = new Map(
+    otherRanks.map((row, index) => [row.slug, index + 1]),
+  );
   return (
     <>
       {ranked.length === 0 && <p>No ranked models yet</p>}
@@ -60,7 +68,11 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
                   <td className="p-3">
                     {row.score === null ? 'Not available' : `${row.score}%`}
                   </td>
-                  <td className="p-3">{row.otherRank ?? 'Not ranked'}</td>
+                  <td className="p-3">
+                    {presentationMode
+                      ? (otherRankBySlug.get(row.slug) ?? 'Not ranked')
+                      : (row.otherRank ?? 'Not ranked')}
+                  </td>
                 </tr>
               ))}
             </tbody>
