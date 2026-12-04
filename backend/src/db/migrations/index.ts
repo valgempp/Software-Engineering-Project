@@ -5,6 +5,7 @@ import type { MigrationInterface } from 'typeorm';
 import { CatalogSchema1791940953315 } from './1791940953315-CatalogSchema.js';
 import { Users1795687314709 } from './1795687314709-Users.js';
 import { Votes1795688000000 } from './1795688000000-Votes.js';
+import { Comments1795690000000 } from './1795690000000-Comments.js';
 
 // Listed explicitly so that the same list works with tsx (sources) and node (build).
 export const migrations: (new () => MigrationInterface)[] = [
@@ -14,4 +15,5 @@ export const migrations: (new () => MigrationInterface)[] = [
   Imports1795610000000,
   Users1795687314709,
   Votes1795688000000,
+  Comments1795690000000,
 ];

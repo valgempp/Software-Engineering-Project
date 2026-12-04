@@ -8,6 +8,7 @@ import { useApi } from '../useApi';
 import NotFoundPage from './NotFoundPage';
 import VoteControls from '../components/VoteControls';
 import CommunityVoting from '../components/CommunityVoting';
+import CommentsSection from '../components/CommentsSection';
 
 const formatRank = (rank: number | null) =>
   rank === null ? 'Not ranked' : `#${rank}`;
@@ -161,6 +162,10 @@ function ModelDetails({
           )}
         </div>
       </section>
+
+      {typeof model.voteCount === 'number' && (
+        <CommentsSection slug={model.slug} />
+      )}
     </article>
   );
 }
