@@ -1,3 +1,4 @@
+import AuthPage from './pages/AuthPage';
 import NewsPage from './pages/NewsPage';
 import RankingPage from './pages/RankingPage';
 import ComparePage from './pages/ComparePage';
@@ -18,6 +19,9 @@ export default function App() {
         <Route path="ranking" element={<RankingPage />} />
         <Route path="compare" element={<ComparePage />} />
         <Route path="suggestions" element={<SuggestionsPage />} />
+        <Route path="login" element={<AuthPage mode="login" />} />
+        <Route path="register" element={<AuthPage mode="register" />} />
+        <Route path="account" element={<AuthPage mode="account" />} />
         <Route path="models" element={<ModelsPage />} />
         <Route path="models/:slug" element={<ModelPage />} />
         <Route path="*" element={<NotFoundPage />} />

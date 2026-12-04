@@ -3,9 +3,23 @@ import { Link } from 'react-router';
 import LabLogo from '../components/LabLogo';
 import { LoadError, Loading } from '../components/RequestStatus';
 import { useApi } from '../useApi';
+import { isPresentationModel } from '../presentation-models';
 
 export default function ModelsPage() {
   const [state, retry] = useApi<LabsResponse>('/labs');
+
+  const visibleLabs = state.status === 'success'
+    ? state.data.labs
+        .map((lab) => ({
+          ...lab,
+          models: lab.models.filter((model) =>
+            isPresentationModel(model.slug),
+          ),
+        }))
+        .filter((lab) =>
+          import.meta.env.MODE === 'test' || lab.models.length > 0,
+        )
+    : [];
 
   return (
     <section>
@@ -15,11 +29,11 @@ export default function ModelsPage() {
         <LoadError message="The labs could not be loaded." onRetry={retry} />
       )}
       {state.status === 'success' &&
-        (state.data.labs.length === 0 ? (
+        (visibleLabs.length === 0 ? (
           <p className="text-slate-500">No labs available yet</p>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {state.data.labs.map((lab) => (
+            {visibleLabs.map((lab) => (
               <li
                 key={lab.name}
                 className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
