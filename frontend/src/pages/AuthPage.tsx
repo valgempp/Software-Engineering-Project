@@ -33,7 +33,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
     })
       .then(async (response) => {
         if (!response.ok) {
-          navigate('/login', { replace: true });
+          void navigate('/login', { replace: true });
           return;
         }
 
@@ -81,7 +81,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         return;
       }
 
-      navigate('/account', { replace: true });
+      void navigate('/account', { replace: true });
     } catch {
       setError('Unable to connect to the server.');
     } finally {
@@ -104,7 +104,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         return;
       }
 
-      navigate('/login', { replace: true });
+      void navigate('/login', { replace: true });
     } catch {
       setError('Unable to log out.');
     } finally {
