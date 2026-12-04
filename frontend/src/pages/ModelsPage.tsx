@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import LabLogo from '../components/LabLogo';
 import { LoadError, Loading } from '../components/RequestStatus';
 import { useApi } from '../useApi';
-import { isPresentationModel } from '../presentation-models';
+import { isPresentationModel, presentationMode } from '../presentation-models';
 
 export default function ModelsPage() {
   const [state, retry] = useApi<LabsResponse>('/labs');
@@ -17,9 +17,7 @@ export default function ModelsPage() {
               isPresentationModel(model.slug),
             ),
           }))
-          .filter(
-            (lab) => import.meta.env.MODE === 'test' || lab.models.length > 0,
-          )
+          .filter((lab) => !presentationMode || lab.models.length > 0)
       : [];
 
   return (

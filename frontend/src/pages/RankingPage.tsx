@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router';
 import { useApi } from '../useApi';
 import { LoadError, Loading } from '../components/RequestStatus';
-import { isPresentationModel } from '../presentation-models';
+import { isPresentationModel, presentationMode } from '../presentation-models';
 
 interface Row {
   name: string;
@@ -46,7 +46,7 @@ function Ranking({ type }: { type: 'benchmark' | 'community' }) {
               {ranked.map((row, index) => (
                 <tr key={row.slug} className="border-t">
                   <td className="p-3">
-                    {import.meta.env.MODE === 'test' ? row.rank : index + 1}
+                    {presentationMode ? index + 1 : row.rank}
                   </td>
                   <td className="p-3">
                     <Link
